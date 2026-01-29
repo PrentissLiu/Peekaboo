@@ -3,7 +3,7 @@ import Foundation
 import PeekabooCore
 
 /// Clean up snapshot cache and temporary files
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct CleanCommand: OutputFormattable, RuntimeOptionsConfigurable {
     static let commandDescription = CommandDescription(
@@ -157,16 +157,18 @@ struct CleanCommand: OutputFormattable, RuntimeOptionsConfigurable {
 // MARK: - Error Handling
 
 private func handleFileServiceError(_ error: FileServiceError, jsonOutput: Bool, logger: Logger) {
-    let errorCode: ErrorCode = switch error {
-    case .snapshotNotFound:
-        .SNAPSHOT_NOT_FOUND
-    case .directoryNotFound:
-        .FILE_IO_ERROR
-    case .insufficientPermissions:
-        .PERMISSION_DENIED
-    case .fileSystemError:
-        .FILE_IO_ERROR
-    }
+    let errorCode: ErrorCode = {
+        switch error {
+        case .snapshotNotFound:
+            return .SNAPSHOT_NOT_FOUND
+        case .directoryNotFound:
+            return .FILE_IO_ERROR
+        case .insufficientPermissions:
+            return .PERMISSION_DENIED
+        case .fileSystemError:
+            return .FILE_IO_ERROR
+        }
+    }()
 
     if jsonOutput {
         outputError(message: error.localizedDescription, code: errorCode, logger: logger)

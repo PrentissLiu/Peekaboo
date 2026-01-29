@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import os.log
 import PeekabooCore
 import SwiftUI
@@ -21,6 +22,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
     // Icon animation
     private let animationController = MenuBarAnimationController()
+    private var agentStateCancellables: Set<AnyCancellable> = []
 
     init(
         agent: PeekabooAgent,
@@ -106,8 +108,8 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         self.popover.animates = false
 
         let baseView = MenuBarStatusView()
-            .environment(self.agent)
-            .environment(self.sessionStore)
+            .environmentObject(self.agent)
+            .environmentObject(self.sessionStore)
 
         self.popover.contentViewController = NSHostingController(rootView: baseView)
     }
@@ -272,8 +274,8 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         window.title = session.title
         window.center()
         let rootView = SessionMainWindow()
-            .environment(self.sessionStore)
-            .environment(self.agent)
+            .environmentObject(self.sessionStore)
+            .environmentObject(self.agent)
 
         window.contentView = NSHostingView(rootView: rootView)
 
@@ -326,21 +328,18 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     // MARK: - Icon Animation
 
     private func observeAgentState() {
-        withObservationTracking {
-            // Observe multiple properties to ensure we catch all changes
-            _ = self.agent.isProcessing
-            _ = self.agent.toolExecutionHistory.count
-            _ = self.sessionStore.currentSession?.messages.count ?? 0
-        } onChange: {
-            Task { @MainActor in
-                // Update animation state based on agent processing
-                self.animationController.updateAnimationState()
+        guard self.agentStateCancellables.isEmpty else { return }
 
-                // The MenuBarStatusView already observes these properties internally
-                // so we don't need to refresh the entire popover content
-                self.observeAgentState() // Continue observing
+        let processingChanges = self.agent.$isProcessing.map { _ in () }
+        let toolHistoryChanges = self.agent.$toolExecutionHistory.map { _ in () }
+        let sessionChanges = self.sessionStore.$sessions.map { _ in () }
+
+        Publishers.Merge3(processingChanges, toolHistoryChanges, sessionChanges)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.animationController.updateAnimationState()
             }
-        }
+            .store(in: &self.agentStateCancellables)
     }
 }
 

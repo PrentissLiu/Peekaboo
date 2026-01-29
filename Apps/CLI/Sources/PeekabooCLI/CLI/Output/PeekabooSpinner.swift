@@ -7,7 +7,7 @@ import Foundation
 import Spinner
 
 /// Modern spinner implementation using the Spinner library
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class PeekabooSpinner {
     private var spinner: Spinner?

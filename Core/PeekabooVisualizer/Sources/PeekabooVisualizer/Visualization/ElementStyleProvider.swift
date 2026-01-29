@@ -71,13 +71,13 @@ public enum PeekabooColorPalette {
         // Get color for element category
         switch category {
         case .button, .link, .menu:
-            self.interactive
+            return self.interactive
         case .textInput:
-            self.input
+            return self.input
         case .checkbox, .radioButton, .slider:
-            self.control
+            return self.control
         case .image, .container, .text, .custom:
-            self.default
+            return self.default
         }
     }
 }

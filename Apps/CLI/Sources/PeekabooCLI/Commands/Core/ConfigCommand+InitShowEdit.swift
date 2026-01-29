@@ -4,7 +4,7 @@ import PeekabooCore
 import PeekabooFoundation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 extension ConfigCommand {
     /// Create a default configuration file.

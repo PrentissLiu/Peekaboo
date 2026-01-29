@@ -1,7 +1,7 @@
 import Foundation
 
 /// Main error type for Peekaboo operations
-public nonisolated enum PeekabooError: LocalizedError, StandardizedError, PeekabooErrorProtocol {
+public enum PeekabooError: LocalizedError, StandardizedError, PeekabooErrorProtocol {
     // Permission errors
     case permissionDeniedScreenRecording
     case permissionDeniedAccessibility
@@ -146,75 +146,75 @@ public nonisolated enum PeekabooError: LocalizedError, StandardizedError, Peekab
     public var code: StandardErrorCode {
         switch self {
         case .permissionDeniedScreenRecording:
-            .screenRecordingPermissionDenied
+            return .screenRecordingPermissionDenied
         case .permissionDeniedAccessibility:
-            .accessibilityPermissionDenied
+            return .accessibilityPermissionDenied
         case .appNotFound:
-            .applicationNotFound
+            return .applicationNotFound
         case .ambiguousAppIdentifier:
-            .ambiguousAppIdentifier
+            return .ambiguousAppIdentifier
         case .windowNotFound:
-            .windowNotFound
+            return .windowNotFound
         case .displayNotFound:
-            .invalidDisplayIndex
+            return .invalidDisplayIndex
         case .elementNotFound:
-            .elementNotFound
+            return .elementNotFound
         case .ambiguousElement:
-            .elementNotFound
+            return .elementNotFound
         case .menuNotFound:
-            .menuNotFound
+            return .menuNotFound
         case .menuItemNotFound:
-            .menuNotFound
+            return .menuNotFound
         case .sessionNotFound:
-            .sessionNotFound
+            return .sessionNotFound
         case .snapshotNotFound:
-            .snapshotNotFound
+            return .snapshotNotFound
         case .snapshotStale:
-            .snapshotNotFound
+            return .snapshotNotFound
         case .captureTimeout:
-            .timeout
+            return .timeout
         case .captureFailed:
-            .captureFailed
+            return .captureFailed
         case .clickFailed:
-            .interactionFailed
+            return .interactionFailed
         case .typeFailed:
-            .interactionFailed
+            return .interactionFailed
         case .invalidCoordinates:
-            .invalidCoordinates
+            return .invalidCoordinates
         case .fileIOError:
-            .fileIOError
+            return .fileIOError
         case .commandFailed:
-            .interactionFailed
+            return .interactionFailed
         case .timeout:
-            .timeout
+            return .timeout
         case .invalidInput:
-            .invalidInput
+            return .invalidInput
         case .encodingError:
-            .unknownError
+            return .unknownError
         case .noAIProviderAvailable:
-            .aiProviderUnavailable
+            return .aiProviderUnavailable
         case .aiProviderError:
-            .aiAnalysisFailed
+            return .aiAnalysisFailed
         case .serviceUnavailable:
-            .unknownError
+            return .unknownError
         case .operationError:
-            .unknownError
+            return .unknownError
         case .networkError:
-            .unknownError
+            return .unknownError
         case .apiError:
-            .unknownError
+            return .unknownError
         case .authenticationFailed:
-            .unknownError
+            return .unknownError
         case .rateLimited:
-            .unknownError
+            return .unknownError
         case .serverError:
-            .unknownError
+            return .unknownError
         case .notFound:
-            .unknownError
+            return .unknownError
         case .permissionDenied:
-            .unknownError
+            return .unknownError
         case .notImplemented:
-            .unknownError
+            return .unknownError
         }
     }
 
@@ -301,54 +301,54 @@ public nonisolated enum PeekabooError: LocalizedError, StandardizedError, Peekab
     public var category: ErrorCategory {
         switch self {
         case .permissionDeniedScreenRecording, .permissionDeniedAccessibility:
-            .permissions
+            return .permissions
         case .appNotFound, .ambiguousAppIdentifier, .windowNotFound, .displayNotFound,
              .elementNotFound, .ambiguousElement, .menuNotFound, .menuItemNotFound,
              .clickFailed, .typeFailed, .invalidCoordinates:
-            .automation
+            return .automation
         case .sessionNotFound, .snapshotNotFound, .snapshotStale:
-            .session
+            return .session
         case .captureTimeout, .captureFailed, .timeout:
-            .automation
+            return .automation
         case .fileIOError:
-            .io
+            return .io
         case .commandFailed:
-            .automation
+            return .automation
         case .invalidInput, .encodingError:
-            .validation
+            return .validation
         case .noAIProviderAvailable, .aiProviderError:
-            .ai
+            return .ai
         case .serviceUnavailable:
-            .configuration
+            return .configuration
         case .operationError:
-            .unknown
+            return .unknown
         case .networkError, .apiError, .authenticationFailed, .rateLimited, .serverError:
-            .network
+            return .network
         case .notFound:
-            .unknown
+            return .unknown
         case .permissionDenied:
-            .permissions
+            return .permissions
         case .notImplemented:
-            .unknown
+            return .unknown
         }
     }
 
     public var suggestedAction: String? {
         switch self {
         case .permissionDeniedScreenRecording:
-            "Grant Screen Recording permission in System Settings → Privacy & Security → Screen Recording"
+            return "Grant Screen Recording permission in System Settings → Privacy & Security → Screen Recording"
         case .permissionDeniedAccessibility:
-            "Grant Accessibility permission in System Settings → Privacy & Security → Accessibility"
+            return "Grant Accessibility permission in System Settings → Privacy & Security → Accessibility"
         case let .ambiguousAppIdentifier(_, suggestions):
-            "Try one of: \(suggestions.joined(separator: ", "))"
+            return "Try one of: \(suggestions.joined(separator: ", "))"
         case .noAIProviderAvailable:
-            "Configure an AI provider and API key in settings"
+            return "Configure an AI provider and API key in settings"
         case .aiProviderError:
-            "Check your API key and network connection"
+            return "Check your API key and network connection"
         case .serviceUnavailable:
-            "Ensure all required services are running"
+            return "Ensure all required services are running"
         default:
-            nil
+            return nil
         }
     }
 }

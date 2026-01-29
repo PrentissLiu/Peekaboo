@@ -68,11 +68,13 @@ struct WatchCaptureHUDView: View {
     }
 }
 
+#if swift(>=5.9)
 #Preview("Watch HUD") {
     WatchCaptureHUDView(sequence: 0)
         .padding()
         .background(Color.black.opacity(0.6))
 }
+#endif
 
 private struct WatchTimelineView: View {
     let activeIndex: Int
@@ -89,7 +91,7 @@ private struct WatchTimelineView: View {
         }
     }
 
-    private func segmentColor(for index: Int) -> Color {
+private func segmentColor(for index: Int) -> Color {
         if index == self.activeIndex {
             return Color.pink
         }

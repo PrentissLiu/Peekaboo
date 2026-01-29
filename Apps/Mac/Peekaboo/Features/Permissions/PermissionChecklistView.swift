@@ -101,7 +101,7 @@ enum PermissionCapability: String, CaseIterable, Hashable {
 }
 
 struct PermissionChecklistView: View {
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var permissions: Permissions
     let showOptional: Bool
 
     @State private var isRequesting = false
@@ -218,7 +218,7 @@ struct PermissionChecklistRow: View {
 struct PermissionChecklistView_Previews: PreviewProvider {
     static var previews: some View {
         PermissionChecklistView()
-            .environment(Permissions())
+            .environmentObject(Permissions())
             .frame(width: 520, height: 420)
             .padding()
     }

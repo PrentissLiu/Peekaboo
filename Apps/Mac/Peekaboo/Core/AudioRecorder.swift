@@ -1,6 +1,6 @@
 import AVFoundation
+import Combine
 import Foundation
-import Observation
 import Tachikoma
 import TachikomaAudio
 
@@ -9,13 +9,12 @@ import TachikomaAudio
 /// `AudioRecorder` provides a modern alternative to system speech recognition by
 /// recording audio and sending it directly to AI models via Tachikoma for
 /// superior transcription quality.
-@Observable
 @MainActor
-final class AudioRecorder: NSObject {
-    var isRecording = false
-    var transcript = ""
-    var isAvailable = true
-    var error: Error?
+final class AudioRecorder: NSObject, ObservableObject {
+    @Published var isRecording = false
+    @Published var transcript = ""
+    @Published var isAvailable = true
+    @Published var error: Error?
 
     private var audioEngine = AVAudioEngine()
     private var audioFile: AVAudioFile?

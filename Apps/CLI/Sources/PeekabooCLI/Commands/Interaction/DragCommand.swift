@@ -7,7 +7,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Perform drag and drop operations using intelligent element finding
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct DragCommand: ErrorHandlingCommand, OutputFormattable {
     @OptionGroup var target: InteractionTargetOptions
@@ -66,16 +66,18 @@ struct DragCommand: ErrorHandlingCommand, OutputFormattable {
             try self.validateInputs()
 
             let needsSnapshot = self.from != nil || self.to != nil
-            let snapshotId: String? = if needsSnapshot {
-                try await self.resolveSnapshot()
+            let snapshotId: String?
+            if needsSnapshot {
+                snapshotId = try await self.resolveSnapshot()
             } else {
-                self.snapshot
+                snapshotId = self.snapshot
             }
 
-            let focusSnapshotId: String? = if self.snapshot != nil || !self.target.hasAnyTarget {
-                snapshotId
+            let focusSnapshotId: String?
+            if self.snapshot != nil || !self.target.hasAnyTarget {
+                focusSnapshotId = snapshotId
             } else {
-                nil
+                focusSnapshotId = nil
             }
 
             try await ensureFocused(
@@ -92,10 +94,11 @@ struct DragCommand: ErrorHandlingCommand, OutputFormattable {
                 description: "from"
             )
 
-            let endPoint: CGPoint = if let targetApp = toApp {
-                try await self.findApplicationPoint(targetApp)
+            let endPoint: CGPoint
+            if let targetApp = toApp {
+                endPoint = try await self.findApplicationPoint(targetApp)
             } else {
-                try await self.resolvePoint(
+                endPoint = try await self.resolvePoint(
                     elementId: self.to,
                     coords: self.toCoords,
                     snapshotId: snapshotId,

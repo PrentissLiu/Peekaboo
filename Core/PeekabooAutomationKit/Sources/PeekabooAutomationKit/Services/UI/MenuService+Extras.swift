@@ -374,21 +374,23 @@ extension MenuService {
         let axExtras = self.getMenuBarItemsViaAccessibility(timeout: self.menuBarAXTimeoutSec)
         let controlCenterExtras = self.getMenuBarItemsFromControlCenterAX(timeout: self.menuBarAXTimeoutSec)
 
-        let appAXExtras: [MenuExtraInfo] = if self.deepMenuBarAXSweepEnabled {
-            self.getMenuBarItemsFromAppsAX(
+        let appAXExtras: [MenuExtraInfo]
+        if self.deepMenuBarAXSweepEnabled {
+            appAXExtras = self.getMenuBarItemsFromAppsAX(
                 timeout: self.menuBarAXTimeoutSec,
                 apps: NSWorkspace.shared.runningApplications)
         } else {
-            self.getMenuBarItemsFromAppsAX(
+            appAXExtras = self.getMenuBarItemsFromAppsAX(
                 timeout: self.menuBarAXTimeoutSec,
                 apps: self.accessoryAppsForMenuExtras())
         }
 
         // Avoid AX hit-testing by default (can hang); enable via PEEKABOO_MENUBAR_DEEP_AX_SWEEP=1.
-        let fallbackExtras: [MenuExtraInfo] = if self.deepMenuBarAXSweepEnabled {
-            self.enrichWindowExtrasWithAXHitTest(windowExtras, timeout: self.menuBarAXTimeoutSec)
+        let fallbackExtras: [MenuExtraInfo]
+        if self.deepMenuBarAXSweepEnabled {
+            fallbackExtras = self.enrichWindowExtrasWithAXHitTest(windowExtras, timeout: self.menuBarAXTimeoutSec)
         } else {
-            windowExtras
+            fallbackExtras = windowExtras
         }
 
         let merged = Self.mergeMenuExtras(

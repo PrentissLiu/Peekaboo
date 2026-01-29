@@ -11,7 +11,7 @@
 import Foundation
 
 /// Options for controlling agent enhancement features.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct AgentEnhancementOptions: Sendable {
     // MARK: - Context Injection (Enhancement #1)
 

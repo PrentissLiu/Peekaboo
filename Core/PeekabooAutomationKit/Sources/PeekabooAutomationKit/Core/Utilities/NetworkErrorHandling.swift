@@ -13,7 +13,7 @@ public protocol APIErrorResponse: Decodable, Sendable {
 // MARK: - Generic Error Response
 
 /// Generic error response that works with most APIs
-public nonisolated struct GenericErrorResponse: APIErrorResponse {
+public struct GenericErrorResponse: APIErrorResponse {
     public let message: String
     public let code: String?
     public let type: String?
@@ -161,19 +161,19 @@ extension PeekabooError {
         // Create appropriate PeekabooError based on HTTP status code
         switch statusCode {
         case 400:
-            .invalidInput("\(context): Bad request - \(message)")
+            return .invalidInput("\(context): Bad request - \(message)")
         case 401:
-            .authenticationFailed("\(context): \(message)")
+            return .authenticationFailed("\(context): \(message)")
         case 403:
-            .permissionDenied("\(context): \(message)")
+            return .permissionDenied("\(context): \(message)")
         case 404:
-            .notFound("\(context): \(message)")
+            return .notFound("\(context): \(message)")
         case 429:
-            .rateLimited(retryAfter: nil, message: "\(context): \(message)")
+            return .rateLimited(retryAfter: nil, message: "\(context): \(message)")
         case 500...599:
-            .serverError("\(context): \(message)")
+            return .serverError("\(context): \(message)")
         default:
-            .apiError(code: statusCode, message: "\(context): \(message)")
+            return .apiError(code: statusCode, message: "\(context): \(message)")
         }
     }
 }

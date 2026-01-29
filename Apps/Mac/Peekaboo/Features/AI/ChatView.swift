@@ -3,7 +3,7 @@ import Tachikoma
 
 // MARK: - Chat View Components
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct PeekabooChatView: View {
     @AI private var ai
     @State private var inputText: String = ""
@@ -146,7 +146,7 @@ public struct PeekabooChatView: View {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct MessageBubble: View {
     let message: ModelMessage
     let isStreaming: Bool

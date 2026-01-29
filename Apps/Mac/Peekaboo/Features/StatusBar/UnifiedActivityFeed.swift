@@ -37,8 +37,8 @@ enum ActivityItem: Identifiable {
 
 /// Unified activity feed showing all agent activities chronologically
 struct UnifiedActivityFeed: View {
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
     @State private var scrollViewProxy: ScrollViewProxy?
     @State private var userIsScrolling = false
     @State private var lastActivityCount = 0
@@ -623,7 +623,7 @@ struct ToolCallView: View {
 
 // MARK: - Animated Thinking Dots
 
-@available(macOS 15.0, *)
+@available(macOS 13.3, *)
 struct AnimatedThinkingDots: View {
     @State private var animationPhase = 0
 

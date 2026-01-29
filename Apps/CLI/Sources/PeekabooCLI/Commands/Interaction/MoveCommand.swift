@@ -6,7 +6,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Moves the mouse cursor to specific coordinates or UI elements.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Coordinates as x,y (e.g., 100,200)")
@@ -135,19 +135,21 @@ struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
 
             } else if let elementId = id {
                 // Move to element by ID
-                let snapshotId: String? = if let providedSnapshot = snapshot {
-                    providedSnapshot
+                let snapshotId: String?
+                if let providedSnapshot = snapshot {
+                    snapshotId = providedSnapshot
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    snapshotId = await self.services.snapshots.getMostRecentSnapshot()
                 }
                 guard let activeSnapshotId = snapshotId else {
                     throw PeekabooError.snapshotNotFound("No snapshot found")
                 }
 
-                let focusSnapshotId: String? = if self.snapshot != nil || !self.target.hasAnyTarget {
-                    activeSnapshotId
+                let focusSnapshotId: String?
+                if self.snapshot != nil || !self.target.hasAnyTarget {
+                    focusSnapshotId = activeSnapshotId
                 } else {
-                    nil
+                    focusSnapshotId = nil
                 }
                 try await ensureFocused(
                     snapshotId: focusSnapshotId,
@@ -169,19 +171,21 @@ struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
 
             } else if let query = to {
                 // Find element by text/query
-                let snapshotId: String? = if let providedSnapshot = snapshot {
-                    providedSnapshot
+                let snapshotId: String?
+                if let providedSnapshot = snapshot {
+                    snapshotId = providedSnapshot
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    snapshotId = await self.services.snapshots.getMostRecentSnapshot()
                 }
                 guard let activeSnapshotId = snapshotId else {
                     throw PeekabooError.snapshotNotFound("No snapshot found")
                 }
 
-                let focusSnapshotId: String? = if self.snapshot != nil || !self.target.hasAnyTarget {
-                    activeSnapshotId
+                let focusSnapshotId: String?
+                if self.snapshot != nil || !self.target.hasAnyTarget {
+                    focusSnapshotId = activeSnapshotId
                 } else {
-                    nil
+                    focusSnapshotId = nil
                 }
                 try await ensureFocused(
                     snapshotId: focusSnapshotId,
@@ -295,10 +299,11 @@ struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
         switch profileSelection {
         case .linear:
             let wantsSmooth = self.smooth || (self.duration ?? 0) > 0
-            let resolvedDuration: Int = if let customDuration = self.duration {
-                customDuration
+            let resolvedDuration: Int
+            if let customDuration = self.duration {
+                resolvedDuration = customDuration
             } else {
-                wantsSmooth ? 500 : 0
+                resolvedDuration = wantsSmooth ? 500 : 0
             }
             let resolvedSteps = wantsSmooth ? max(self.steps, 1) : 1
             return MovementParameters(

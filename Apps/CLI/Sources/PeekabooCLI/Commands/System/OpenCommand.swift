@@ -4,7 +4,7 @@ import Foundation
 import PeekabooCore
 import PeekabooFoundation
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct OpenCommand: ParsableCommand, OutputFormattable, ErrorHandlingCommand, RuntimeOptionsConfigurable {
     @MainActor
@@ -99,10 +99,11 @@ struct OpenCommand: ParsableCommand, OutputFormattable, ErrorHandlingCommand, Ru
         }
 
         let expanded = NSString(string: trimmed).expandingTildeInPath
-        let absolutePath: String = if expanded.hasPrefix("/") {
-            expanded
+        let absolutePath: String
+        if expanded.hasPrefix("/") {
+            absolutePath = expanded
         } else {
-            NSString(string: cwd).appendingPathComponent(expanded)
+            absolutePath = NSString(string: cwd).appendingPathComponent(expanded)
         }
 
         return URL(fileURLWithPath: absolutePath)

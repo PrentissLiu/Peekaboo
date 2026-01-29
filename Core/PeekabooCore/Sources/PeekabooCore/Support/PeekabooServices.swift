@@ -602,18 +602,19 @@ extension PeekabooServices {
             && sources.configuredDefault != nil
             && sources.configuredDefault != environmentModel
 
-        let model: String = if !sources.providers.isEmpty {
-            environmentModel ?? "gpt-5.1"
+        let model: String
+        if !sources.providers.isEmpty {
+            model = environmentModel ?? "gpt-5.1"
         } else if let configuredDefault = sources.configuredDefault {
-            configuredDefault
+            model = configuredDefault
         } else if sources.hasAnthropic {
-            "claude-sonnet-4.5"
+            model = "claude-sonnet-4.5"
         } else if sources.hasOpenAI {
-            "gpt-5.1"
+            model = "gpt-5.1"
         } else if sources.hasOllama {
-            "gpt-5.1"
+            model = "gpt-5.1"
         } else {
-            "gpt-5.1"
+            model = "gpt-5.1"
         }
 
         return ModelDetermination(

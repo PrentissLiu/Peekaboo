@@ -493,10 +493,11 @@ public final class PeekabooBridgeServer {
                 return .snapshots(list)
 
             case let .getMostRecentSnapshot(payload):
-                let id: String? = if let bundleId = payload.applicationBundleId {
-                    await self.services.snapshots.getMostRecentSnapshot(applicationBundleId: bundleId)
+                let id: String?
+                if let bundleId = payload.applicationBundleId {
+                    id = await self.services.snapshots.getMostRecentSnapshot(applicationBundleId: bundleId)
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    id = await self.services.snapshots.getMostRecentSnapshot()
                 }
 
                 if let id {

@@ -5,7 +5,7 @@ import Tachikoma
 // MARK: - Tool Helper Functions
 
 /// Common helper functions used across tool implementations
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     /// Handle tool errors with consistent formatting and error enhancement
     func handleToolError(
@@ -17,10 +17,11 @@ extension PeekabooAgentService {
         context.logging.error("Tool \(toolName) failed: \(error.localizedDescription)", category: "Tool")
 
         // Convert to PeekabooError if possible
-        let peekabooError: PeekabooError = if let pError = error as? PeekabooError {
-            pError
+        let peekabooError: PeekabooError
+        if let pError = error as? PeekabooError {
+            peekabooError = pError
         } else {
-            .operationError(message: error.localizedDescription)
+            peekabooError = .operationError(message: error.localizedDescription)
         }
 
         // Get enhanced error information

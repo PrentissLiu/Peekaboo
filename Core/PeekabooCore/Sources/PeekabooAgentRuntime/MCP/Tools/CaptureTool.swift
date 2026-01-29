@@ -147,10 +147,11 @@ private struct CaptureRequest {
             diffStrategy: diffStrategy,
             diffBudget: diffBudget)
 
-        let outputDir = if let dir = input.output_dir {
-            URL(fileURLWithPath: dir, isDirectory: true)
+        let outputDir: URL
+        if let dir = input.output_dir {
+            outputDir = URL(fileURLWithPath: dir, isDirectory: true)
         } else {
-            URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+            outputDir = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
                 .appendingPathComponent("peekaboo/capture-sessions/capture-\(UUID().uuidString)", isDirectory: true)
         }
         self.outputDirectory = outputDir

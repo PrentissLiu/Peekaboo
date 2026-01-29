@@ -52,37 +52,37 @@ public struct VisualizerEvent: Codable, Sendable {
     public var kind: VisualizerEventKind {
         switch self.payload {
         case .screenshotFlash:
-            .screenshotFlash
+            return .screenshotFlash
         case .watchCapture:
-            .watchCapture
+            return .watchCapture
         case .clickFeedback:
-            .clickFeedback
+            return .clickFeedback
         case .typingFeedback:
-            .typingFeedback
+            return .typingFeedback
         case .scrollFeedback:
-            .scrollFeedback
+            return .scrollFeedback
         case .mouseMovement:
-            .mouseMovement
+            return .mouseMovement
         case .swipeGesture:
-            .swipeGesture
+            return .swipeGesture
         case .hotkeyDisplay:
-            .hotkeyDisplay
+            return .hotkeyDisplay
         case .appLaunch:
-            .appLaunch
+            return .appLaunch
         case .appQuit:
-            .appQuit
+            return .appQuit
         case .windowOperation:
-            .windowOperation
+            return .windowOperation
         case .menuNavigation:
-            .menuNavigation
+            return .menuNavigation
         case .dialogInteraction:
-            .dialogInteraction
+            return .dialogInteraction
         case .spaceSwitch:
-            .spaceSwitch
+            return .spaceSwitch
         case .elementDetection:
-            .elementDetection
+            return .elementDetection
         case .annotatedScreenshot:
-            .annotatedScreenshot
+            return .annotatedScreenshot
         }
     }
 

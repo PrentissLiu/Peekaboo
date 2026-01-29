@@ -8,7 +8,7 @@ import AppKit
 import SwiftUI
 
 struct InspectorWindow: View {
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var permissions: Permissions
 
     var body: some View {
         InspectorView()
@@ -61,6 +61,6 @@ struct WindowAccessor: NSViewRepresentable {
 
 #Preview {
     InspectorWindow()
-        .environment(PeekabooSettings())
-        .environment(Permissions())
+        .environmentObject(PeekabooSettings())
+        .environmentObject(Permissions())
 }

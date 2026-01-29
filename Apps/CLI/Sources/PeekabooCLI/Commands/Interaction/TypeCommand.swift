@@ -4,7 +4,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Types text into focused elements or sends keyboard input using the UIAutomationService.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct TypeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Text to type")

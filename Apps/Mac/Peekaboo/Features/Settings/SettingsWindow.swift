@@ -1,13 +1,12 @@
 import AppKit
-import Observation
 import PeekabooCore
 import SwiftUI
 
 struct SettingsWindow: View {
     let updater: any UpdaterProviding
 
-    @Environment(PeekabooSettings.self) private var settings
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var settings: PeekabooSettings
+    @EnvironmentObject private var permissions: Permissions
     @State private var selectedTab: PeekabooSettingsTab = .general
     @State private var monitoringPermissions = false
 
@@ -113,7 +112,7 @@ struct SettingsWindow: View {
 // MARK: - General Settings
 
 struct GeneralSettingsView: View {
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
 
     var body: some View {
         Form {
@@ -149,7 +148,7 @@ struct GeneralSettingsView: View {
 // MARK: - AI Settings
 
 struct AISettingsView: View {
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
     @State private var detectedOllamaModelOptions: [(id: String, name: String)] = []
     @State private var hasAttemptedOllamaDetection = false
 
@@ -458,12 +457,12 @@ private struct OllamaTagsResponse: Decodable {
 // MARK: - Visualizer Settings Tab Wrapper
 
 struct VisualizerSettingsTabView: View {
-    @Environment(PeekabooSettings.self) private var settings
-    @Environment(VisualizerCoordinator.self) private var visualizerCoordinator
+    @EnvironmentObject private var settings: PeekabooSettings
+    @EnvironmentObject private var visualizerCoordinator: VisualizerCoordinator
 
     var body: some View {
         VisualizerSettingsView(settings: self.settings)
-            .environment(self.visualizerCoordinator)
+            .environmentObject(self.visualizerCoordinator)
     }
 }
 

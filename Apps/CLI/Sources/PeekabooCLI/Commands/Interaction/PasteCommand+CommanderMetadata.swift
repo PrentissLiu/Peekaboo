@@ -1,6 +1,6 @@
 import Commander
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PasteCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -32,7 +32,7 @@ extension PasteCommand: CommanderSignatureProviding {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 extension PasteCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {

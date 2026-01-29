@@ -116,13 +116,13 @@ public final class ScrollService {
     private func getScrollDeltas(for direction: PeekabooFoundation.ScrollDirection) -> (deltaX: Int, deltaY: Int) {
         switch direction {
         case .up:
-            (0, 5)
+            return (0, 5)
         case .down:
-            (0, -5)
+            return (0, -5)
         case .left:
-            (5, 0)
+            return (5, 0)
         case .right:
-            (-5, 0)
+            return (-5, 0)
         }
     }
 

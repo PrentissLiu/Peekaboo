@@ -1,19 +1,22 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 5.8
 
 import PackageDescription
 
+#if swift(>=5.9)
 let approachableConcurrencySettings: [SwiftSetting] = [
     .enableExperimentalFeature("StrictConcurrency"),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
 ]
+#else
+let approachableConcurrencySettings: [SwiftSetting] = []
+#endif
 
 let foundationTargetSettings = approachableConcurrencySettings + [
     .unsafeFlags(["-parse-as-library"]),
 ]
 
 let protocolTargetSettings = approachableConcurrencySettings + [
-    .defaultIsolation(MainActor.self),
     .unsafeFlags([
         "-Xfrontend", "-warn-long-function-bodies=50",
         "-Xfrontend", "-warn-long-expression-type-checking=50",
@@ -21,7 +24,6 @@ let protocolTargetSettings = approachableConcurrencySettings + [
 ]
 
 let kitTargetSettings = approachableConcurrencySettings + [
-    .enableExperimentalFeature("SwiftTesting"),
     .unsafeFlags(["-parse-as-library"]),
 ]
 
@@ -32,7 +34,7 @@ let coreTargetSettings = approachableConcurrencySettings + [
 let package = Package(
     name: "Peekaboo",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v13),
     ],
     products: [
         .library(
@@ -49,8 +51,8 @@ let package = Package(
             targets: ["PeekabooBridge"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/steipete/AXorcist.git", exact: "0.1.0"),
-        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.1"),
+        .package(path: "AXorcist"),
+        .package(url: "https://github.com/apple/swift-algorithms", from: "1.0.0"),
     ],
     targets: [
         .target(
@@ -83,6 +85,6 @@ let package = Package(
                 "PeekabooFoundation",
             ],
             path: "Core/PeekabooCore/Sources/PeekabooBridge",
-            swiftSettings: coreTargetSettings),
-    ],
-    swiftLanguageModes: [.v6])
+            swiftSettings: coreTargetSettings)
+    ]
+)

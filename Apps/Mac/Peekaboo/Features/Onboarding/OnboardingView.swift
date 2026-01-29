@@ -2,7 +2,7 @@ import PeekabooCore
 import SwiftUI
 
 struct OnboardingView: View {
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
     @State private var apiKey = ""
     @State private var isValidating = false
     @State private var validationError: String?
@@ -160,7 +160,7 @@ struct OnboardingView: View {
 // MARK: - Permissions View
 
 struct PermissionsView: View {
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var permissions: Permissions
 
     var body: some View {
         VStack(spacing: 24) {

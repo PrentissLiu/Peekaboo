@@ -15,9 +15,9 @@ struct PeekabooApp: App {
 
     @State private var services = PeekabooServices(snapshotManager: InMemorySnapshotManager())
     // Core state - initialized together for proper dependencies
-    @State private var settings = PeekabooSettings()
-    @State private var sessionStore = SessionStore()
-    @State private var permissions = Permissions()
+    @StateObject private var settings = PeekabooSettings()
+    @StateObject private var sessionStore = SessionStore()
+    @StateObject private var permissions = Permissions()
 
     @State private var agent: PeekabooAgent?
 
@@ -97,10 +97,10 @@ struct PeekabooApp: App {
         // Main window - Powerful debugging and development interface
         WindowGroup("Peekaboo Sessions", id: "main") {
             SessionMainWindow()
-                .environment(self.settings)
-                .environment(self.sessionStore)
-                .environment(self.permissions)
-                .environment(
+                .environmentObject(self.settings)
+                .environmentObject(self.sessionStore)
+                .environmentObject(self.permissions)
+                .environmentObject(
                     self.agent ?? PeekabooAgent(
                         settings: self.settings,
                         sessionStore: self.sessionStore,
@@ -129,8 +129,8 @@ struct PeekabooApp: App {
         WindowGroup("Inspector", id: "inspector") {
             if self.inspectorRequested {
                 InspectorWindow()
-                    .environment(self.settings)
-                    .environment(self.permissions)
+                    .environmentObject(self.settings)
+                    .environmentObject(self.permissions)
             } else {
                 // Placeholder view until Inspector is actually requested
                 Color.clear
@@ -148,9 +148,9 @@ struct PeekabooApp: App {
         // Settings scene
         Settings {
             SettingsWindow(updater: self.appDelegate.updaterController)
-                .environment(self.settings)
-                .environment(self.permissions)
-                .environment(self.appDelegate.visualizerCoordinator ?? VisualizerCoordinator())
+                .environmentObject(self.settings)
+                .environmentObject(self.permissions)
+                .environmentObject(self.appDelegate.visualizerCoordinator ?? VisualizerCoordinator())
                 .onAppear {
                     // Ensure visualizer coordinator is available
                     if self.appDelegate.visualizerCoordinator == nil {

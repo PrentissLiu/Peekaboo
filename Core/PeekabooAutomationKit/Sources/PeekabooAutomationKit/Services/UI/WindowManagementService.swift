@@ -46,8 +46,8 @@ public final class WindowManagementService: WindowManagementServiceProtocol {
     private let feedbackClient: any AutomationFeedbackClient
 
     public init(
-        applicationService: (any ApplicationServiceProtocol)? = nil,
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient())
+        applicationService: (any ApplicationServiceProtocol)?,
+        feedbackClient: any AutomationFeedbackClient)
     {
         self.applicationService = applicationService ?? ApplicationService()
         self.feedbackClient = feedbackClient
@@ -62,18 +62,41 @@ public final class WindowManagementService: WindowManagementServiceProtocol {
             self.logger.debug("Skipping visualizer connection (running inside Mac app)")
         }
     }
+
+    public convenience init() {
+        self.init(
+            applicationService: nil,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(applicationService: any ApplicationServiceProtocol) {
+        self.init(
+            applicationService: applicationService,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(feedbackClient: any AutomationFeedbackClient) {
+        self.init(
+            applicationService: nil,
+            feedbackClient: feedbackClient
+        )
+    }
 }
 
 @MainActor
 extension WindowManagementService {
     public func closeWindow(target: WindowTarget) async throws {
         let trackedWindowID = try? await self.listWindows(target: target).first?.windowID
-        let trackedAppIdentifier: String? = switch target {
-        case let .application(appIdentifier): appIdentifier
-        case let .applicationAndTitle(appIdentifier, _): appIdentifier
-        case let .index(appIdentifier, _): appIdentifier
-        default: nil
-        }
+        let trackedAppIdentifier: String? = {
+            switch target {
+            case let .application(appIdentifier): return appIdentifier
+            case let .applicationAndTitle(appIdentifier, _): return appIdentifier
+            case let .index(appIdentifier, _): return appIdentifier
+            default: return nil
+            }
+        }()
 
         // Get window bounds for animation
         var windowBounds: CGRect?
@@ -341,20 +364,22 @@ extension WindowManagementService {
 
         if !success {
             // Get more context about the window for better error messages
-            let windowInfo = switch target {
-            case .frontmost:
-                "frontmost window"
-            case let .application(app):
-                "window for app '\(app)'"
-            case let .title(title):
-                "window with title containing '\(title)'"
-            case let .index(app, index):
-                "window at index \(index) for app '\(app)'"
-            case let .applicationAndTitle(app, title):
-                "window with title '\(title)' for app '\(app)'"
-            case let .windowId(id):
-                "window with ID \(id)"
-            }
+            let windowInfo = {
+                switch target {
+                case .frontmost:
+                    return "frontmost window"
+                case let .application(app):
+                    return "window for app '\(app)'"
+                case let .title(title):
+                    return "window with title containing '\(title)'"
+                case let .index(app, index):
+                    return "window at index \(index) for app '\(app)'"
+                case let .applicationAndTitle(app, title):
+                    return "window with title '\(title)' for app '\(app)'"
+                case let .windowId(id):
+                    return "window with ID \(id)"
+                }
+            }()
 
             self.logger.error("Focus window failed for: \(windowInfo)")
 

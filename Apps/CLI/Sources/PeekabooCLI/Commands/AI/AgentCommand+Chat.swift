@@ -10,7 +10,7 @@ import PeekabooFoundation
 import Tachikoma
 import TauTUI
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension AgentCommand {
     private func ensureChatModePreconditions() -> Bool {
         let flags = AgentChatPreconditions.Flags(

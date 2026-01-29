@@ -240,11 +240,11 @@ struct ResizeCorners: View {
 
     private func cornerPosition(for index: Int, in size: CGSize) -> CGPoint {
         switch index {
-        case 0: CGPoint(x: 0, y: 0) // Top-left
-        case 1: CGPoint(x: size.width, y: 0) // Top-right
-        case 2: CGPoint(x: 0, y: size.height) // Bottom-left
-        case 3: CGPoint(x: size.width, y: size.height) // Bottom-right
-        default: .zero
+        case 0: return CGPoint(x: 0, y: 0) // Top-left
+        case 1: return CGPoint(x: size.width, y: 0) // Top-right
+        case 2: return CGPoint(x: 0, y: size.height) // Bottom-left
+        case 3: return CGPoint(x: size.width, y: size.height) // Bottom-right
+        default: return .zero
         }
     }
 }
@@ -271,19 +271,19 @@ extension WindowOperation {
     var color: Color {
         switch self {
         case .close:
-            .red
+            return .red
         case .minimize:
-            .orange
+            return .orange
         case .maximize:
-            .green
+            return .green
         case .move:
-            .blue
+            return .blue
         case .resize:
-            .purple
+            return .purple
         case .setBounds:
-            .indigo
+            return .indigo
         case .focus:
-            .cyan
+            return .cyan
         }
     }
 
@@ -315,6 +315,7 @@ extension View {
     }
 }
 
+#if swift(>=5.9)
 #Preview {
     VStack(spacing: 50) {
         WindowOperationView(
@@ -330,3 +331,4 @@ extension View {
             .background(Color.black.opacity(0.1))
     }
 }
+#endif

@@ -6,8 +6,8 @@ import SwiftUI
 
 /// Main content area coordinator
 struct StatusBarContentView: View {
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     @Binding var detailsExpanded: Bool
 
@@ -74,7 +74,7 @@ struct EmptyStateView: View {
 
 /// Recent sessions display when no current session.
 struct RecentSessionsView: View {
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var sessionStore: SessionStore
     @Binding var detailsExpanded: Bool
 
     var body: some View {

@@ -20,7 +20,7 @@ private enum AIAssistantPrompts {
 
 // MARK: - AI Assistant Window
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct AIAssistantWindow: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedModel: Model = .openai(.gpt51)
@@ -119,7 +119,7 @@ public struct AIAssistantWindow: View {
 // MARK: - Compact AI Assistant
 
 /// A more compact version suitable for smaller windows or panels
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct CompactAIAssistant: View {
     @State private var model: Model = .openai(.gpt51)
     let systemPrompt: String

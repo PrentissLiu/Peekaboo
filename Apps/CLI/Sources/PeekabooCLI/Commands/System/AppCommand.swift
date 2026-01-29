@@ -236,10 +236,11 @@ struct AppCommand: ParsableCommand {
             }
 
             let expanded = NSString(string: trimmed).expandingTildeInPath
-            let absolutePath: String = if expanded.hasPrefix("/") {
-                expanded
+            let absolutePath: String
+            if expanded.hasPrefix("/") {
+                absolutePath = expanded
             } else {
-                NSString(string: cwd)
+                absolutePath = NSString(string: cwd)
                     .appendingPathComponent(expanded)
             }
 

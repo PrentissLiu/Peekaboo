@@ -6,7 +6,7 @@
 import Foundation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     struct StreamingLoopOutcome {
         let content: String
@@ -551,10 +551,11 @@ extension PeekabooAgentService {
     private func toolResultPayload(from result: AnyAgentToolValue, toolName: String) -> String {
         do {
             let jsonObject = try result.toJSON()
-            var wrapped: [String: Any] = if let dict = jsonObject as? [String: Any] {
-                dict
+            var wrapped: [String: Any]
+            if let dict = jsonObject as? [String: Any] {
+                wrapped = dict
             } else {
-                ["result": jsonObject]
+                wrapped = ["result": jsonObject]
             }
 
             if let summaryText = self.summaryText(from: wrapped, toolName: toolName) {

@@ -3,7 +3,7 @@ import Foundation
 import PeekabooCore
 import UniformTypeIdentifiers
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct ClipboardCommand: OutputFormattable, RuntimeOptionsConfigurable {
     nonisolated(unsafe) static var commandDescription: CommandDescription {

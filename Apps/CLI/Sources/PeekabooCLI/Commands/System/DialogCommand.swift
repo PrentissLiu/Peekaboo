@@ -717,38 +717,42 @@ extension DialogCommand.ClickSubcommand: CommanderBindableCommand {
 // MARK: - Error Handling
 
 private func handleDialogServiceError(_ error: DialogError, jsonOutput: Bool, logger: Logger) {
-    let errorCode: ErrorCode = switch error {
-    case .noActiveDialog:
-        .NO_ACTIVE_DIALOG
-    case .dialogNotFound:
-        .ELEMENT_NOT_FOUND
-    case .noFileDialog:
-        .ELEMENT_NOT_FOUND
-    case .buttonNotFound:
-        .ELEMENT_NOT_FOUND
-    case .fieldNotFound:
-        .ELEMENT_NOT_FOUND
-    case .invalidFieldIndex:
-        .INVALID_INPUT
-    case .noTextFields:
-        .ELEMENT_NOT_FOUND
-    case .noDismissButton:
-        .ELEMENT_NOT_FOUND
-    case .fileVerificationFailed:
-        .FILE_IO_ERROR
-    case .fileSavedToUnexpectedDirectory:
-        .FILE_IO_ERROR
-    }
+    let errorCode: ErrorCode = {
+        switch error {
+        case .noActiveDialog:
+            return .NO_ACTIVE_DIALOG
+        case .dialogNotFound:
+            return .ELEMENT_NOT_FOUND
+        case .noFileDialog:
+            return .ELEMENT_NOT_FOUND
+        case .buttonNotFound:
+            return .ELEMENT_NOT_FOUND
+        case .fieldNotFound:
+            return .ELEMENT_NOT_FOUND
+        case .invalidFieldIndex:
+            return .INVALID_INPUT
+        case .noTextFields:
+            return .ELEMENT_NOT_FOUND
+        case .noDismissButton:
+            return .ELEMENT_NOT_FOUND
+        case .fileVerificationFailed:
+            return .FILE_IO_ERROR
+        case .fileSavedToUnexpectedDirectory:
+            return .FILE_IO_ERROR
+        }
+    }()
 
     if jsonOutput {
-        let details: String? = switch error {
-        case let .fileVerificationFailed(expectedPath):
-            "expected_path=\(expectedPath)"
-        case let .fileSavedToUnexpectedDirectory(expectedDirectory, actualDirectory, actualPath):
-            "expected_directory=\(expectedDirectory) actual_directory=\(actualDirectory) actual_path=\(actualPath)"
-        default:
-            nil
-        }
+        let details: String? = {
+            switch error {
+            case let .fileVerificationFailed(expectedPath):
+                return "expected_path=\(expectedPath)"
+            case let .fileSavedToUnexpectedDirectory(expectedDirectory, actualDirectory, actualPath):
+                return "expected_directory=\(expectedDirectory) actual_directory=\(actualDirectory) actual_path=\(actualPath)"
+            default:
+                return nil
+            }
+        }()
         let response = JSONResponse(
             success: false,
             error: ErrorInfo(

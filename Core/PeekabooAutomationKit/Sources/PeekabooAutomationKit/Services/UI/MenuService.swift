@@ -24,10 +24,10 @@ public final class MenuService: MenuServiceProtocol {
     var menuCache: [String: (expiresAt: Date, structure: MenuStructure)] = [:]
 
     public init(
-        applicationService: (any ApplicationServiceProtocol)? = nil,
+        applicationService: (any ApplicationServiceProtocol)?,
         traversalPolicy: SearchPolicy = .balanced,
         logger: Logger = Logger(subsystem: "boo.peekaboo.core", category: "MenuService"),
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient(),
+        feedbackClient: any AutomationFeedbackClient,
         partialMatchEnabled: Bool = true,
         cacheTTL: TimeInterval = 2.0)
     {
@@ -38,6 +38,27 @@ public final class MenuService: MenuServiceProtocol {
         self.partialMatchEnabled = partialMatchEnabled
         self.cacheTTL = cacheTTL
         self.connectFeedbackIfNeeded()
+    }
+
+    public convenience init() {
+        self.init(
+            applicationService: nil,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(applicationService: any ApplicationServiceProtocol) {
+        self.init(
+            applicationService: applicationService,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(feedbackClient: any AutomationFeedbackClient) {
+        self.init(
+            applicationService: nil,
+            feedbackClient: feedbackClient
+        )
     }
 
     private func connectFeedbackIfNeeded() {

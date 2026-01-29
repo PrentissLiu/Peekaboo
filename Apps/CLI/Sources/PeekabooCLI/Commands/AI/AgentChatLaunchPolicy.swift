@@ -20,7 +20,7 @@ struct AgentChatLaunchContext {
 }
 
 /// Determines how the agent should launch chat mode based on flags and terminal context.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 struct AgentChatLaunchPolicy {
     func strategy(for context: AgentChatLaunchContext) -> ChatLaunchStrategy {
         if context.chatFlag {

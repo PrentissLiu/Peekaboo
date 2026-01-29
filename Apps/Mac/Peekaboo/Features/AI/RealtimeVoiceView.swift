@@ -10,7 +10,7 @@ import TachikomaAudio
 
 /// Real-time voice conversation interface using OpenAI Realtime API
 struct RealtimeVoiceView: View {
-    @Environment(RealtimeVoiceService.self) private var realtimeService
+    @EnvironmentObject private var realtimeService: RealtimeVoiceService
     @Environment(\.dismiss) private var dismiss
 
     @State private var isConnecting = false
@@ -358,7 +358,7 @@ struct RealtimeVoiceView: View {
 // MARK: - Voice Settings View
 
 struct RealtimeVoiceSettingsView: View {
-    @Environment(RealtimeVoiceService.self) private var realtimeService
+    @EnvironmentObject private var realtimeService: RealtimeVoiceService
     @AppStorage("realtimeVoice") private var selectedVoice = "alloy"
     @AppStorage("realtimeInstructions") private var customInstructions = ""
     @AppStorage("realtimeVAD") private var useVAD = true

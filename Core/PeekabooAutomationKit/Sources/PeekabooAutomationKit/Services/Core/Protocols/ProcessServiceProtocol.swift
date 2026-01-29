@@ -1,7 +1,7 @@
 import Foundation
 
 /// Service for executing Peekaboo automation scripts
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public protocol ProcessServiceProtocol: Sendable {
     /// Load and validate a Peekaboo script from file

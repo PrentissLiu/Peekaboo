@@ -121,22 +121,22 @@ public enum ErrorStandardizer {
 // MARK: - Error Recovery Suggestions
 
 extension StandardizedError {
-    public nonisolated var recoverySuggestion: String? {
+    public var recoverySuggestion: String? {
         switch code {
         case .screenRecordingPermissionDenied:
-            "Grant Screen Recording permission in System Settings"
+            return "Grant Screen Recording permission in System Settings"
         case .accessibilityPermissionDenied:
-            "Grant Accessibility permission in System Settings"
+            return "Grant Accessibility permission in System Settings"
         case .applicationNotFound:
-            "Ensure the application is installed and running"
+            return "Ensure the application is installed and running"
         case .windowNotFound:
-            "Check that the application has open windows"
+            return "Check that the application has open windows"
         case .timeout:
-            "Try the operation again or increase the timeout"
+            return "Try the operation again or increase the timeout"
         case .ambiguousAppIdentifier:
-            "Use a more specific application name or bundle ID"
+            return "Use a more specific application name or bundle ID"
         default:
-            nil
+            return nil
         }
     }
 }

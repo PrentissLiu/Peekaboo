@@ -16,13 +16,14 @@ extension SeeCommand {
         context: MenuBarPopoverContext,
         windowList: [[String: Any]]
     ) -> MenuBarCandidateState {
-        let filteredWindowList: [[String: Any]] = if context.canFilterByOwnerPid {
-            windowList.filter { info in
+        let filteredWindowList: [[String: Any]]
+        if context.canFilterByOwnerPid {
+            filteredWindowList = windowList.filter { info in
                 guard let ownerPID = self.ownerPid(from: info) else { return false }
                 return context.ownerPidSet.contains(ownerPID)
             }
         } else {
-            windowList
+            filteredWindowList = windowList
         }
 
         let usedFilteredWindowList = context.canFilterByOwnerPid &&

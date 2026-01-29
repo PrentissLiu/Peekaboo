@@ -2,11 +2,11 @@ import PeekabooCore
 import SwiftUI
 
 struct MainWindow: View {
-    @Environment(PeekabooSettings.self) private var settings
-    @Environment(SessionStore.self) private var sessionStore
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SpeechRecognizer.self) private var speechRecognizer
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var settings: PeekabooSettings
+    @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var speechRecognizer: SpeechRecognizer
+    @EnvironmentObject private var permissions: Permissions
 
     @State private var inputText = ""
     @State private var isProcessing = false
@@ -116,7 +116,7 @@ struct MainWindow: View {
             .help("Show sessions")
             .popover(isPresented: self.$showSessionList) {
                 SessionListPopover()
-                    .environment(self.sessionStore)
+                    .environmentObject(self.sessionStore)
                     .frame(width: 300, height: 400)
             }
 
@@ -521,7 +521,7 @@ struct MessageRow: View {
 // MARK: - Session List Popover
 
 struct SessionListPopover: View {
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var sessionStore: SessionStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -582,7 +582,7 @@ struct SessionListPopover: View {
 
 // MARK: - Tool Call View
 
-@available(macOS 15.0, *)
+@available(macOS 13.3, *)
 struct MainWindowToolCallView: View {
     let toolCall: ConversationToolCall
     @State private var appeared = false

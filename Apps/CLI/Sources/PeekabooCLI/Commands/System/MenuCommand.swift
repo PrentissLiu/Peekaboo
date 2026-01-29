@@ -204,20 +204,22 @@ extension MenuCommand {
 
         private func handleMenuError(_ error: MenuError) {
             if self.jsonOutput {
-                let errorCode: ErrorCode = switch error {
-                case .menuBarNotFound:
-                    .MENU_BAR_NOT_FOUND
-                case .menuItemNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .submenuNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuExtraNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuItemDisabled:
-                    .INTERACTION_FAILED
-                case .menuOperationFailed:
-                    .INTERACTION_FAILED
-                }
+                let errorCode: ErrorCode = {
+                    switch error {
+                    case .menuBarNotFound:
+                        return .MENU_BAR_NOT_FOUND
+                    case .menuItemNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .submenuNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuExtraNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuItemDisabled:
+                        return .INTERACTION_FAILED
+                    case .menuOperationFailed:
+                        return .INTERACTION_FAILED
+                    }
+                }()
 
                 outputError(
                     message: error.localizedDescription,
@@ -349,20 +351,22 @@ extension MenuCommand {
 
         private func handleMenuError(_ error: MenuError) {
             if self.jsonOutput {
-                let errorCode: ErrorCode = switch error {
-                case .menuBarNotFound:
-                    .MENU_BAR_NOT_FOUND
-                case .menuItemNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .submenuNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuExtraNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuItemDisabled:
-                    .INTERACTION_FAILED
-                case .menuOperationFailed:
-                    .INTERACTION_FAILED
-                }
+                let errorCode: ErrorCode = {
+                    switch error {
+                    case .menuBarNotFound:
+                        return .MENU_BAR_NOT_FOUND
+                    case .menuItemNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .submenuNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuExtraNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuItemDisabled:
+                        return .INTERACTION_FAILED
+                    case .menuOperationFailed:
+                        return .INTERACTION_FAILED
+                    }
+                }()
 
                 outputError(
                     message: error.localizedDescription,
@@ -628,20 +632,22 @@ extension MenuCommand {
 
         private func handleMenuError(_ error: MenuError) {
             if self.jsonOutput {
-                let errorCode: ErrorCode = switch error {
-                case .menuBarNotFound:
-                    .MENU_BAR_NOT_FOUND
-                case .menuItemNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .submenuNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuExtraNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuItemDisabled:
-                    .INTERACTION_FAILED
-                case .menuOperationFailed:
-                    .INTERACTION_FAILED
-                }
+                let errorCode: ErrorCode = {
+                    switch error {
+                    case .menuBarNotFound:
+                        return .MENU_BAR_NOT_FOUND
+                    case .menuItemNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .submenuNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuExtraNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuItemDisabled:
+                        return .INTERACTION_FAILED
+                    case .menuOperationFailed:
+                        return .INTERACTION_FAILED
+                    }
+                }()
 
                 outputError(
                     message: error.localizedDescription,
@@ -873,20 +879,22 @@ extension MenuCommand {
 
         private func handleMenuError(_ error: MenuError) {
             if self.jsonOutput {
-                let errorCode: ErrorCode = switch error {
-                case .menuBarNotFound:
-                    .MENU_BAR_NOT_FOUND
-                case .menuItemNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .submenuNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuExtraNotFound:
-                    .MENU_ITEM_NOT_FOUND
-                case .menuItemDisabled:
-                    .INTERACTION_FAILED
-                case .menuOperationFailed:
-                    .INTERACTION_FAILED
-                }
+                let errorCode: ErrorCode = {
+                    switch error {
+                    case .menuBarNotFound:
+                        return .MENU_BAR_NOT_FOUND
+                    case .menuItemNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .submenuNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuExtraNotFound:
+                        return .MENU_ITEM_NOT_FOUND
+                    case .menuItemDisabled:
+                        return .INTERACTION_FAILED
+                    case .menuOperationFailed:
+                        return .INTERACTION_FAILED
+                    }
+                }()
 
                 outputError(
                     message: error.localizedDescription,

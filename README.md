@@ -4,8 +4,8 @@
 
 [![npm package](https://img.shields.io/badge/npm_package-3.0.0--beta1-brightgreen?logo=npm&logoColor=white&style=flat-square)](https://www.npmjs.com/package/@steipete/peekaboo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffd60a?style=flat-square)](https://opensource.org/licenses/MIT)
-[![macOS 15.0+ (Sequoia)](https://img.shields.io/badge/macOS-15.0%2B_(Sequoia)-0078d7?logo=apple&logoColor=white&style=flat-square)](https://www.apple.com/macos/)
-[![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white&style=flat-square)](https://swift.org/)
+[![macOS 13.3+ (Ventura)](https://img.shields.io/badge/macOS-13.3%2B_(Ventura)-0078d7?logo=apple&logoColor=white&style=flat-square)](https://www.apple.com/macos/)
+[![Swift 5.8](https://img.shields.io/badge/Swift-5.8-F05138?logo=swift&logoColor=white&style=flat-square)](https://swift.org/)
 [![node >=22](https://img.shields.io/badge/node-%3E%3D22.0.0-2ea44f?logo=node.js&logoColor=white&style=flat-square)](https://nodejs.org/)
 [![Download macOS](https://img.shields.io/badge/Download-macOS-000000?logo=apple&logoColor=white&style=flat-square)](https://github.com/steipete/peekaboo/releases/latest)
 [![Homebrew](https://img.shields.io/badge/Homebrew-steipete%2Ftap-b28f62?logo=homebrew&logoColor=white&style=flat-square)](https://github.com/steipete/homebrew-tap)
@@ -112,7 +112,7 @@ Set providers via `PEEKABOO_AI_PROVIDERS` or `peekaboo config add`.
 - Service API reference: [docs/service-api-reference.md](docs/service-api-reference.md)
 
 ## Development basics
-- Requirements: macOS 15+, Xcode 16+/Swift 6.2. Node 22+ only if you run the pnpm docs/build helper scripts (core CLI/app/MCP are Swift-only).
+- Requirements: macOS 13.3+, Xcode 14.3.1/Swift 5.8. Node 22+ only if you run the pnpm docs/build helper scripts (core CLI/app/MCP are Swift-only).
 - Install deps: `pnpm install` then `pnpm run build:cli` or `pnpm run test:safe`.
 - Lint/format: `pnpm run lint && pnpm run format`.
 

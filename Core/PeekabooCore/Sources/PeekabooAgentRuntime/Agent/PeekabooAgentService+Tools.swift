@@ -11,7 +11,7 @@ import TachikomaMCP
 
 // MARK: - Tool Creation Extension
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     private func makeToolContext() -> MCPToolContext {
         MCPToolContext(services: self.services)
@@ -409,12 +409,13 @@ extension PeekabooAgentService {
                 ],
                 required: []),
             execute: { arguments in
-                let message: String = if let messageArg = arguments["message"],
-                                         let msg = messageArg.stringValue
+                let message: String
+                if let messageArg = arguments["message"],
+                   let msg = messageArg.stringValue
                 {
-                    msg
+                    message = msg
                 } else {
-                    "Task completed successfully"
+                    message = "Task completed successfully"
                 }
                 return AnyAgentToolValue(string: "\(AgentDisplayTokens.Status.success) \(message)")
             })
@@ -514,13 +515,13 @@ extension PeekabooAgentService {
             return AgentToolParameterItems(type: AgentToolParameterProperty.ParameterType.string.rawValue)
         }
 
-        let itemType: AgentToolParameterProperty.ParameterType = if case let .string(typeString) = itemsDict["type"],
-                                                                    let resolved = AgentToolParameterProperty
-                                                                        .ParameterType(rawValue: typeString)
+        let itemType: AgentToolParameterProperty.ParameterType
+        if case let .string(typeString) = itemsDict["type"],
+           let resolved = AgentToolParameterProperty.ParameterType(rawValue: typeString)
         {
-            resolved
+            itemType = resolved
         } else {
-            .string
+            itemType = .string
         }
 
         return AgentToolParameterItems(

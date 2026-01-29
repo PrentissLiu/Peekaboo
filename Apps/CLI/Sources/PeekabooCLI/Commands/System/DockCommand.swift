@@ -450,22 +450,24 @@ extension DockCommand.ListSubcommand: CommanderBindableCommand {
 // MARK: - Error Handling
 
 private func handleDockServiceError(_ error: DockError, jsonOutput: Bool, logger: Logger) {
-    let errorCode: ErrorCode = switch error {
-    case .dockNotFound:
-        .DOCK_NOT_FOUND
-    case .dockListNotFound:
-        .DOCK_LIST_NOT_FOUND
-    case .itemNotFound:
-        .DOCK_ITEM_NOT_FOUND
-    case .menuItemNotFound:
-        .MENU_ITEM_NOT_FOUND
-    case .positionNotFound:
-        .POSITION_NOT_FOUND
-    case .launchFailed:
-        .INTERACTION_FAILED
-    case .scriptError:
-        .SCRIPT_ERROR
-    }
+    let errorCode: ErrorCode = {
+        switch error {
+        case .dockNotFound:
+            return .DOCK_NOT_FOUND
+        case .dockListNotFound:
+            return .DOCK_LIST_NOT_FOUND
+        case .itemNotFound:
+            return .DOCK_ITEM_NOT_FOUND
+        case .menuItemNotFound:
+            return .MENU_ITEM_NOT_FOUND
+        case .positionNotFound:
+            return .POSITION_NOT_FOUND
+        case .launchFailed:
+            return .INTERACTION_FAILED
+        case .scriptError:
+            return .SCRIPT_ERROR
+        }
+    }()
 
     if jsonOutput {
         let response = JSONResponse(

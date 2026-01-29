@@ -75,12 +75,13 @@ struct VisionToolFormatter: MacToolFormatterProtocol {
     private func formatScreenshotSummary(_ args: [String: Any]) -> String {
         var parts = ["Screenshot"]
 
-        let target: String = if let mode = args["mode"] as? String {
-            mode == "window" ? "active window" : mode
+        let target: String
+        if let mode = args["mode"] as? String {
+            target = mode == "window" ? "active window" : mode
         } else if let app = args["app"] as? String {
-            app
+            target = app
         } else {
-            "full screen"
+            target = "full screen"
         }
         parts.append(target)
 

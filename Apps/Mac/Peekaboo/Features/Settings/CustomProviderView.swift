@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Custom provider management view for adding, editing, and removing AI providers
 struct CustomProviderView: View {
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
     @State private var showingAddProvider = false
     @State private var providerToEdit: IdentifiableCustomProvider?
     @State private var selectedProviderId: String?
@@ -234,7 +234,7 @@ struct CustomProviderRowView: View {
 /// Edit custom provider sheet
 struct EditCustomProviderView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
 
     let providerId: String
     @State private var name: String

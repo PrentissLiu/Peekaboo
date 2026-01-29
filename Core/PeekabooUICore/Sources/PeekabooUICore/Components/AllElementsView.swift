@@ -6,11 +6,10 @@
 //
 
 import AppKit
-import Observation
 import SwiftUI
 
 public struct AllElementsView: View {
-    @Bindable private var overlayManager: OverlayManager
+    @ObservedObject private var overlayManager: OverlayManager
     @State private var searchText = ""
     @State private var selectedCategory: ElementFilterCategory = .all
     @State private var showOnlyActionable = false
@@ -38,7 +37,7 @@ public struct AllElementsView: View {
     }
 
     public init(overlayManager: OverlayManager) {
-        self._overlayManager = Bindable(overlayManager)
+        self._overlayManager = ObservedObject(wrappedValue: overlayManager)
     }
 
     public var body: some View {
@@ -154,35 +153,37 @@ public struct AllElementsView: View {
     private var filteredElements: [OverlayManager.UIElement] {
         self.allElements.filter { element in
             // Category filter
-            let matchesCategory: Bool = switch self.selectedCategory {
-            case .all:
-                true
-            case .buttons:
-                ["AXButton", "AXPopUpButton"].contains(element.role)
-            case .textInputs:
-                ["AXTextField", "AXTextArea"].contains(element.role)
-            case .links:
-                element.role == "AXLink"
-            case .controls:
-                ["AXSlider", "AXCheckBox", "AXRadioButton", "AXPopUpButton"].contains(element.role)
-            case .containers:
-                ["AXGroup", "AXScrollArea", "AXTable", "AXOutline"].contains(element.role)
-            case .other:
-                ![
-                    "AXButton",
-                    "AXPopUpButton",
-                    "AXTextField",
-                    "AXTextArea",
-                    "AXLink",
-                    "AXSlider",
-                    "AXCheckBox",
-                    "AXRadioButton",
-                    "AXGroup",
-                    "AXScrollArea",
-                    "AXTable",
-                    "AXOutline",
-                ].contains(element.role)
-            }
+            let matchesCategory: Bool = {
+                switch self.selectedCategory {
+                case .all:
+                    return true
+                case .buttons:
+                    return ["AXButton", "AXPopUpButton"].contains(element.role)
+                case .textInputs:
+                    return ["AXTextField", "AXTextArea"].contains(element.role)
+                case .links:
+                    return element.role == "AXLink"
+                case .controls:
+                    return ["AXSlider", "AXCheckBox", "AXRadioButton", "AXPopUpButton"].contains(element.role)
+                case .containers:
+                    return ["AXGroup", "AXScrollArea", "AXTable", "AXOutline"].contains(element.role)
+                case .other:
+                    return ![
+                        "AXButton",
+                        "AXPopUpButton",
+                        "AXTextField",
+                        "AXTextArea",
+                        "AXLink",
+                        "AXSlider",
+                        "AXCheckBox",
+                        "AXRadioButton",
+                        "AXGroup",
+                        "AXScrollArea",
+                        "AXTable",
+                        "AXOutline",
+                    ].contains(element.role)
+                }
+            }()
 
             // Actionable filter
             let matchesActionable = !self.showOnlyActionable || element.isActionable
@@ -207,7 +208,7 @@ public struct AllElementsView: View {
 struct AppElementSection: View {
     let appBundleID: String
     let elements: [OverlayManager.UIElement]
-    @Bindable private var overlayManager: OverlayManager
+    @ObservedObject private var overlayManager: OverlayManager
     @State private var isExpanded = true
 
     init(
@@ -217,7 +218,7 @@ struct AppElementSection: View {
     {
         self.appBundleID = appBundleID
         self.elements = elements
-        self._overlayManager = Bindable(overlayManager)
+        self._overlayManager = ObservedObject(wrappedValue: overlayManager)
     }
 
     var appName: String {
@@ -277,12 +278,12 @@ struct AppElementSection: View {
 
 struct ElementRow: View {
     let element: OverlayManager.UIElement
-    @Bindable private var overlayManager: OverlayManager
+    @ObservedObject private var overlayManager: OverlayManager
     @State private var isHovered = false
 
     init(element: OverlayManager.UIElement, overlayManager: OverlayManager) {
         self.element = element
-        self._overlayManager = Bindable(overlayManager)
+        self._overlayManager = ObservedObject(wrappedValue: overlayManager)
     }
 
     var isSelected: Bool {

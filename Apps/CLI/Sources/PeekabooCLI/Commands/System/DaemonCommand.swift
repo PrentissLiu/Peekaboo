@@ -260,10 +260,11 @@ extension DaemonCommand {
             let pollInterval = TimeInterval(Double(self.pollIntervalMs ?? 1000) / 1000.0)
             let socketPath = self.bridgeSocket ?? PeekabooBridgeConstants.peekabooSocketPath
 
-            let config: PeekabooDaemon.Configuration = if self.mode.lowercased() == "mcp" {
-                .mcp(bridgeSocketPath: socketPath, windowPollInterval: pollInterval)
+            let config: PeekabooDaemon.Configuration
+            if self.mode.lowercased() == "mcp" {
+                config = .mcp(bridgeSocketPath: socketPath, windowPollInterval: pollInterval)
             } else {
-                .manual(bridgeSocketPath: socketPath, windowPollInterval: pollInterval)
+                config = .manual(bridgeSocketPath: socketPath, windowPollInterval: pollInterval)
             }
 
             let daemon = PeekabooDaemon(configuration: config)

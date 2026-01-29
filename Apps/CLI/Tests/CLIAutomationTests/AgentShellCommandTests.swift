@@ -39,7 +39,7 @@ import Testing
      }
 
      @Test("Agent executor handles shell commands")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func executorHandlesShellCommand() async throws {
          let executor = AgentExecutor(verbose: false)
 
@@ -64,7 +64,7 @@ import Testing
      }
 
      @Test("Shell command handles errors correctly")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func shellCommandErrorHandling() async throws {
          let executor = AgentExecutor(verbose: false)
 
@@ -89,7 +89,7 @@ import Testing
      }
 
      @Test("Shell command respects timeout")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func shellCommandTimeout() async throws {
          let executor = AgentExecutor(verbose: false)
 
@@ -114,7 +114,7 @@ import Testing
      }
 
      @Test("Shell command uses zsh")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func shellCommandUsesZsh() async throws {
          let executor = AgentExecutor(verbose: false)
 
@@ -140,7 +140,7 @@ import Testing
      }
 
      @Test("Shell command handles complex commands")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func shellCommandComplexCommands() async throws {
          let executor = AgentExecutor(verbose: false)
 
@@ -165,7 +165,7 @@ import Testing
      }
 
      @Test("Shell command validates required parameters")
-     @available(macOS 14.0, *)
+     @available(macOS 13.3, *)
      func shellCommandParameterValidation() async throws {
          let executor = AgentExecutor(verbose: false)
 

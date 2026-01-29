@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import PeekabooCore
 import SwiftUI
@@ -30,9 +31,8 @@ enum ToolExecutionStatus {
 ///
 /// This class provides a clean interface to the PeekabooCore agent service,
 /// handling task execution and real-time event updates.
-@Observable
 @MainActor
-final class PeekabooAgent {
+final class PeekabooAgent: ObservableObject {
     // MARK: - Properties
 
     private let services: PeekabooServices
@@ -40,42 +40,39 @@ final class PeekabooAgent {
     private let settings: PeekabooSettings
 
     /// Track current processing state
-    @ObservationIgnored
     private var processingTask: Task<Void, Error>?
 
     /// Current session ID for continuity
-    private(set) var currentSessionId: String?
+    @Published private(set) var currentSessionId: String?
 
     /// Whether the agent is currently processing
-    private(set) var isProcessing = false
+    @Published private(set) var isProcessing = false
 
     /// Last error message if any
-    private(set) var lastError: String?
+    @Published private(set) var lastError: String?
 
     /// Current task description being processed
-    private(set) var currentTask: String = ""
+    @Published private(set) var currentTask: String = ""
 
     /// Current tool being executed
-    private(set) var currentTool: String?
+    @Published private(set) var currentTool: String?
 
     /// Current tool arguments for display
-    private(set) var currentToolArgs: String?
+    @Published private(set) var currentToolArgs: String?
 
     /// Whether agent is thinking (not executing tools)
-    private(set) var isThinking = false
+    @Published private(set) var isThinking = false
 
     /// Current thinking content
-    private(set) var currentThinkingContent: String?
+    @Published private(set) var currentThinkingContent: String?
 
     /// Tool execution history for current task
-    private(set) var toolExecutionHistory: [ToolExecution] = []
+    @Published private(set) var toolExecutionHistory: [ToolExecution] = []
 
     /// Task execution start time
-    @ObservationIgnored
     private var taskStartTime: Date?
 
     /// Token usage from last execution
-    @ObservationIgnored
     private var lastTokenUsage: Usage?
 
     /// Get current token usage
@@ -89,7 +86,6 @@ final class PeekabooAgent {
     }
 
     /// Store the last failed task for retry functionality
-    @ObservationIgnored
     private var lastFailedTask: String?
 
     /// Get the last failed task (for retry button)
@@ -145,16 +141,18 @@ final class PeekabooAgent {
         // Otherwise, transcribe the audio using Tachikoma and then execute
         do {
             // Create AudioData from the raw data
-            let audioFormat: AudioFormat = switch mimeType {
-            case "audio/wav": .wav
-            case "audio/mp3": .mp3
-            case "audio/flac": .flac
-            case "audio/opus": .opus
-            case "audio/m4a": .m4a
-            case "audio/aac": .aac
-            case "audio/ogg": .ogg
-            default: .wav // Default fallback
-            }
+            let audioFormat: AudioFormat = {
+                switch mimeType {
+                case "audio/wav": return .wav
+                case "audio/mp3": return .mp3
+                case "audio/flac": return .flac
+                case "audio/opus": return .opus
+                case "audio/m4a": return .m4a
+                case "audio/aac": return .aac
+                case "audio/ogg": return .ogg
+                default: return .wav // Default fallback
+                }
+            }()
 
             let audioDataStruct = AudioData(
                 data: audioData,

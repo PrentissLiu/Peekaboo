@@ -22,25 +22,25 @@ extension DialogError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .noActiveDialog:
-            "No active dialog window found."
+            return "No active dialog window found."
         case .dialogNotFound:
-            "Dialog not found."
+            return "Dialog not found."
         case .noFileDialog:
-            "No file dialog (Save/Open) found."
+            return "No file dialog (Save/Open) found."
         case let .buttonNotFound(name):
-            "Button not found: \(name)"
+            return "Button not found: \(name)"
         case .fieldNotFound:
-            "Field not found."
+            return "Field not found."
         case .invalidFieldIndex:
-            "Invalid field index."
+            return "Invalid field index."
         case .noTextFields:
-            "No text fields found in dialog."
+            return "No text fields found in dialog."
         case .noDismissButton:
-            "No dismiss button found in dialog."
+            return "No dismiss button found in dialog."
         case let .fileVerificationFailed(expectedPath):
-            "Dialog reported success, but the saved file did not appear at: \(expectedPath)"
+            return "Dialog reported success, but the saved file did not appear at: \(expectedPath)"
         case let .fileSavedToUnexpectedDirectory(expectedDirectory, actualDirectory, actualPath):
-            "Saved file landed in '\(actualDirectory)', expected '\(expectedDirectory)' (actual: \(actualPath))"
+            return "Saved file landed in '\(actualDirectory)', expected '\(expectedDirectory)' (actual: \(actualPath))"
         }
     }
 }
@@ -56,8 +56,8 @@ public final class DialogService: DialogServiceProtocol {
     private let feedbackClient: any AutomationFeedbackClient
 
     public init(
-        applicationService: (any ApplicationServiceProtocol)? = nil,
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient())
+        applicationService: (any ApplicationServiceProtocol)?,
+        feedbackClient: any AutomationFeedbackClient)
     {
         self.applicationService = applicationService ?? ApplicationService()
         self.feedbackClient = feedbackClient
@@ -70,6 +70,20 @@ public final class DialogService: DialogServiceProtocol {
         } else {
             self.logger.debug("Skipping visualizer connection (running inside Mac app)")
         }
+    }
+
+    public convenience init() {
+        self.init(
+            applicationService: nil,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(applicationService: any ApplicationServiceProtocol) {
+        self.init(
+            applicationService: applicationService,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
     }
 }
 
@@ -388,10 +402,11 @@ extension DialogService {
         let resolvedButtonTitle = targetButton.title() ?? buttonText
         let resolvedButtonIdentifier = targetButton.attribute(identifierAttribute)
 
-        let buttonBounds: CGRect = if let position = targetButton.position(), let size = targetButton.size() {
-            CGRect(origin: position, size: size)
+        let buttonBounds: CGRect
+        if let position = targetButton.position(), let size = targetButton.size() {
+            buttonBounds = CGRect(origin: position, size: size)
         } else {
-            .zero
+            buttonBounds = .zero
         }
 
         if buttonBounds != .zero {
@@ -795,11 +810,16 @@ extension DialogService {
 
     private func mapSpecialKey(code: CGKeyCode) -> String? {
         switch code {
-        case 0x24: "return"
-        case 0x35: "escape"
-        case 0x33: "delete"
-        case 0x30: "tab"
-        default: nil
+        case 0x24:
+            return "return"
+        case 0x35:
+            return "escape"
+        case 0x33:
+            return "delete"
+        case 0x30:
+            return "tab"
+        default:
+            return nil
         }
     }
 
@@ -937,12 +957,13 @@ extension DialogService {
         var isDirectory: ObjCBool = false
         let exists = FileManager.default.fileExists(atPath: expandedPath, isDirectory: &isDirectory)
 
-        let directoryPath: String = if exists, !isDirectory.boolValue {
-            targetURL.deletingLastPathComponent().path
+        let directoryPath: String
+        if exists, !isDirectory.boolValue {
+            directoryPath = targetURL.deletingLastPathComponent().path
         } else if !targetURL.pathExtension.isEmpty {
-            targetURL.deletingLastPathComponent().path
+            directoryPath = targetURL.deletingLastPathComponent().path
         } else {
-            expandedPath
+            directoryPath = expandedPath
         }
 
         try await self.navigateToDirectory(directoryPath: directoryPath, in: dialog, ensureExpanded: ensureExpanded)
@@ -1154,7 +1175,7 @@ extension DialogService {
         let preferredWindows: [Element] = [
             appElement.mainWindow(),
             appElement.focusedWindow(),
-        ].compactMap(\.self)
+        ].compactMap { $0 }
 
         let candidates = (preferredWindows + windows)
 
@@ -1255,12 +1276,13 @@ extension DialogService {
             return 50
         }
 
-        let fieldsToTry: [Element] = if let saveAsField = textFields.first(where: { field in
+        let fieldsToTry: [Element]
+        if let saveAsField = textFields.first(where: { field in
             field.attribute(identifierAttribute) == "saveAsNameTextField"
         }) {
-            [saveAsField]
+            fieldsToTry = [saveAsField]
         } else {
-            textFields
+            fieldsToTry = textFields
                 .filter { $0.isEnabled() ?? true }
                 .compactMap { field -> (field: Element, score: Int, position: CGPoint)? in
                     guard let position = field.position() else { return nil }

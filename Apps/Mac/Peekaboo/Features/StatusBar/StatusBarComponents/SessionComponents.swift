@@ -165,10 +165,11 @@ struct CurrentSessionPreview: View {
 // MARK: - Helper Functions
 
 func formatSessionDuration(_ session: ConversationSession) -> String {
-    let duration: TimeInterval = if let lastMessage = session.messages.last {
-        lastMessage.timestamp.timeIntervalSince(session.startTime)
+    let duration: TimeInterval
+    if let lastMessage = session.messages.last {
+        duration = lastMessage.timestamp.timeIntervalSince(session.startTime)
     } else {
-        Date().timeIntervalSince(session.startTime)
+        duration = Date().timeIntervalSince(session.startTime)
     }
 
     let formatter = DateComponentsFormatter()

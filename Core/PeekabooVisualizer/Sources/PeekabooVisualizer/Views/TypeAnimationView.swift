@@ -63,33 +63,33 @@ struct TypeAnimationView: View {
         var backgroundColor: Color {
             switch self {
             case .classic:
-                Color.gray.opacity(0.7) // Semi-transparent
+                return Color.gray.opacity(0.7) // Semi-transparent
             case .modern:
-                Color.black.opacity(0.6) // Semi-transparent
+                return Color.black.opacity(0.6) // Semi-transparent
             case .ghostly:
-                Color.purple.opacity(0.2) // Very transparent
+                return Color.purple.opacity(0.2) // Very transparent
             }
         }
 
         var keyColor: Color {
             switch self {
             case .classic:
-                Color.white
+                return Color.white
             case .modern:
-                Color.gray
+                return Color.gray
             case .ghostly:
-                Color.purple.opacity(0.5)
+                return Color.purple.opacity(0.5)
             }
         }
 
         var pressedKeyColor: Color {
             switch self {
             case .classic:
-                Color.blue
+                return Color.blue
             case .modern:
-                Color.blue.opacity(0.8)
+                return Color.blue.opacity(0.8)
             case .ghostly:
-                Color.purple
+                return Color.purple
             }
         }
     }
@@ -320,6 +320,7 @@ struct SpecialKeyView: View {
 // MARK: - Preview
 
 #if DEBUG
+#if swift(>=5.9)
 #Preview("Modern Theme") {
     TypeAnimationView(
         keys: ["H", "e", "l", "l", "o", " ", "W", "o", "r", "l", "d"],
@@ -346,4 +347,5 @@ struct SpecialKeyView: View {
         .frame(width: 600, height: 300)
         .background(Color.gray.opacity(0.1))
 }
+#endif
 #endif

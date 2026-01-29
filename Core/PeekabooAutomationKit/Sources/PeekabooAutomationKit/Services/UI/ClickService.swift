@@ -215,7 +215,7 @@ public final class ClickService {
             let description = element.attributes["description"]?.lowercased()
             let role = element.attributes["role"]?.lowercased()
 
-            let candidates = [label, value, identifier, title, description, role].compactMap(\.self)
+            let candidates = [label, value, identifier, title, description, role].compactMap { $0 }
             guard candidates.contains(where: { $0.contains(queryLower) }) else { continue }
 
             var score = 0

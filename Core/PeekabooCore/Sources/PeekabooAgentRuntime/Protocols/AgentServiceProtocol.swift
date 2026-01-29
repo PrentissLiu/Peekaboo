@@ -3,7 +3,7 @@ import PeekabooAutomation
 import Tachikoma
 
 /// Protocol defining the agent service interface
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public protocol AgentServiceProtocol: Sendable {
     /// Execute a task using the AI agent

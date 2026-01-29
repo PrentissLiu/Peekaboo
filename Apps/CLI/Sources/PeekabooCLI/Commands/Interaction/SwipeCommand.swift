@@ -7,7 +7,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Performs swipe gestures using intelligent element finding and service-based architecture.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct SwipeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Option(help: "Source element ID")
@@ -94,20 +94,22 @@ struct SwipeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConf
             }
 
             let needsSnapshotForElements = self.from != nil || self.to != nil
-            let snapshotIdForElements: String? = if needsSnapshotForElements {
+            let snapshotIdForElements: String?
+            if needsSnapshotForElements {
                 if let snapshotId {
-                    snapshotId
+                    snapshotIdForElements = snapshotId
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    snapshotIdForElements = await self.services.snapshots.getMostRecentSnapshot()
                 }
             } else {
-                snapshotId
+                snapshotIdForElements = snapshotId
             }
 
-            let focusSnapshotId: String? = if snapshotId != nil || !self.target.hasAnyTarget {
-                snapshotIdForElements
+            let focusSnapshotId: String?
+            if snapshotId != nil || !self.target.hasAnyTarget {
+                focusSnapshotId = snapshotIdForElements
             } else {
-                nil
+                focusSnapshotId = nil
             }
 
             try await ensureFocused(

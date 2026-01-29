@@ -356,11 +356,12 @@ struct ScreenshotValidationTests {
             throw CaptureError.fileWriteError(path, nil)
         }
 
-        let data: Data? = switch format {
+        let data: Data?
+        switch format {
         case .png:
-            bitmap.representation(using: .png, properties: [:])
+            data = bitmap.representation(using: .png, properties: [:])
         case .jpg:
-            bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.9])
+            data = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.9])
         }
 
         guard let imageData = data else {

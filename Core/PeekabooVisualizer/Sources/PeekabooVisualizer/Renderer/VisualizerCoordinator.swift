@@ -5,10 +5,10 @@
 //  Created by Peekaboo on 2025-01-30.
 //
 
+import Combine
 import CoreGraphics
 import Foundation
 import IOKit.ps
-import Observation
 import os
 import PeekabooFoundation
 import PeekabooProtocols
@@ -17,8 +17,7 @@ import SwiftUI
 /// Coordinates all visual feedback animations for a host app.
 /// This follows modern SwiftUI patterns and focuses on simplicity
 @MainActor
-@Observable
-public final class VisualizerCoordinator {
+public final class VisualizerCoordinator: ObservableObject {
     // MARK: - Properties
 
     /// Logger for debugging
@@ -78,13 +77,13 @@ public final class VisualizerCoordinator {
     private static func keyWidthForHotkeyOverlay(_ key: String) -> CGFloat {
         switch key.lowercased() {
         case "space":
-            120
+            return 120
         case "shift", "return", "enter", "delete", "backspace":
-            80
+            return 80
         case "cmd", "command", "ctrl", "control", "option", "alt":
-            60
+            return 60
         default:
-            40
+            return 40
         }
     }
 
@@ -195,17 +194,16 @@ public final class VisualizerCoordinator {
     /// For point-based operations, use the screen containing that point
     /// For general operations, use the screen containing the mouse cursor
     private func getTargetScreen(for point: CGPoint? = nil) -> NSScreen {
-        if let point {
-            NSScreen.screen(containing: point)
-        } else {
-            NSScreen.mouseScreen
+        if let point = point {
+            return NSScreen.screen(containing: point)
         }
+        return NSScreen.mouseScreen
     }
 }
 
 // MARK: - Animation API
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 extension VisualizerCoordinator {
     public func showScreenshotFlash(in rect: CGRect) async -> Bool {
@@ -401,7 +399,7 @@ extension VisualizerCoordinator {
 
 // MARK: - Private Display Methods
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension VisualizerCoordinator {
     private func displayScreenshotFlash(in rect: CGRect, showGhost: Bool) async -> Bool {
         // Check if enabled

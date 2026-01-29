@@ -8,7 +8,7 @@ import Dispatch
 import Foundation
 import PeekabooCore
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension AgentCommand {
     func buildExecutionTask() async throws -> String? {
         if self.audio || self.audioFile != nil {

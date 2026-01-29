@@ -1,6 +1,6 @@
 import AVFoundation
+import Combine
 import Foundation
-import Observation
 import Speech
 import Tachikoma
 import TachikomaAudio
@@ -72,16 +72,15 @@ public enum RecognitionMode: String, CaseIterable {
     }
 }
 
-@Observable
 @MainActor
-final class SpeechRecognizer: NSObject, SFSpeechRecognizerDelegate {
-    var isListening = false
-    var transcript = ""
-    var isAvailable = false
-    var error: Error?
+final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
+    @Published var isListening = false
+    @Published var transcript = ""
+    @Published var isAvailable = false
+    @Published var error: Error?
 
     // Recognition mode
-    var recognitionMode: RecognitionMode = .native
+    @Published var recognitionMode: RecognitionMode = .native
 
     // Native speech recognition
     private var speechRecognizer: SFSpeechRecognizer?

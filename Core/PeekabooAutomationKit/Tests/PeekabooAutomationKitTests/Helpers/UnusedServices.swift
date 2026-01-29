@@ -5,7 +5,7 @@ import XCTest
 
 @testable import PeekabooAutomationKit
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 func XCTAssertThrowsErrorAsync(
     _ operation: @escaping () async throws -> Void,
     file: StaticString = #filePath,
@@ -19,7 +19,7 @@ func XCTAssertThrowsErrorAsync(
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedApplicationService: ApplicationServiceProtocol {
     func listApplications() async throws -> UnifiedToolOutput<ServiceApplicationListData> { fatalError("unused") }
@@ -42,7 +42,7 @@ final class UnusedApplicationService: ApplicationServiceProtocol {
     func showAllApplications() async throws { fatalError("unused") }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedScreenCaptureService: ScreenCaptureServiceProtocol {
     func captureScreen(
@@ -80,7 +80,7 @@ final class UnusedScreenCaptureService: ScreenCaptureServiceProtocol {
     func hasScreenRecordingPermission() async -> Bool { fatalError("unused") }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedSnapshotManager: SnapshotManagerProtocol {
     func createSnapshot() async throws -> String { fatalError("unused") }
@@ -117,7 +117,7 @@ final class UnusedSnapshotManager: SnapshotManagerProtocol {
     func getUIAutomationSnapshot(snapshotId: String) async throws -> UIAutomationSnapshot? { fatalError("unused") }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedUIAutomationService: UIAutomationServiceProtocol {
     func detectElements(in imageData: Data, snapshotId: String?, windowContext: WindowContext?) async throws
@@ -175,7 +175,7 @@ final class UnusedUIAutomationService: UIAutomationServiceProtocol {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 final class UnusedWindowManagementService: WindowManagementServiceProtocol {
     func closeWindow(target: WindowTarget) async throws { fatalError("unused") }
     func minimizeWindow(target: WindowTarget) async throws { fatalError("unused") }
@@ -188,7 +188,7 @@ final class UnusedWindowManagementService: WindowManagementServiceProtocol {
     func getFocusedWindow() async throws -> ServiceWindowInfo? { fatalError("unused") }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedMenuService: MenuServiceProtocol {
     func listMenus(for appIdentifier: String) async throws -> MenuStructure { fatalError("unused") }
@@ -204,7 +204,7 @@ final class UnusedMenuService: MenuServiceProtocol {
     func clickMenuBarItem(at index: Int) async throws -> ClickResult { fatalError("unused") }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class UnusedDockService: DockServiceProtocol {
     func listDockItems(includeAll: Bool) async throws -> [DockItem] { fatalError("unused") }

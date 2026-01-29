@@ -212,10 +212,11 @@ private struct BridgeDiagnostics: Sendable {
         let envSocket = ProcessInfo.processInfo.environment["PEEKABOO_BRIDGE_SOCKET"]
         let explicitSocket = runtimeOptions.bridgeSocketPath ?? envSocket
 
-        let rawCandidates: [String] = if let explicitSocket, !explicitSocket.isEmpty {
-            [explicitSocket]
+        let rawCandidates: [String]
+        if let explicitSocket, !explicitSocket.isEmpty {
+            rawCandidates = [explicitSocket]
         } else {
-            [
+            rawCandidates = [
                 PeekabooBridgeConstants.peekabooSocketPath,
                 PeekabooBridgeConstants.claudeSocketPath,
                 PeekabooBridgeConstants.clawdbotSocketPath,
@@ -283,10 +284,11 @@ private struct BridgeCandidateReport: Codable, Sendable {
         case let .success(handshake):
             let enabled = handshake.enabledOperations?.count
             let supported = handshake.supportedOperations.count
-            let opsSummary = if let enabled {
-                "ops: \(enabled)/\(supported) enabled"
+            let opsSummary: String
+            if let enabled {
+                opsSummary = "ops: \(enabled)/\(supported) enabled"
             } else {
-                "ops: \(supported)"
+                opsSummary = "ops: \(supported)"
             }
             let permissionsSummary = handshake.permissions.map { status in
                 let sr = status.screenRecording ? "Y" : "N"
@@ -338,19 +340,21 @@ private struct BridgeCandidateErrorReport: Codable, Sendable {
     let hint: String?
 
     static func bridgeEnvelope(_ envelope: PeekabooBridgeErrorEnvelope) -> BridgeCandidateErrorReport {
-        let hint: String? = switch envelope.code {
-        case .unauthorizedClient:
-            "Client not signed by an allowed TeamID. For local dev, set " +
-                "PEEKABOO_ALLOW_UNSIGNED_SOCKET_CLIENTS=1 in the host."
-        case .decodingFailed:
-            "Host returned a non-Bridge response. This commonly means you hit a different socket protocol " +
-                "or the host closed early due to code-sign checks."
-        case .internalError:
-            "Host closed the connection without a valid response. This commonly indicates code-sign checks " +
-                "or a mismatched Bridge protocol."
-        default:
-            nil
-        }
+        let hint: String? = {
+            switch envelope.code {
+            case .unauthorizedClient:
+                return "Client not signed by an allowed TeamID. For local dev, set " +
+                    "PEEKABOO_ALLOW_UNSIGNED_SOCKET_CLIENTS=1 in the host."
+            case .decodingFailed:
+                return "Host returned a non-Bridge response. This commonly means you hit a different socket protocol " +
+                    "or the host closed early due to code-sign checks."
+            case .internalError:
+                return "Host closed the connection without a valid response. This commonly indicates code-sign checks " +
+                    "or a mismatched Bridge protocol."
+            default:
+                return nil
+            }
+        }()
         return BridgeCandidateErrorReport(
             kind: "bridge",
             code: envelope.code.rawValue,

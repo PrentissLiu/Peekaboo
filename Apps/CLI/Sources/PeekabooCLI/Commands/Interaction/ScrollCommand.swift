@@ -6,7 +6,7 @@ import PeekabooFoundation
 
 /// Scrolls the mouse wheel in a specified direction.
 /// Supports scrolling on specific elements or at the current mouse position.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Option(help: "Scroll direction: up, down, left, or right")
@@ -62,14 +62,15 @@ struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsCon
             let providedSnapshotId = explicitSnapshotId?.isEmpty == false ? explicitSnapshotId : nil
 
             // Determine snapshot ID if element target is specified.
-            let snapshotIdForAutomation: String? = if self.on != nil {
+            let snapshotIdForAutomation: String?
+            if self.on != nil {
                 if let providedSnapshotId {
-                    providedSnapshotId
+                    snapshotIdForAutomation = providedSnapshotId
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    snapshotIdForAutomation = await self.services.snapshots.getMostRecentSnapshot()
                 }
             } else {
-                nil
+                snapshotIdForAutomation = nil
             }
 
             if self.on != nil {
@@ -84,10 +85,11 @@ struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsCon
             }
 
             // Ensure window is focused before scrolling
-            let focusSnapshotId: String? = if providedSnapshotId != nil || !self.target.hasAnyTarget {
-                snapshotIdForAutomation
+            let focusSnapshotId: String?
+            if providedSnapshotId != nil || !self.target.hasAnyTarget {
+                focusSnapshotId = snapshotIdForAutomation
             } else {
-                nil
+                focusSnapshotId = nil
             }
 
             try await ensureFocused(
@@ -120,23 +122,25 @@ struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsCon
             let totalTicks = self.smooth ? self.amount * 3 : self.amount
 
             // Determine scroll location for output
-            let scrollLocation: CGPoint = if let elementId = on {
+            let scrollLocation: CGPoint
+            if let elementId = on {
                 // Try to get element location from snapshot
                 if let activeSnapshotId = snapshotIdForAutomation,
                    let detectionResult = try? await self.services.snapshots
                        .getDetectionResult(snapshotId: activeSnapshotId),
-                       let element = detectionResult.elements.findById(elementId) {
-                    CGPoint(
+                   let element = detectionResult.elements.findById(elementId)
+                {
+                    scrollLocation = CGPoint(
                         x: element.bounds.midX,
                         y: element.bounds.midY
                     )
                 } else {
                     // Fallback to zero if element not found (scroll still happened though)
-                    .zero
+                    scrollLocation = .zero
                 }
             } else {
                 // Get current mouse position
-                CGEvent(source: nil)?.location ?? .zero
+                scrollLocation = CGEvent(source: nil)?.location ?? .zero
             }
 
             // Output results

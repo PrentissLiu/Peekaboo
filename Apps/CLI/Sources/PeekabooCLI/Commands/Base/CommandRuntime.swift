@@ -78,12 +78,13 @@ struct CommandRuntime {
             self.logger.resetMinimumLogLevel()
         }
 
-        let visualizerConsoleLevel: PeekabooProtocols.LogLevel? = if let explicitLevel {
-            explicitLevel.coreLogLevel
+        let visualizerConsoleLevel: PeekabooProtocols.LogLevel?
+        if let explicitLevel {
+            visualizerConsoleLevel = explicitLevel.coreLogLevel
         } else if shouldEnableVerbose {
-            .debug
+            visualizerConsoleLevel = .debug
         } else {
-            nil
+            visualizerConsoleLevel = nil
         }
 
         VisualizationClient.shared.setConsoleLogLevelOverride(visualizerConsoleLevel)
@@ -152,15 +153,17 @@ extension CommandRuntime {
         let explicitSocket = options.bridgeSocketPath
             ?? ProcessInfo.processInfo.environment["PEEKABOO_BRIDGE_SOCKET"]
 
-        let candidates: [String] = if let explicitSocket, !explicitSocket.isEmpty {
-            [explicitSocket]
-        } else {
-            [
-                PeekabooBridgeConstants.peekabooSocketPath,
-                PeekabooBridgeConstants.claudeSocketPath,
-                PeekabooBridgeConstants.clawdbotSocketPath,
-            ]
-        }
+        let candidates: [String] = {
+            if let explicitSocket, !explicitSocket.isEmpty {
+                return [explicitSocket]
+            } else {
+                return [
+                    PeekabooBridgeConstants.peekabooSocketPath,
+                    PeekabooBridgeConstants.claudeSocketPath,
+                    PeekabooBridgeConstants.clawdbotSocketPath,
+                ]
+            }
+        }()
 
         let identity = PeekabooBridgeClientIdentity(
             bundleIdentifier: Bundle.main.bundleIdentifier,

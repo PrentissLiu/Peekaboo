@@ -1,5 +1,5 @@
+import Combine
 import Foundation
-import Observation
 import PeekabooCore
 
 // MARK: - Session Management
@@ -7,13 +7,11 @@ import PeekabooCore
 /// Manages conversation sessions with automatic persistence.
 ///
 /// Sessions are automatically saved to `~/Library/Application Support/Peekaboo/sessions.json`
-/// and loaded on initialization. This class uses the modern @Observable pattern
-/// for SwiftUI integration.
-@Observable
+/// and loaded on initialization. This class uses ObservableObject for SwiftUI integration.
 @MainActor
-final class SessionStore {
-    var sessions: [ConversationSession] = []
-    var currentSession: ConversationSession?
+final class SessionStore: ObservableObject {
+    @Published var sessions: [ConversationSession] = []
+    @Published var currentSession: ConversationSession?
 
     private let titleGenerator = SessionTitleGenerator()
 

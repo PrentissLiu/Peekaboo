@@ -6,7 +6,7 @@
 import Foundation
 
 /// Vision tool definitions
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public enum VisionToolDefinitions {
     public static let see = PeekabooToolDefinition(
         name: "see",
@@ -54,7 +54,7 @@ public enum VisionToolDefinitions {
 }
 
 /// UI Automation tool definitions
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public enum UIAutomationToolDefinitions {
     public static let click = PeekabooToolDefinition(
         name: "click",

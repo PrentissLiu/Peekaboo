@@ -4,9 +4,9 @@ import Tachikoma
 
 struct EnhancedSessionDetailView: View {
     let session: ConversationSession
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var settings: PeekabooSettings
 
     @State private var selectedTab: Tab = .session
     @State private var showAIAssistant = false

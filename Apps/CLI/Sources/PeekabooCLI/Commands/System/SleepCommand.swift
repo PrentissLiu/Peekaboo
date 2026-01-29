@@ -1,7 +1,7 @@
 import Commander
 import Foundation
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct SleepCommand: OutputFormattable, RuntimeOptionsConfigurable {
     nonisolated(unsafe) static var commandDescription: CommandDescription {

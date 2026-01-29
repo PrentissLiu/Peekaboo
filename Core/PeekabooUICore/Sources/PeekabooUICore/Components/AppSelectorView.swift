@@ -6,14 +6,13 @@
 //
 
 import AppKit
-import Observation
 import SwiftUI
 
 public struct AppSelectorView: View {
-    @Bindable private var overlayManager: OverlayManager
+    @ObservedObject private var overlayManager: OverlayManager
 
     public init(overlayManager: OverlayManager) {
-        self._overlayManager = Bindable(overlayManager)
+        self._overlayManager = ObservedObject(wrappedValue: overlayManager)
     }
 
     public var body: some View {

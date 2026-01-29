@@ -58,10 +58,11 @@ final class SingleShotFrameSource: CaptureFrameSource {
             ],
             correlationId: request.correlationId)
 
-        let size: CGSize = if request.mode == .area {
-            request.displayBounds.size
+        let size: CGSize
+        if request.mode == .area {
+            size = request.displayBounds.size
         } else {
-            CGSize(width: image.width, height: image.height)
+            size = CGSize(width: image.width, height: image.height)
         }
 
         let metadata = CaptureMetadata(

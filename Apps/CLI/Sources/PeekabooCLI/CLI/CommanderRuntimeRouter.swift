@@ -281,10 +281,11 @@ extension CommanderRuntimeRouter {
             let name = descriptor.metadata.name
             let summary = descriptor.metadata.abstract.isEmpty ? "No description provided." : descriptor.metadata
                 .abstract
-            let paddedName: String = if name.count >= columnWidth {
-                name
+            let paddedName: String
+            if name.count >= columnWidth {
+                paddedName = name
             } else {
-                name + String(repeating: " ", count: columnWidth - name.count)
+                paddedName = name + String(repeating: " ", count: columnWidth - name.count)
             }
             let displayName = theme.command(paddedName)
             return "\(indent)\(displayName)  \(summary)"

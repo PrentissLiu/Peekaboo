@@ -19,7 +19,7 @@ final class PermissionsOnboardingController {
         }
 
         let rootView = PermissionsOnboardingView(permissions: permissions)
-            .environment(permissions)
+            .environmentObject(permissions)
         let hosting = NSHostingController(rootView: rootView)
         let window = NSWindow(contentViewController: hosting)
         window.title = "Permissions"
@@ -41,11 +41,15 @@ final class PermissionsOnboardingController {
 }
 
 struct PermissionsOnboardingView: View {
-    @Bindable var permissions: Permissions
+    @ObservedObject var permissions: Permissions
 
     private let pageWidth: CGFloat = 680
     private let contentHeight: CGFloat = 520
     private var buttonTitle: String { "Done" }
+
+    init(permissions: Permissions) {
+        self._permissions = ObservedObject(wrappedValue: permissions)
+    }
 
     var body: some View {
         VStack(spacing: 0) {

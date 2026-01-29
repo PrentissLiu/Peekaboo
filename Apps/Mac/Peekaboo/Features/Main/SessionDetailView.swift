@@ -3,8 +3,8 @@ import SwiftUI
 
 struct SessionDetailView: View {
     let session: ConversationSession
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     var body: some View {
         ScrollView {
@@ -94,7 +94,7 @@ private struct SessionMessageRow: View {
 }
 
 // Tool call view (reused from MainWindow)
-@available(macOS 15.0, *)
+@available(macOS 13.3, *)
 private struct SessionToolCallView: View {
     let toolCall: ConversationToolCall
 

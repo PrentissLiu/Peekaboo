@@ -64,23 +64,25 @@ public final class PeekabooAIService {
             messages: messages)
 
         // Map provider/model from LanguageModel enum
-        let (provider, modelName): (String, String) = switch selectedModel {
-        case let .openai(m): ("openai", m.modelId)
-        case let .anthropic(m): ("anthropic", m.modelId)
-        case let .google(m): ("google", m.rawValue)
-        case let .mistral(m): ("mistral", m.rawValue)
-        case let .groq(m): ("groq", m.rawValue)
-        case let .grok(m): ("grok", m.modelId)
-        case let .ollama(m): ("ollama", m.modelId)
-        case let .lmstudio(m): ("lmstudio", m.modelId)
-        case let .azureOpenAI(deployment, _, _, _): ("azure-openai", deployment)
-        case let .openRouter(modelId): ("openrouter", modelId)
-        case let .together(modelId): ("together", modelId)
-        case let .replicate(modelId): ("replicate", modelId)
-        case let .openaiCompatible(modelId, _): ("openai-compatible", modelId)
-        case let .anthropicCompatible(modelId, _): ("anthropic-compatible", modelId)
-        case let .custom(provider): ("custom", provider.modelId)
-        }
+        let (provider, modelName): (String, String) = {
+            switch selectedModel {
+            case let .openai(m): return ("openai", m.modelId)
+            case let .anthropic(m): return ("anthropic", m.modelId)
+            case let .google(m): return ("google", m.rawValue)
+            case let .mistral(m): return ("mistral", m.rawValue)
+            case let .groq(m): return ("groq", m.rawValue)
+            case let .grok(m): return ("grok", m.modelId)
+            case let .ollama(m): return ("ollama", m.modelId)
+            case let .lmstudio(m): return ("lmstudio", m.modelId)
+            case let .azureOpenAI(deployment, _, _, _): return ("azure-openai", deployment)
+            case let .openRouter(modelId): return ("openrouter", modelId)
+            case let .together(modelId): return ("together", modelId)
+            case let .replicate(modelId): return ("replicate", modelId)
+            case let .openaiCompatible(modelId, _): return ("openai-compatible", modelId)
+            case let .anthropicCompatible(modelId, _): return ("anthropic-compatible", modelId)
+            case let .custom(provider): return ("custom", provider.modelId)
+            }
+        }()
 
         return AnalysisResult(provider: provider, model: modelName, text: response.text)
     }

@@ -247,10 +247,11 @@ public final class FileService: FileServiceProtocol {
         }
 
         // Set compression quality for JPEG images (1.0 = highest quality)
-        let properties: CFDictionary? = if format == .jpg {
-            [kCGImageDestinationLossyCompressionQuality: 0.95] as CFDictionary
+        let properties: CFDictionary?
+        if format == .jpg {
+            properties = [kCGImageDestinationLossyCompressionQuality: 0.95] as CFDictionary
         } else {
-            nil
+            properties = nil
         }
 
         CGImageDestinationAddImage(destination, image, properties)

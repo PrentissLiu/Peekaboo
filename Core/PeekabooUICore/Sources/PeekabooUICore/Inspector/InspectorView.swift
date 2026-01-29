@@ -7,7 +7,6 @@
 
 import AppKit
 import AXorcist
-import Observation
 import PeekabooCore
 import SwiftUI
 
@@ -22,7 +21,7 @@ public struct InspectorConfiguration {
 
 /// Main Inspector view for UI element inspection
 public struct InspectorView: View {
-    @State private var overlayManager = OverlayManager()
+    @StateObject private var overlayManager = OverlayManager()
     @State private var showPermissionAlert = false
     @State private var permissionStatus: PermissionStatus = .checking
     @State private var permissionCheckTimer: Timer?
@@ -122,11 +121,13 @@ public struct InspectorView: View {
     }
 
     private func checkPermissions(prompt: Bool = false) {
-        let accessEnabled = if prompt {
-            InspectorView.permissionPromptProvider()
-        } else {
-            InspectorView.permissionStatusProvider()
-        }
+        let accessEnabled: Bool = {
+            if prompt {
+                return InspectorView.permissionPromptProvider()
+            } else {
+                return InspectorView.permissionStatusProvider()
+            }
+        }()
 
         let newStatus: PermissionStatus = accessEnabled ? .granted : .denied
 

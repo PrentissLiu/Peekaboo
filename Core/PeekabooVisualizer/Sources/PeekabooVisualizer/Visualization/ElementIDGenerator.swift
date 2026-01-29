@@ -94,27 +94,27 @@ public final class ElementIDGenerator {
     private func findCategory(for prefix: String) -> ElementCategory {
         switch prefix {
         case "B":
-            .button
+            return .button
         case "T":
-            .textInput
+            return .textInput
         case "L":
-            .link
+            return .link
         case "C":
-            .checkbox
+            return .checkbox
         case "R":
-            .radioButton
+            return .radioButton
         case "S":
-            .slider
+            return .slider
         case "M":
-            .menu
+            return .menu
         case "I":
-            .image
+            return .image
         case "G":
-            .container
+            return .container
         case "X":
-            .text
+            return .text
         default:
-            .custom(prefix)
+            return .custom(prefix)
         }
     }
 }

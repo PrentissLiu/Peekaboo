@@ -169,32 +169,32 @@ extension DialogElementType {
     var color: Color {
         switch self {
         case .button:
-            .blue
+            return .blue
         case .textField:
-            .green
+            return .green
         case .checkbox:
-            .purple
+            return .purple
         case .radioButton:
-            .orange
+            return .orange
         case .dropdown:
-            .cyan
+            return .cyan
         case .alert, .other:
-            .pink
+            return .pink
         }
     }
 
     var cornerRadius: CGFloat {
         switch self {
         case .button:
-            8
+            return 8
         case .textField:
-            6
+            return 6
         case .checkbox, .radioButton:
-            4
+            return 4
         case .dropdown:
-            6
+            return 6
         case .alert, .other:
-            10
+            return 10
         }
     }
 }
@@ -222,6 +222,7 @@ extension DialogActionType {
     }
 }
 
+#if swift(>=5.9)
 #Preview {
     VStack(spacing: 50) {
         DialogInteractionView(
@@ -246,3 +247,4 @@ extension DialogActionType {
             .background(Color.black.opacity(0.1))
     }
 }
+#endif

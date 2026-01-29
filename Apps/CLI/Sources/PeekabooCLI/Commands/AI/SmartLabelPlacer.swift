@@ -460,9 +460,10 @@ final class SmartLabelPlacer {
         elementRect: NSRect,
         labelSize: NSSize
     ) -> (labelRect: NSRect, connectionPoint: NSPoint?)? {
-        let insidePositions: [NSRect] = if element.type == .button || element.type == .link {
+        let insidePositions: [NSRect]
+        if element.type == .button || element.type == .link {
             // For buttons, use corners with small inset
-            [
+            insidePositions = [
                 // Top-left corner
                 NSRect(
                     x: elementRect.minX + self.cornerInset,
@@ -480,7 +481,7 @@ final class SmartLabelPlacer {
             ]
         } else {
             // For other elements
-            [
+            insidePositions = [
                 // Top-left
                 NSRect(
                     x: elementRect.minX + 2,
@@ -594,10 +595,11 @@ extension SmartLabelPlacer {
         debugImage.lockFocus()
 
         // Draw background color based on edge density
-        let color = if result.hasText {
-            NSColor.red.withAlphaComponent(0.5) // Bad for labels
+        let color: NSColor
+        if result.hasText {
+            color = NSColor.red.withAlphaComponent(0.5) // Bad for labels
         } else {
-            NSColor.green.withAlphaComponent(0.5) // Good for labels
+            color = NSColor.green.withAlphaComponent(0.5) // Good for labels
         }
 
         color.setFill()

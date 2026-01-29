@@ -15,7 +15,7 @@ import os.log
 /// - Diff-aware capture: Skip if screen unchanged
 /// - Region-focused capture: Capture area around action target
 /// - Change detection: Identify what changed between captures
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public final class SmartCaptureService {
     private let captureService: any ScreenCaptureServiceProtocol
@@ -138,18 +138,20 @@ public final class SmartCaptureService {
         }
 
         // Determine appropriate radius based on action type
-        let radius: CGFloat = switch toolName {
-        case "click":
-            200 // Buttons, menus - smaller area
-        case "type":
-            300 // Text fields, forms - medium area
-        case "scroll":
-            400 // Scrolling affects larger content area
-        case "drag":
-            350 // Drag might affect broader area
-        default:
-            250 // Default medium radius
-        }
+        let radius: CGFloat = {
+            switch toolName {
+            case "click":
+                return 200 // Buttons, menus - smaller area
+            case "type":
+                return 300 // Text fields, forms - medium area
+            case "scroll":
+                return 400 // Scrolling affects larger content area
+            case "drag":
+                return 350 // Drag might affect broader area
+            default:
+                return 250 // Default medium radius
+            }
+        }()
 
         return try await self.captureAroundPoint(point, radius: radius)
     }

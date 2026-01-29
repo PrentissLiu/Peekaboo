@@ -987,12 +987,13 @@ public final class WatchCaptureSession { // swiftlint:disable:this type_body_len
     }
 
     private static func writePNG(image: CGImage, to url: URL, highlight: [CGRect]?) throws {
-        let finalImage: CGImage = if let highlight, !highlight.isEmpty,
-                                     let annotated = self.annotate(image: image, boxes: highlight)
+        let finalImage: CGImage
+        if let highlight, !highlight.isEmpty,
+           let annotated = self.annotate(image: image, boxes: highlight)
         {
-            annotated
+            finalImage = annotated
         } else {
-            image
+            finalImage = image
         }
 
         guard let destination = CGImageDestinationCreateWithURL(

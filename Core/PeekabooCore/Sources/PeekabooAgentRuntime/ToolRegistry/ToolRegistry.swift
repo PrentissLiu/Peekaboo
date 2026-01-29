@@ -5,7 +5,7 @@ import Tachikoma
 
 /// Central registry for all Peekaboo tools
 /// This registry collects tool definitions from various tool implementation files
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public enum ToolRegistry {
     @MainActor
     private static var defaultServicesFactory: (() -> any PeekabooServiceProviding)?
@@ -211,26 +211,28 @@ public enum ToolRegistry {
     /// Convert an AgentTool to PeekabooToolDefinition
     private static func convertAgentToolToDefinition(_ tool: AgentTool) -> PeekabooToolDefinition? {
         // Map common tool names to categories
-        let category: ToolCategory = switch tool.name {
-        case "see", "screenshot", "window_capture":
-            .vision
-        case "click", "type", "press", "scroll", "hotkey", "swipe", "drag", "move":
-            .automation
-        case "list_apps", "launch_app":
-            .app
-        case "menu_click", "list_menus":
-            .menu
-        case "dialog_click", "dialog_input":
-            .dialog
-        case "dock_launch", "list_dock":
-            .dock
-        case "shell", "clipboard", "copy_to_clipboard", "paste_from_clipboard":
-            .system
-        case "done", "need_info":
-            .completion
-        default:
-            .system
-        }
+        let category: ToolCategory = {
+            switch tool.name {
+            case "see", "screenshot", "window_capture":
+                return .vision
+            case "click", "type", "press", "scroll", "hotkey", "swipe", "drag", "move":
+                return .automation
+            case "list_apps", "launch_app":
+                return .app
+            case "menu_click", "list_menus":
+                return .menu
+            case "dialog_click", "dialog_input":
+                return .dialog
+            case "dock_launch", "list_dock":
+                return .dock
+            case "shell", "clipboard", "copy_to_clipboard", "paste_from_clipboard":
+                return .system
+            case "done", "need_info":
+                return .completion
+            default:
+                return .system
+            }
+        }()
 
         // Convert parameters from agent tool schema
         let parameters = self.convertAgentParameters(tool.parameters)
@@ -269,22 +271,24 @@ public enum ToolRegistry {
 
         // Extract properties from the schema
         for (name, property) in params.properties {
-            let type: UnifiedParameterType = switch property.type {
-            case .string:
-                .string
-            case .number:
-                .number
-            case .integer:
-                .integer
-            case .boolean:
-                .boolean
-            case .array:
-                .array
-            case .object:
-                .object
-            case .null:
-                .string
-            }
+            let type: UnifiedParameterType = {
+                switch property.type {
+                case .string:
+                    return .string
+                case .number:
+                    return .number
+                case .integer:
+                    return .integer
+                case .boolean:
+                    return .boolean
+                case .array:
+                    return .array
+                case .object:
+                    return .object
+                case .null:
+                    return .string
+                }
+            }()
 
             let isRequired = params.required.contains(name)
 

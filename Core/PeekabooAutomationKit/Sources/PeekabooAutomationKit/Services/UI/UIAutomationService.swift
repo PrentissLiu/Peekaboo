@@ -131,15 +131,15 @@ public final class UIAutomationService: UIAutomationServiceProtocol {
      * - Note: The visualizer connection is established asynchronously and failures are logged but not thrown
      */
     public init(
-        snapshotManager: (any SnapshotManagerProtocol)? = nil,
-        loggingService: (any LoggingServiceProtocol)? = nil,
+        snapshotManager: any SnapshotManagerProtocol,
+        loggingService: any LoggingServiceProtocol,
         searchPolicy: SearchPolicy = .balanced,
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient())
+        feedbackClient: any AutomationFeedbackClient)
     {
-        let manager = snapshotManager ?? SnapshotManager()
+        let manager = snapshotManager
         self.snapshotManager = manager
 
-        let logger = loggingService ?? LoggingService()
+        let logger = loggingService
 
         self.searchPolicy = searchPolicy
         self.searchLimits = SearchLimits.from(policy: searchPolicy)
@@ -171,6 +171,42 @@ public final class UIAutomationService: UIAutomationServiceProtocol {
         } else {
             self.logger.debug("Skipping visualizer connection (running inside Mac app)")
         }
+    }
+
+    public convenience init() {
+        self.init(
+            snapshotManager: SnapshotManager(),
+            loggingService: LoggingService(),
+            searchPolicy: .balanced,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(
+        snapshotManager: any SnapshotManagerProtocol,
+        loggingService: any LoggingServiceProtocol,
+        searchPolicy: SearchPolicy = .balanced)
+    {
+        self.init(
+            snapshotManager: snapshotManager,
+            loggingService: loggingService,
+            searchPolicy: searchPolicy,
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
+    public convenience init(
+        snapshotManager: any SnapshotManagerProtocol,
+        loggingService: any LoggingServiceProtocol,
+        searchPolicy: SearchPolicy = .balanced,
+        feedbackClient: any AutomationFeedbackClient)
+    {
+        self.init(
+            snapshotManager: snapshotManager,
+            loggingService: loggingService,
+            searchPolicy: searchPolicy,
+            feedbackClient: feedbackClient
+        )
     }
 }
 
@@ -736,14 +772,16 @@ extension UIAutomationService {
             }
         }
 
-        let description = switch criteria {
-        case let .label(label):
-            "with label '\(label)'"
-        case let .identifier(id):
-            "with ID '\(id)'"
-        case let .type(type):
-            "of type '\(type)'"
-        }
+        let description = {
+            switch criteria {
+            case let .label(label):
+                return "with label '\(label)'"
+            case let .identifier(id):
+                return "with ID '\(id)'"
+            case let .type(type):
+                return "of type '\(type)'"
+            }
+        }()
 
         throw PeekabooError.elementNotFound("element \(description) in \(appName ?? "screen")")
     }

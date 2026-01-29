@@ -7,7 +7,7 @@ import Foundation
 
 // MARK: - Migration Helpers
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue {
     // MARK: - Encoding Helpers
 
@@ -109,7 +109,7 @@ extension TypedValue {
 // MARK: - Dynamic Coding Key
 
 /// A coding key that can be created from any string at runtime
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 public struct DynamicCodingKey: CodingKey {
     public let stringValue: String
     public let intValue: Int?
@@ -129,7 +129,7 @@ public struct DynamicCodingKey: CodingKey {
 
 // MARK: - Legacy Support
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue {
     /// Convert from AnyCodable for migration purposes
     /// This will be removed once AnyCodable is fully replaced
@@ -163,7 +163,7 @@ extension TypedValue {
 
 // MARK: - Type Checking Utilities
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue {
     /// Check if the value matches a specific type
     public func matches(_ type: (some Any).Type) -> Bool {
@@ -210,7 +210,7 @@ extension TypedValue {
 
 // MARK: - Batch Operations
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension [TypedValue] {
     /// Convert array of TypedValues to JSON array
     public func toJSONArray() -> [Any] {
@@ -225,7 +225,7 @@ extension [TypedValue] {
     }
 }
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension [String: TypedValue] {
     /// Convert dictionary of TypedValues to JSON dictionary
     public func toJSONDictionary() -> [String: Any] {

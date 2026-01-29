@@ -37,12 +37,14 @@ extension MCPCommand {
         mutating func run(using runtime: CommandRuntime) async throws {
             do {
                 // Convert string transport to PeekabooCore.TransportType
-                let transportType: PeekabooCore.TransportType = switch self.transport.lowercased() {
-                case "stdio": .stdio
-                case "http": .http
-                case "sse": .sse
-                default: .stdio
-                }
+                let transportType: PeekabooCore.TransportType = {
+                    switch self.transport.lowercased() {
+                    case "stdio": return .stdio
+                    case "http": return .http
+                    case "sse": return .sse
+                    default: return .stdio
+                    }
+                }()
 
                 if runtime.services is RemotePeekabooServices {
                     runtime.logger.debug("MCP: using remote Bridge host; skipping local daemon startup")

@@ -4,7 +4,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Presses key combinations like Cmd+C, Ctrl+A, etc. using the UIAutomationService.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct HotkeyCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Keys to press (comma-separated or space-separated)")
@@ -57,12 +57,13 @@ struct HotkeyCommand: ErrorHandlingCommand, OutputFormattable {
                 throw ValidationError("No keys specified")
             }
 
-            let keyNames: [String] = if keysString.contains(",") {
+            let keyNames: [String]
+            if keysString.contains(",") {
                 // Comma-separated format: "cmd,c" or "cmd, c"
-                keysString.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+                keyNames = keysString.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
             } else {
                 // Space-separated format: "cmd c" or "cmd a"
-                keysString.split(separator: " ").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+                keyNames = keysString.split(separator: " ").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
             }
 
             guard !keyNames.isEmpty else {
@@ -83,10 +84,11 @@ struct HotkeyCommand: ErrorHandlingCommand, OutputFormattable {
             }
 
             // Ensure window is focused before pressing hotkey.
-            let focusSnapshotId: String? = if snapshotId != nil || !self.target.hasAnyTarget {
-                snapshotId
+            let focusSnapshotId: String?
+            if snapshotId != nil || !self.target.hasAnyTarget {
+                focusSnapshotId = snapshotId
             } else {
-                nil
+                focusSnapshotId = nil
             }
 
             try await ensureFocused(

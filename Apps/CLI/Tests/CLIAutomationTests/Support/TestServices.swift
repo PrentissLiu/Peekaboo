@@ -655,7 +655,7 @@ final class StubFileService: FileServiceProtocol {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 final class StubProcessService: ProcessServiceProtocol, @unchecked Sendable {
     struct LoadScriptCall {
         let path: String

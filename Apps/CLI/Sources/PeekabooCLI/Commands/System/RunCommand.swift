@@ -2,7 +2,7 @@ import Commander
 import Foundation
 import PeekabooCore
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct RunCommand: OutputFormattable {
     nonisolated(unsafe) static var commandDescription: CommandDescription {

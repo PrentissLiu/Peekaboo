@@ -1,19 +1,23 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 5.8
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
+#if swift(>=5.9)
 let approachableConcurrencySettings: [SwiftSetting] = [
     .enableExperimentalFeature("StrictConcurrency"),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .defaultIsolation(MainActor.self),
 ]
+#else
+let approachableConcurrencySettings: [SwiftSetting] = []
+#endif
 
 let package = Package(
     name: "Playground",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v13),
     ],
     products: [
         .library(
@@ -41,4 +45,4 @@ let package = Package(
             path: "Tests/PlaygroundTests",
             swiftSettings: approachableConcurrencySettings),
     ],
-    swiftLanguageModes: [.v6])
+)

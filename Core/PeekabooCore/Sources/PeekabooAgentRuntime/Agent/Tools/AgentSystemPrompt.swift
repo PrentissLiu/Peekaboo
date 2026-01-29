@@ -5,7 +5,7 @@ import Tachikoma
 // MARK: - Agent System Prompt
 
 /// Manages the system prompt for the Peekaboo agent
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct AgentSystemPrompt {
     /// Generate the comprehensive system prompt for the Peekaboo agent
     /// - Parameter model: Optional language model to customize prompt for specific models

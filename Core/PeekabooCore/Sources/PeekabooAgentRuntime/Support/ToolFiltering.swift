@@ -107,11 +107,13 @@ public enum ToolFiltering {
                     return true
                 } else {
                     if let log {
-                        let source = switch filters.allowSource {
-                        case .env: "environment (PEEKABOO_ALLOW_TOOLS)"
-                        case .config: "config (tools.allow)"
-                        case .none: "allow list"
-                        }
+                        let source = {
+                            switch filters.allowSource {
+                            case .env: return "environment (PEEKABOO_ALLOW_TOOLS)"
+                            case .config: return "config (tools.allow)"
+                            case .none: return "allow list"
+                            }
+                        }()
                         log("Tool '\(name)' not exposed because allow list from \(source) excludes it.")
                     }
                     return false

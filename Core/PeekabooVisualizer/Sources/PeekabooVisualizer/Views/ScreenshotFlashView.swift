@@ -86,6 +86,7 @@ struct ScreenshotFlashView: View {
 // MARK: - Preview
 
 #if DEBUG
+#if swift(>=5.9)
 #Preview("Normal Flash") {
     ScreenshotFlashView(showGhost: false, intensity: 1.0)
         .frame(width: 400, height: 300)
@@ -100,4 +101,5 @@ struct ScreenshotFlashView: View {
     ScreenshotFlashView(showGhost: false, intensity: 0.5)
         .frame(width: 400, height: 300)
 }
+#endif
 #endif

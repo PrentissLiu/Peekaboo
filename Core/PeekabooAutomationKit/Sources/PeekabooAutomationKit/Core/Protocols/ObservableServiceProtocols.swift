@@ -1,11 +1,11 @@
+import Combine
 import Foundation
-import Observation
 
 // MARK: - Observable Service Protocol
 
 /// Base protocol for observable services that provide state management
-@available(macOS 14.0, *)
-public protocol ObservableService: AnyObject {
+@available(macOS 13.3, *)
+public protocol ObservableService: ObservableObject {
     associatedtype State: Sendable
 
     /// The current state of the service
@@ -41,7 +41,7 @@ public protocol ServiceState: Sendable {
 // MARK: - Refreshable Service
 
 /// Protocol for services that support manual refresh
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public protocol RefreshableService: ObservableService {
     /// Manually refresh the service state
     func refresh() async throws
@@ -59,7 +59,7 @@ public protocol RefreshableService: ObservableService {
 // MARK: - Configurable Service
 
 /// Protocol for services that support configuration
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public protocol ConfigurableService: ObservableService {
     associatedtype Configuration
 
@@ -76,7 +76,7 @@ public protocol ConfigurableService: ObservableService {
 // MARK: - Service Lifecycle
 
 /// Protocol for services with lifecycle management
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public protocol ServiceLifecycle: AnyObject {
     /// Initialize the service
     func initialize() async throws
@@ -112,7 +112,7 @@ public enum ServiceLifecycleState: String, Sendable {
 // MARK: - Service Registry Protocol
 
 /// Protocol for service registries
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public protocol ServiceRegistry {
     /// Register a service
     func register<T>(_ service: T, for type: T.Type)
@@ -148,7 +148,7 @@ public enum ServiceEvent: Sendable {
 // MARK: - Service Observer
 
 /// Protocol for observing service events
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public protocol ServiceObserver: AnyObject {
     /// Handle a service event
     func handleServiceEvent(_ event: ServiceEvent)
@@ -163,7 +163,7 @@ extension ServiceState {
     public var lastUpdated: Date { Date() }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension RefreshableService {
     public var canRefresh: Bool { !isRefreshing }
 }

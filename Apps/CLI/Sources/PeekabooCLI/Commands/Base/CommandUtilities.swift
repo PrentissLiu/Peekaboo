@@ -19,25 +19,28 @@ extension ErrorHandlingCommand {
         // Handle errors with appropriate output format
         if jsonOutput {
             let errorCode = customCode ?? self.mapErrorToCode(error)
-            let logger: Logger = if let formattable = self as? any OutputFormattable {
-                formattable.outputLogger
+            let logger: Logger
+            if let formattable = self as? any OutputFormattable {
+                logger = formattable.outputLogger
             } else {
-                Logger.shared
+                logger = Logger.shared
             }
             outputError(message: error.localizedDescription, code: errorCode, logger: logger)
         } else {
             // Get a more descriptive error message
-            let errorMessage: String = if let peekabooError = error as? PeekabooError {
-                peekabooError.errorDescription ?? String(describing: error)
+            let errorMessage: String
+            if let peekabooError = error as? PeekabooError {
+                errorMessage = peekabooError.errorDescription ?? String(describing: error)
             } else if let captureError = error as? CaptureError {
-                captureError.errorDescription ?? String(describing: error)
+                errorMessage = captureError.errorDescription ?? String(describing: error)
             } else if error
                 .localizedDescription == "The operation couldn't be completed. (PeekabooCore.PeekabooError error 0.)" ||
-                error.localizedDescription == "Error" {
+                error.localizedDescription == "Error"
+            {
                 // For generic errors, try to get more info
-                String(describing: error)
+                errorMessage = String(describing: error)
             } else {
-                error.localizedDescription
+                errorMessage = error.localizedDescription
             }
             fputs("Error: \(errorMessage)\n", stderr)
         }

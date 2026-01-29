@@ -3,8 +3,8 @@ import SwiftUI
 
 /// Displays all agent activity including messages and tool executions in chronological order
 struct AgentActivityView: View {
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     /// Combined activity items from messages and tool executions
     private var activityItems: [AgentActivityItem] {

@@ -1,6 +1,6 @@
+import Combine
 import Foundation
 import KeyboardShortcuts
-import Observation
 import PeekabooCore
 import ServiceManagement
 import Tachikoma
@@ -8,10 +8,9 @@ import Tachikoma
 /// Application settings and preferences manager.
 ///
 /// Settings are automatically persisted to UserDefaults and synchronized across app launches.
-/// This class uses the modern @Observable pattern for SwiftUI integration.
-@Observable
+/// This class uses ObservableObject for SwiftUI integration.
 @MainActor
-final class PeekabooSettings {
+final class PeekabooSettings: ObservableObject {
     static let defaultVisualizerAnimationSpeed: Double = 1.0
     // Flag to prevent recursive saves during loading
     private var isLoading = false
@@ -20,32 +19,32 @@ final class PeekabooSettings {
     private weak var services: PeekabooServices?
 
     // API Configuration - Now synced with config.json
-    var selectedProvider: String = "anthropic" {
+    @Published var selectedProvider: String = "anthropic" {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var openAIAPIKey: String = "" {
+    @Published var openAIAPIKey: String = "" {
         didSet {
             self.save()
             self.saveAPIKeyToCredentials("OPENAI_API_KEY", self.openAIAPIKey)
         }
     }
 
-    var anthropicAPIKey: String = "" {
+    @Published var anthropicAPIKey: String = "" {
         didSet {
             self.save()
             self.saveAPIKeyToCredentials("ANTHROPIC_API_KEY", self.anthropicAPIKey)
         }
     }
 
-    var ollamaBaseURL: String = "http://localhost:11434" {
+    @Published var ollamaBaseURL: String = "http://localhost:11434" {
         didSet { self.save() }
     }
 
-    var selectedModel: String = "claude-sonnet-4-5-20250929" {
+    @Published var selectedModel: String = "claude-sonnet-4-5-20250929" {
         didSet {
             self.save()
             self.updateConfigFile()
@@ -53,21 +52,21 @@ final class PeekabooSettings {
     }
 
     // Vision model override
-    var useCustomVisionModel: Bool = false {
+    @Published var useCustomVisionModel: Bool = false {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var customVisionModel: String = "gpt-5.1" {
+    @Published var customVisionModel: String = "gpt-5.1" {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var temperature: Double = 0.7 {
+    @Published var temperature: Double = 0.7 {
         didSet {
             let clamped = max(0, min(1, temperature))
             if self.temperature != clamped {
@@ -79,7 +78,7 @@ final class PeekabooSettings {
         }
     }
 
-    var maxTokens: Int = 16384 {
+    @Published var maxTokens: Int = 16384 {
         didSet {
             let clamped = max(1, min(128_000, maxTokens))
             if self.maxTokens != clamped {
@@ -92,11 +91,11 @@ final class PeekabooSettings {
     }
 
     // UI Preferences
-    var alwaysOnTop: Bool = false {
+    @Published var alwaysOnTop: Bool = false {
         didSet { self.save() }
     }
 
-    var showInDock: Bool = true {
+    @Published var showInDock: Bool = true {
         didSet {
             self.save()
             // Update dock visibility when preference changes
@@ -106,7 +105,7 @@ final class PeekabooSettings {
         }
     }
 
-    var launchAtLogin: Bool = false {
+    @Published var launchAtLogin: Bool = false {
         didSet {
             // Don't save or update during loading to prevent recursion
             if !self.isLoading {
@@ -136,32 +135,32 @@ final class PeekabooSettings {
     // See KeyboardShortcutNames.swift for the defined shortcuts
 
     // Mac-specific UI Features
-    var voiceActivationEnabled: Bool = true {
+    @Published var voiceActivationEnabled: Bool = true {
         didSet { self.save() }
     }
 
-    var agentModeEnabled: Bool = false {
+    @Published var agentModeEnabled: Bool = false {
         didSet { self.save() }
     }
 
-    var hapticFeedbackEnabled: Bool = true {
+    @Published var hapticFeedbackEnabled: Bool = true {
         didSet { self.save() }
     }
 
-    var soundEffectsEnabled: Bool = true {
+    @Published var soundEffectsEnabled: Bool = true {
         didSet { self.save() }
     }
 
     // MARK: - Visualizer Settings
 
-    var visualizerEnabled: Bool = true {
+    @Published var visualizerEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var visualizerAnimationSpeed: Double = PeekabooSettings.defaultVisualizerAnimationSpeed {
+    @Published var visualizerAnimationSpeed: Double = PeekabooSettings.defaultVisualizerAnimationSpeed {
         didSet {
             let clamped = max(0.1, min(2.0, visualizerAnimationSpeed))
             if self.visualizerAnimationSpeed != clamped {
@@ -172,7 +171,7 @@ final class PeekabooSettings {
         }
     }
 
-    var visualizerEffectIntensity: Double = 1.0 {
+    @Published var visualizerEffectIntensity: Double = 1.0 {
         didSet {
             let clamped = max(0.1, min(2.0, visualizerEffectIntensity))
             if self.visualizerEffectIntensity != clamped {
@@ -183,14 +182,14 @@ final class PeekabooSettings {
         }
     }
 
-    var visualizerSoundEnabled: Bool = true {
+    @Published var visualizerSoundEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var visualizerKeyboardTheme: String = "modern" {
+    @Published var visualizerKeyboardTheme: String = "modern" {
         didSet {
             self.save()
             self.updateConfigFile()
@@ -198,70 +197,70 @@ final class PeekabooSettings {
     }
 
     // Individual animation toggles
-    var screenshotFlashEnabled: Bool = true {
+    @Published var screenshotFlashEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var clickAnimationEnabled: Bool = true {
+    @Published var clickAnimationEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var typeAnimationEnabled: Bool = true {
+    @Published var typeAnimationEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var scrollAnimationEnabled: Bool = true {
+    @Published var scrollAnimationEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var mouseTrailEnabled: Bool = true {
+    @Published var mouseTrailEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var swipePathEnabled: Bool = true {
+    @Published var swipePathEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var hotkeyOverlayEnabled: Bool = true {
+    @Published var hotkeyOverlayEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var appLifecycleEnabled: Bool = true {
+    @Published var appLifecycleEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var windowOperationEnabled: Bool = true {
+    @Published var windowOperationEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var watchCaptureHUDEnabled: Bool = true {
+    @Published var watchCaptureHUDEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
@@ -271,41 +270,41 @@ final class PeekabooSettings {
     // MARK: - Realtime Voice Settings
 
     /// The selected voice for realtime conversations
-    var realtimeVoice: String? {
+    @Published var realtimeVoice: String? {
         didSet {
             self.save()
         }
     }
 
     /// Custom instructions for the realtime assistant
-    var realtimeInstructions: String? {
+    @Published var realtimeInstructions: String? {
         didSet {
             self.save()
         }
     }
 
     /// Whether to use voice activity detection
-    var realtimeVAD: Bool = true {
+    @Published var realtimeVAD: Bool = true {
         didSet {
             self.save()
         }
     }
 
-    var menuNavigationEnabled: Bool = true {
-        didSet {
-            self.save()
-            self.updateConfigFile()
-        }
-    }
-
-    var dialogInteractionEnabled: Bool = true {
+    @Published var menuNavigationEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var spaceTransitionEnabled: Bool = true {
+    @Published var dialogInteractionEnabled: Bool = true {
+        didSet {
+            self.save()
+            self.updateConfigFile()
+        }
+    }
+
+    @Published var spaceTransitionEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
@@ -313,14 +312,14 @@ final class PeekabooSettings {
     }
 
     // Easter eggs
-    var ghostEasterEggEnabled: Bool = true {
+    @Published var ghostEasterEggEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
         }
     }
 
-    var annotatedScreenshotEnabled: Bool = true {
+    @Published var annotatedScreenshotEnabled: Bool = true {
         didSet {
             self.save()
             self.updateConfigFile()
@@ -328,7 +327,6 @@ final class PeekabooSettings {
     }
 
     // Custom Providers
-    @ObservationIgnored
     var customProviders: [String: Configuration.CustomProvider] {
         self.configManager.listCustomProviders()
     }
@@ -592,16 +590,18 @@ extension PeekabooSettings {
                 }
 
                 // Build providers string based on selected provider and model
-                let providerString = switch self.selectedProvider {
-                case "openai":
-                    "openai/\(self.selectedModel)"
-                case "anthropic":
-                    "anthropic/\(self.selectedModel)"
-                case "ollama":
-                    "ollama/\(self.selectedModel)"
-                default:
-                    "anthropic/claude-sonnet-4-5-20250929"
-                }
+                let providerString = {
+                    switch self.selectedProvider {
+                    case "openai":
+                        return "openai/\(self.selectedModel)"
+                    case "anthropic":
+                        return "anthropic/\(self.selectedModel)"
+                    case "ollama":
+                        return "ollama/\(self.selectedModel)"
+                    default:
+                        return "anthropic/claude-sonnet-4-5-20250929"
+                    }
+                }()
 
                 // Set providers string with fallbacks
                 config.aiProviders?.providers = "\(providerString),ollama/llava:latest"
@@ -640,21 +640,23 @@ extension PeekabooSettings {
                 }
 
                 // Build providers string based on selected provider and model
-                let providerString = switch self.selectedProvider {
-                case "openai":
-                    "openai/\(self.selectedModel)"
-                case "anthropic":
-                    "anthropic/\(self.selectedModel)"
-                case "ollama":
-                    "ollama/\(self.selectedModel)"
-                default:
-                    // Check if it's a custom provider
-                    if self.customProviders[self.selectedProvider] != nil {
-                        "\(self.selectedProvider)/\(self.selectedModel)"
-                    } else {
-                        "anthropic/claude-sonnet-4-5-20250929"
+                let providerString = {
+                    switch self.selectedProvider {
+                    case "openai":
+                        return "openai/\(self.selectedModel)"
+                    case "anthropic":
+                        return "anthropic/\(self.selectedModel)"
+                    case "ollama":
+                        return "ollama/\(self.selectedModel)"
+                    default:
+                        // Check if it's a custom provider
+                        if self.customProviders[self.selectedProvider] != nil {
+                            return "\(self.selectedProvider)/\(self.selectedModel)"
+                        } else {
+                            return "anthropic/claude-sonnet-4-5-20250929"
+                        }
                     }
-                }
+                }()
 
                 // Update providers string
                 if let currentProviders = config.aiProviders?.providers {
@@ -722,7 +724,7 @@ extension PeekabooSettings {
 
     func addCustomProvider(_ provider: Configuration.CustomProvider, id: String) throws {
         try self.configManager.addCustomProvider(provider, id: id)
-        // UI updates automatically with @Observable
+        // UI updates automatically via ObservableObject
     }
 
     func removeCustomProvider(id: String) throws {
@@ -731,7 +733,7 @@ extension PeekabooSettings {
         if self.selectedProvider == id {
             self.selectedProvider = "anthropic"
         }
-        // UI updates automatically with @Observable
+        // UI updates automatically via ObservableObject
     }
 
     func getCustomProvider(id: String) -> Configuration.CustomProvider? {

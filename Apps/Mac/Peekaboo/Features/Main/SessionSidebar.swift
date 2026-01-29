@@ -5,8 +5,8 @@ import UniformTypeIdentifiers
 // MARK: - Session Sidebar
 
 struct SessionSidebar: View {
-    @Environment(SessionStore.self) private var sessionStore
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
 
     @Binding var selectedSessionId: String?
     @Binding var searchText: String

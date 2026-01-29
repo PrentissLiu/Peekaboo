@@ -11,6 +11,7 @@ import PeekabooProtocols
 import SwiftUI
 
 /// A view that displays live UI element annotations as an overlay
+@MainActor
 struct AnnotatedScreenshotView: View {
     // MARK: - Properties
 
@@ -136,31 +137,31 @@ struct AnnotatedScreenshotView: View {
     private func elementCategoryFromType(_ type: ElementType) -> ElementCategory {
         switch type {
         case .button:
-            .button
+            return .button
         case .textField:
-            .textInput
+            return .textInput
         case .link:
-            .link
+            return .link
         case .image:
-            .image
+            return .image
         case .group:
-            .container
+            return .container
         case .slider:
-            .slider
+            return .slider
         case .checkbox:
-            .checkbox
+            return .checkbox
         case .menu, .menuItem:
-            .menu
+            return .menu
         case .staticText:
-            .custom("label")
+            return .custom("label")
         case .radioButton:
-            .radioButton
+            return .radioButton
         case .window:
-            .custom("window")
+            return .custom("window")
         case .dialog:
-            .custom("dialog")
+            return .custom("dialog")
         case .other:
-            .custom("other")
+            return .custom("other")
         }
     }
 
@@ -181,6 +182,7 @@ struct AnnotatedScreenshotView: View {
 // MARK: - Preview
 
 #if DEBUG
+#if swift(>=5.9)
 #Preview("Annotated Screenshot") {
     // Create sample data
     let sampleElements = [
@@ -223,3 +225,4 @@ extension View {
         }
     }
 }
+#endif

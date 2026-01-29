@@ -52,9 +52,16 @@ public final class ApplicationService: ApplicationServiceProtocol {
     // AX can be sluggish on some apps (e.g., Arc); allow more headroom.
     private static let axTimeout: Float = 10.0
 
+    public convenience init() {
+        self.init(
+            permissions: PermissionsService(),
+            feedbackClient: NoopAutomationFeedbackClient()
+        )
+    }
+
     public init(
-        permissions: PermissionsService = PermissionsService(),
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient())
+        permissions: PermissionsService,
+        feedbackClient: any AutomationFeedbackClient)
     {
         // Set global AX timeout to prevent hangs
         AXTimeoutConfiguration.setGlobalTimeout(Self.axTimeout)
@@ -744,8 +751,8 @@ extension ApplicationService {
 
         // Build highlights
         var highlights: [UnifiedToolOutput<ServiceWindowListData>.Summary.Highlight] = []
-        let minimizedCount = normalizedWindows.count(where: { $0.isMinimized })
-        let offScreenCount = normalizedWindows.count(where: { $0.isOffScreen })
+        let minimizedCount = normalizedWindows.filter { $0.isMinimized }.count
+        let offScreenCount = normalizedWindows.filter { $0.isOffScreen }.count
 
         if minimizedCount > 0 {
             highlights.append(.init(
@@ -898,12 +905,13 @@ private struct WindowEnumerationContext {
         let spaces = spaceService.getSpacesForWindow(windowID: CGWindowID(windowID))
         let (spaceID, spaceName) = spaces.first.map { ($0.id, $0.name) } ?? (nil, nil)
         let screenInfo = screenService.screenContainingWindow(bounds: bounds)
-        let excludedFromMenu: Bool = if ownerPID == getpid(),
-                                        let window = NSApp.window(withWindowNumber: windowID)
+        let excludedFromMenu: Bool
+        if ownerPID == getpid(),
+           let window = NSApp.window(withWindowNumber: windowID)
         {
-            window.isExcludedFromWindowsMenu
+            excludedFromMenu = window.isExcludedFromWindowsMenu
         } else {
-            false
+            excludedFromMenu = false
         }
 
         return ServiceWindowInfo(

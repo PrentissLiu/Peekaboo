@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 /// UI automation snapshot data for storing captured screen state and element information.
-public nonisolated struct UIAutomationSnapshot: Codable, Sendable {
+public struct UIAutomationSnapshot: Codable, Sendable {
     public static let currentVersion = 1
 
     public let version: Int
@@ -58,7 +58,7 @@ public nonisolated struct UIAutomationSnapshot: Codable, Sendable {
 }
 
 /// UI element information stored in snapshot
-public nonisolated struct UIElement: Codable, Sendable {
+public struct UIElement: Codable, Sendable {
     public let id: String
     public let elementId: String
     public let role: String
@@ -111,7 +111,7 @@ public nonisolated struct UIElement: Codable, Sendable {
 }
 
 /// Menu bar information
-public nonisolated struct MenuBarData: Codable, Sendable {
+public struct MenuBarData: Codable, Sendable {
     public let menus: [Menu]
 
     public init(menus: [Menu]) {
@@ -164,15 +164,15 @@ public enum SnapshotError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .snapshotNotFound:
-            "Snapshot not found or expired"
+            return "Snapshot not found or expired"
         case .noValidSnapshotFound:
-            "No valid snapshot found. Create a new snapshot first."
+            return "No valid snapshot found. Create a new snapshot first."
         case let .versionMismatch(found, expected):
-            "Snapshot version mismatch (found: \(found), expected: \(expected))"
+            return "Snapshot version mismatch (found: \(found), expected: \(expected))"
         case .corruptedData:
-            "Snapshot data is corrupted"
+            return "Snapshot data is corrupted"
         case let .storageError(reason):
-            "Storage error: \(reason)"
+            return "Storage error: \(reason)"
         }
     }
 }

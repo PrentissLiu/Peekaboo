@@ -1,18 +1,22 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 5.8
 
 import PackageDescription
 
+#if swift(>=5.9)
 let approachableConcurrencySettings: [SwiftSetting] = [
     .enableExperimentalFeature("StrictConcurrency"),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .defaultIsolation(MainActor.self),
 ]
+#else
+let approachableConcurrencySettings: [SwiftSetting] = []
+#endif
 
 let package = Package(
     name: "PeekabooExternalDependencies",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v13),
     ],
     products: [
         .library(
@@ -22,21 +26,18 @@ let package = Package(
     dependencies: [
         // External dependencies centralized here
         .package(path: "../../AXorcist"),
-        // 1.1.x is Swift 6.2-ready (we're on Xcode 26.1.1).
-        .package(url: "https://github.com/apple/swift-async-algorithms", from: "1.1.0"),
-        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.1"),
+        // Use Swift 5.8-compatible releases.
+        .package(url: "https://github.com/apple/swift-algorithms", from: "1.0.0"),
         .package(path: "../../Commander"),
-        .package(url: "https://github.com/apple/swift-log", from: "1.6.4"),
-        .package(url: "https://github.com/apple/swift-system", from: "1.6.3"),
-        // Use main to pick up Swift 6 fixes until the next tagged release.
-        .package(url: "https://github.com/apple/swift-collections", branch: "main"),
+        .package(url: "https://github.com/apple/swift-log", from: "1.5.0"),
+        .package(url: "https://github.com/apple/swift-system", from: "1.1.1"),
+        .package(url: "https://github.com/apple/swift-collections", from: "1.0.4"),
     ],
     targets: [
         .target(
             name: "PeekabooExternalDependencies",
             dependencies: [
                 .product(name: "AXorcist", package: "AXorcist"),
-                .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
                 .product(name: "Algorithms", package: "swift-algorithms"),
                 .product(name: "Commander", package: "Commander"),
                 .product(name: "Logging", package: "swift-log"),
@@ -44,5 +45,5 @@ let package = Package(
                 .product(name: "OrderedCollections", package: "swift-collections"),
             ],
             swiftSettings: approachableConcurrencySettings),
-    ],
-    swiftLanguageModes: [.v6])
+    ]
+)

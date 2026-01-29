@@ -2,7 +2,7 @@ import Foundation
 import Tachikoma
 
 /// Extensions to convert PeekabooToolDefinition to agent tool formats
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooToolDefinition {
     /// Convert parameters to agent tool parameters
     public func toAgentToolParameters() -> Tachikoma.AgentToolParameters {
@@ -16,20 +16,22 @@ extension PeekabooToolDefinition {
                 continue
             }
 
-            let parameterType: Tachikoma.AgentToolParameterProperty.ParameterType = switch param.type {
-            case .string, .enumeration:
-                .string
-            case .integer:
-                .integer
-            case .number:
-                .number
-            case .boolean:
-                .boolean
-            case .object:
-                .object
-            case .array:
-                .array
-            }
+            let parameterType: Tachikoma.AgentToolParameterProperty.ParameterType = {
+                switch param.type {
+                case .string, .enumeration:
+                    return .string
+                case .integer:
+                    return .integer
+                case .number:
+                    return .number
+                case .boolean:
+                    return .boolean
+                case .object:
+                    return .object
+                case .array:
+                    return .array
+                }
+            }()
 
             let agentParamName = param.name.replacingOccurrences(of: "-", with: "_")
 

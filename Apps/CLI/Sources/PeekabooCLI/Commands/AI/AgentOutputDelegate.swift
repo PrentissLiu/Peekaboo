@@ -9,7 +9,7 @@ import Spinner
 import Tachikoma
 
 /// Handles agent output formatting and display for different output modes
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 final class AgentOutputDelegate: PeekabooCore.AgentEventDelegate {
     // MARK: - Properties
 
@@ -40,7 +40,7 @@ final class AgentOutputDelegate: PeekabooCore.AgentEventDelegate {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension AgentOutputDelegate {
     // MARK: - AgentEventDelegate
 

@@ -277,12 +277,13 @@ public class ElementToolFormatter: BaseToolFormatter {
 
     private func listElementCountSection(_ result: [String: Any]) -> String {
         let explicitCount = ToolResultExtractor.int("count", from: result)
-        let derivedCount: Int? = if explicitCount == nil,
-                                    let elements: [[String: Any]] = ToolResultExtractor.array("elements", from: result)
+        let derivedCount: Int?
+        if explicitCount == nil,
+           let elements: [[String: Any]] = ToolResultExtractor.array("elements", from: result)
         {
-            elements.count
+            derivedCount = elements.count
         } else {
-            nil
+            derivedCount = nil
         }
         let total = explicitCount ?? derivedCount ?? 0
         if let type = ToolResultExtractor.string("type", from: result) {

@@ -195,16 +195,18 @@ struct TransitionParticle: View {
     }
 
     private var particleOffset: CGSize {
-        let baseOffset = switch self.direction {
-        case .left:
-            CGSize(width: -200 * self.progress, height: 0)
-        case .right:
-            CGSize(width: 200 * self.progress, height: 0)
-        case .up:
-            CGSize(width: 0, height: -200 * self.progress)
-        case .down:
-            CGSize(width: 0, height: 200 * self.progress)
-        }
+        let baseOffset: CGSize = {
+            switch self.direction {
+            case .left:
+                return CGSize(width: -200 * self.progress, height: 0)
+            case .right:
+                return CGSize(width: 200 * self.progress, height: 0)
+            case .up:
+                return CGSize(width: 0, height: -200 * self.progress)
+            case .down:
+                return CGSize(width: 0, height: 200 * self.progress)
+            }
+        }()
 
         return CGSize(
             width: baseOffset.width + self.randomOffset.width * self.progress,
@@ -231,6 +233,7 @@ extension SpaceDirection {
     }
 }
 
+#if swift(>=5.9)
 #Preview {
     VStack(spacing: 50) {
         SpaceTransitionView(
@@ -248,3 +251,4 @@ extension SpaceDirection {
             .background(Color.black)
     }
 }
+#endif

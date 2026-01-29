@@ -49,10 +49,11 @@ func ensureFocused(
 
     let focusService = FocusManagementActor.shared
 
-    let snapshot = if let snapshotId {
-        try await services.snapshots.getUIAutomationSnapshot(snapshotId: snapshotId)
+    let snapshot: UIAutomationSnapshot?
+    if let snapshotId {
+        snapshot = try await services.snapshots.getUIAutomationSnapshot(snapshotId: snapshotId)
     } else {
-        nil as UIAutomationSnapshot?
+        snapshot = nil
     }
 
     let targetRequest = FocusTargetResolver.resolve(
@@ -62,14 +63,16 @@ func ensureFocused(
         windowTitle: windowTitle
     )
 
-    let targetWindow: CGWindowID? = switch targetRequest {
-    case let .windowId(windowID):
-        windowID
-    case let .bestWindow(applicationName, windowTitle):
-        try? await focusService.findBestWindow(applicationName: applicationName, windowTitle: windowTitle)
-    case nil:
-        nil
-    }
+    let targetWindow: CGWindowID? = {
+        switch targetRequest {
+        case let .windowId(windowID):
+            return windowID
+        case let .bestWindow(applicationName, windowTitle):
+            return try? await focusService.findBestWindow(applicationName: applicationName, windowTitle: windowTitle)
+        case nil:
+            return nil
+        }
+    }()
 
     guard let windowID = targetWindow else {
         return

@@ -130,27 +130,27 @@ public enum ElementCategory: Sendable, Equatable, Hashable {
     public var idPrefix: String {
         switch self {
         case .button:
-            "B"
+            return "B"
         case .textInput:
-            "T"
+            return "T"
         case .link:
-            "L"
+            return "L"
         case .checkbox:
-            "C"
+            return "C"
         case .radioButton:
-            "R"
+            return "R"
         case .slider:
-            "S"
+            return "S"
         case .menu:
-            "M"
+            return "M"
         case .image:
-            "I"
+            return "I"
         case .container:
-            "G"
+            return "G"
         case .text:
-            "X"
+            return "X"
         case .custom:
-            "U"
+            return "U"
         }
     }
 }

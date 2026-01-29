@@ -3,8 +3,8 @@
 //  PeekabooCore
 //
 
+import Combine
 import Foundation
-import Observation
 import os.log
 import Tachikoma // For TachikomaError
 import TachikomaAudio
@@ -47,30 +47,22 @@ public enum AudioInputError: LocalizedError, Equatable {
 
 /// Service for handling audio input and transcription
 @MainActor
-@Observable
-public final class AudioInputService {
+public final class AudioInputService: ObservableObject {
     // MARK: - Properties
 
-    @ObservationIgnored
     private let aiService: PeekabooAIService
-    @ObservationIgnored
     private let credentialProvider: any AudioTranscriptionCredentialProviding
-    @ObservationIgnored
     private let logger = Logger(subsystem: "boo.peekaboo.core", category: "AudioInputService")
-    @ObservationIgnored
     private let recorder: any AudioRecorderProtocol
-    @ObservationIgnored
     private nonisolated(unsafe) var stateObservationTask: Task<Void, Never>?
 
-    public private(set) var isRecording = false
-    public private(set) var recordingDuration: TimeInterval = 0
+    @Published public private(set) var isRecording = false
+    @Published public private(set) var recordingDuration: TimeInterval = 0
 
     // Maximum file size: 25MB (OpenAI Whisper limit)
-    @ObservationIgnored
     private let maxFileSize = 25 * 1024 * 1024
 
     // Supported audio formats for transcription
-    @ObservationIgnored
     private let supportedExtensions = ["wav", "mp3", "m4a", "mp4", "mpeg", "mpga", "webm"]
 
     // MARK: - Initialization

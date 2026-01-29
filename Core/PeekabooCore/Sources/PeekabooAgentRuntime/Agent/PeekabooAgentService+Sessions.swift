@@ -6,7 +6,7 @@
 import Foundation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     struct SessionContext {
         let id: String
@@ -75,10 +75,11 @@ extension PeekabooAgentService {
         let executionTime = endTime.timeIntervalSince(context.executionStart)
         let totalTokens = context.metadata.totalTokens + (usage?.totalTokens ?? 0)
         let additionalCost = usage?.cost?.total
-        let accumulatedCost: Double? = if additionalCost == nil, context.metadata.totalCost == nil {
-            nil
+        let accumulatedCost: Double?
+        if additionalCost == nil, context.metadata.totalCost == nil {
+            accumulatedCost = nil
         } else {
-            (context.metadata.totalCost ?? 0) + (additionalCost ?? 0)
+            accumulatedCost = (context.metadata.totalCost ?? 0) + (additionalCost ?? 0)
         }
 
         let updatedMetadata = SessionMetadata(

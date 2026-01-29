@@ -14,7 +14,7 @@ import os.log
 import PeekabooAutomation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     // MARK: - Enhancement Services
 
@@ -223,7 +223,7 @@ extension AgentToolArguments {
 
 // MARK: - Enhanced Streaming Loop Configuration
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     /// Configuration for streaming loop with enhancements.
     struct EnhancedStreamingConfiguration {

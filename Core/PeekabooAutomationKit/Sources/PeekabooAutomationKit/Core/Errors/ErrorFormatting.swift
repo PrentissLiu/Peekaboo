@@ -90,51 +90,51 @@ extension StandardErrorCode {
     public var description: String {
         switch self {
         case .screenRecordingPermissionDenied:
-            "Screen Recording Permission Denied"
+            return "Screen Recording Permission Denied"
         case .accessibilityPermissionDenied:
-            "Accessibility Permission Denied"
+            return "Accessibility Permission Denied"
         case .applicationNotFound:
-            "Application Not Found"
+            return "Application Not Found"
         case .windowNotFound:
-            "Window Not Found"
+            return "Window Not Found"
         case .elementNotFound:
-            "UI Element Not Found"
+            return "UI Element Not Found"
         case .sessionNotFound:
-            "Session Not Found"
+            return "Session Not Found"
         case .snapshotNotFound:
-            "Snapshot Not Found"
+            return "Snapshot Not Found"
         case .fileNotFound:
-            "File Not Found"
+            return "File Not Found"
         case .menuNotFound:
-            "Menu Not Found"
+            return "Menu Not Found"
         case .captureFailed:
-            "Screen Capture Failed"
+            return "Screen Capture Failed"
         case .interactionFailed:
-            "Interaction Failed"
+            return "Interaction Failed"
         case .timeout:
-            "Operation Timed Out"
+            return "Operation Timed Out"
         case .cancelled:
-            "Operation Cancelled"
+            return "Operation Cancelled"
         case .invalidInput:
-            "Invalid Input"
+            return "Invalid Input"
         case .invalidCoordinates:
-            "Invalid Coordinates"
+            return "Invalid Coordinates"
         case .invalidDisplayIndex:
-            "Invalid Display Index"
+            return "Invalid Display Index"
         case .invalidWindowIndex:
-            "Invalid Window Index"
+            return "Invalid Window Index"
         case .ambiguousAppIdentifier:
-            "Ambiguous Application Identifier"
+            return "Ambiguous Application Identifier"
         case .fileIOError:
-            "File I/O Error"
+            return "File I/O Error"
         case .configurationError:
-            "Configuration Error"
+            return "Configuration Error"
         case .unknownError:
-            "Unknown Error"
+            return "Unknown Error"
         case .aiProviderUnavailable:
-            "AI Provider Unavailable"
+            return "AI Provider Unavailable"
         case .aiAnalysisFailed:
-            "AI Analysis Failed"
+            return "AI Analysis Failed"
         }
     }
 
@@ -142,19 +142,19 @@ extension StandardErrorCode {
     public var category: String {
         switch self {
         case .screenRecordingPermissionDenied, .accessibilityPermissionDenied:
-            "Permission"
+            return "Permission"
         case .applicationNotFound, .windowNotFound, .elementNotFound, .sessionNotFound, .snapshotNotFound,
              .fileNotFound,
              .menuNotFound:
-            "Not Found"
+            return "Not Found"
         case .captureFailed, .interactionFailed, .timeout, .cancelled:
-            "Operation"
+            return "Operation"
         case .invalidInput, .invalidCoordinates, .invalidDisplayIndex, .invalidWindowIndex, .ambiguousAppIdentifier:
-            "Validation"
+            return "Validation"
         case .fileIOError, .configurationError, .unknownError:
-            "System"
+            return "System"
         case .aiProviderUnavailable, .aiAnalysisFailed:
-            "AI"
+            return "AI"
         }
     }
 }

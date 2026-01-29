@@ -70,10 +70,11 @@ extension DialogService {
         let shouldCapturePriorDocumentPath = actionButton == nil ||
             self.isSaveLikeAction(actionButton ?? "")
 
-        let priorDocumentPath: String? = if shouldCapturePriorDocumentPath {
-            self.documentPathForApp(appName: appName)
+        let priorDocumentPath: String?
+        if shouldCapturePriorDocumentPath {
+            priorDocumentPath = self.documentPathForApp(appName: appName)
         } else {
-            nil
+            priorDocumentPath = nil
         }
 
         // The file panel can swap sheets (e.g. Go to Folder) or rebuild its button tree after typing.
@@ -85,10 +86,11 @@ extension DialogService {
 
         let requestedButton = actionButton?.trimmingCharacters(in: .whitespacesAndNewlines)
         let normalizedRequested = requestedButton.map(self.normalizedDialogButtonTitle)
-        let resolvedActionButton: String = if normalizedRequested == "default" || requestedButton == nil {
-            "default"
+        let resolvedActionButton: String
+        if normalizedRequested == "default" || requestedButton == nil {
+            resolvedActionButton = "default"
         } else {
-            requestedButton ?? "default"
+            resolvedActionButton = requestedButton ?? "default"
         }
 
         let clickResult = try await self.clickButton(
@@ -299,13 +301,14 @@ extension DialogService {
             if let appName = request.appName,
                let current = self.documentPathForApp(appName: appName)
             {
-                let matchesName: Bool = if let expectedBaseName = request.expectedBaseName {
-                    URL(fileURLWithPath: current)
+                let matchesName: Bool
+                if let expectedBaseName = request.expectedBaseName {
+                    matchesName = URL(fileURLWithPath: current)
                         .deletingPathExtension()
                         .lastPathComponent
                         .hasPrefix(expectedBaseName)
                 } else {
-                    true
+                    matchesName = true
                 }
 
                 if matchesName,
@@ -359,12 +362,13 @@ extension DialogService {
             return SavedFileVerification(path: fallback, foundVia: "fallback_search")
         }
 
-        let expectedDescription: String = if let expectedPath = request.expectedPath {
-            expectedPath
+        let expectedDescription: String
+        if let expectedPath = request.expectedPath {
+            expectedDescription = expectedPath
         } else if let expectedBaseName = request.expectedBaseName {
-            "(unknown directory; name prefix: \(expectedBaseName))"
+            expectedDescription = "(unknown directory; name prefix: \(expectedBaseName))"
         } else {
-            "(unknown path)"
+            expectedDescription = "(unknown path)"
         }
 
         throw DialogError.fileVerificationFailed(expectedPath: expectedDescription)
@@ -435,7 +439,7 @@ extension DialogService {
         let preferredWindows: [Element] = [
             appElement.mainWindow(),
             appElement.focusedWindow(),
-        ].compactMap(\.self)
+        ].compactMap { $0 }
 
         let candidates = (preferredWindows + windows)
 
@@ -497,12 +501,13 @@ extension DialogService {
         var isDirectory: ObjCBool = false
         let exists = FileManager.default.fileExists(atPath: expandedPath, isDirectory: &isDirectory)
 
-        let directoryPath: String = if exists, !isDirectory.boolValue {
-            targetURL.deletingLastPathComponent().path
+        let directoryPath: String
+        if exists, !isDirectory.boolValue {
+            directoryPath = targetURL.deletingLastPathComponent().path
         } else if !targetURL.pathExtension.isEmpty {
-            targetURL.deletingLastPathComponent().path
+            directoryPath = targetURL.deletingLastPathComponent().path
         } else {
-            expandedPath
+            directoryPath = expandedPath
         }
 
         return try await self.navigateToDirectory(
@@ -735,12 +740,13 @@ extension DialogService {
             return 50
         }
 
-        let fieldsToTry: [Element] = if let saveAsField = textFields.first(where: { field in
+        let fieldsToTry: [Element]
+        if let saveAsField = textFields.first(where: { field in
             field.attribute(identifierAttribute) == "saveAsNameTextField"
         }) {
-            [saveAsField]
+            fieldsToTry = [saveAsField]
         } else {
-            textFields
+            fieldsToTry = textFields
                 .filter { $0.isEnabled() ?? true }
                 .compactMap { field -> (field: Element, score: Int, position: CGPoint)? in
                     guard let position = field.position() else { return nil }

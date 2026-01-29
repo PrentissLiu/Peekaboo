@@ -6,8 +6,8 @@ import SwiftUI
 
 /// Compact, macOS-native header for the menu bar popover.
 struct StatusBarHeaderView: View {
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     let onOpenMainWindow: () -> Void
     let onOpenInspector: () -> Void

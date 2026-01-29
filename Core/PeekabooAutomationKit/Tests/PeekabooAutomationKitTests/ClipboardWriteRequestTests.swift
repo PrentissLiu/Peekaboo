@@ -4,7 +4,7 @@ import XCTest
 
 @testable import PeekabooAutomationKit
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class ClipboardWriteRequestTests: XCTestCase {
     func testTextRepresentationsIncludePlainTextAndString() {

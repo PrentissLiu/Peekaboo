@@ -20,49 +20,49 @@ public enum ErrorCategory: String, Sendable {
 /// Enhanced error protocol with categorization and recovery suggestions
 public protocol PeekabooErrorProtocol: LocalizedError, Sendable {
     /// The category this error belongs to
-    nonisolated var category: ErrorCategory { get }
+    var category: ErrorCategory { get }
 
     /// Whether this error can potentially be recovered from
-    nonisolated var isRecoverable: Bool { get }
+    var isRecoverable: Bool { get }
 
     /// Suggested action for the user to resolve this error
-    nonisolated var suggestedAction: String? { get }
+    var suggestedAction: String? { get }
 
     /// Additional context about the error
-    nonisolated var context: [String: String] { get }
+    var context: [String: String] { get }
 
     /// Unique error code for structured responses
-    nonisolated var errorCode: String { get }
+    var errorCode: String { get }
 }
 
 // MARK: - Default Implementations
 
 extension PeekabooErrorProtocol {
-    public nonisolated var isRecoverable: Bool {
+    public var isRecoverable: Bool {
         switch category {
         case .permissions, .configuration, .network:
-            true
+            return true
         case .automation, .ai, .io, .session, .validation, .unknown:
-            false
+            return false
         }
     }
 
-    public nonisolated var suggestedAction: String? {
+    public var suggestedAction: String? {
         switch category {
         case .permissions:
-            "Please grant the required permissions in System Settings"
+            return "Please grant the required permissions in System Settings"
         case .configuration:
-            "Please check your configuration settings"
+            return "Please check your configuration settings"
         case .network:
-            "Please check your internet connection and try again"
+            return "Please check your internet connection and try again"
         case .ai:
-            "Please verify your API key and model settings"
+            return "Please verify your API key and model settings"
         default:
-            nil
+            return nil
         }
     }
 
-    public nonisolated var context: [String: String] {
+    public var context: [String: String] {
         [:]
     }
 }
@@ -75,11 +75,11 @@ public protocol RecoverableError: PeekabooErrorProtocol {
     func attemptRecovery() async throws
 
     /// Maximum number of recovery attempts
-    nonisolated var maxRecoveryAttempts: Int { get }
+    var maxRecoveryAttempts: Int { get }
 }
 
 extension RecoverableError {
-    public nonisolated var maxRecoveryAttempts: Int { 3 }
+    public var maxRecoveryAttempts: Int { 3 }
 }
 
 // MARK: - Network Error Protocol
@@ -87,24 +87,24 @@ extension RecoverableError {
 /// Specialized protocol for network-related errors
 public protocol NetworkError: PeekabooErrorProtocol {
     /// The URL that failed
-    nonisolated var failedURL: URL? { get }
+    var failedURL: URL? { get }
 
     /// HTTP status code if applicable
-    nonisolated var statusCode: Int? { get }
+    var statusCode: Int? { get }
 
     /// Whether this is a temporary failure
-    nonisolated var isTemporary: Bool { get }
+    var isTemporary: Bool { get }
 }
 
 extension NetworkError {
-    public nonisolated var category: ErrorCategory { .network }
+    public var category: ErrorCategory { .network }
 
-    public nonisolated var isTemporary: Bool {
+    public var isTemporary: Bool {
         guard let code = statusCode else { return true }
         return code >= 500 || code == 408 || code == 429
     }
 
-    public nonisolated var isRecoverable: Bool {
+    public var isRecoverable: Bool {
         self.isTemporary
     }
 }
@@ -114,18 +114,18 @@ extension NetworkError {
 /// Protocol for validation-related errors
 public protocol ValidationError: PeekabooErrorProtocol {
     /// The field that failed validation
-    nonisolated var fieldName: String { get }
+    var fieldName: String { get }
 
     /// The validation rule that failed
-    nonisolated var failedRule: String { get }
+    var failedRule: String { get }
 
     /// The invalid value if available
-    nonisolated var invalidValue: String? { get }
+    var invalidValue: String? { get }
 }
 
 extension ValidationError {
-    public nonisolated var category: ErrorCategory { .validation }
-    public nonisolated var isRecoverable: Bool { false }
+    public var category: ErrorCategory { .validation }
+    public var isRecoverable: Bool { false }
 }
 
 // MARK: - Error Context Builder
@@ -204,7 +204,7 @@ public actor ErrorRecoveryManager {
 // MARK: - Error Recovery Failure
 
 /// Error thrown when recovery attempts fail
-public nonisolated struct ErrorRecoveryFailure: PeekabooErrorProtocol {
+public struct ErrorRecoveryFailure: PeekabooErrorProtocol {
     public let originalError: any RecoverableError
     public let attempts: Int
     public let reason: String

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Helper to parse ProcessCommandParameters for specific commands
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 struct ProcessParameterParser {
     /// Parse generic parameters into strongly-typed command parameters
     static func parseParameters(

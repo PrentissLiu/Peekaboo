@@ -4,8 +4,8 @@ import SwiftUI
 // MARK: - Session Detail View
 
 struct SessionChatView: View {
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     let session: ConversationSession
     @State private var inputText = ""
@@ -175,7 +175,7 @@ struct SessionChatHeader: View {
     let session: ConversationSession
     let isActive: Bool
 
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var agent: PeekabooAgent
     @State private var showDebugInfo = false
 
     var body: some View {
@@ -328,7 +328,7 @@ struct ConnectionErrorBanner: View {
 // MARK: - Empty Session View
 
 struct EmptySessionView: View {
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var sessionStore: SessionStore
 
     var body: some View {
         VStack(spacing: 20) {

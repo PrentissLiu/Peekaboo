@@ -166,15 +166,16 @@ private func createWindowActionResult(
     windowInfo: ServiceWindowInfo?,
     appName: String? = nil
 ) -> WindowActionResult {
-    let bounds: WindowBounds? = if let windowInfo {
-        WindowBounds(
+    let bounds: WindowBounds?
+    if let windowInfo {
+        bounds = WindowBounds(
             x: Int(windowInfo.bounds.origin.x),
             y: Int(windowInfo.bounds.origin.y),
             width: Int(windowInfo.bounds.size.width),
             height: Int(windowInfo.bounds.size.height)
         )
     } else {
-        nil
+        bounds = nil
     }
 
     return WindowActionResult(

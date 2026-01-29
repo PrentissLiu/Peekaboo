@@ -16,7 +16,7 @@ import UniformTypeIdentifiers
 /// Service that gathers current desktop state for injection into agent prompts.
 /// This provides the LLM with immediate awareness of the user's current context
 /// without requiring explicit screenshot analysis.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public final class DesktopContextService {
     private let services: any PeekabooServiceProviding
@@ -34,10 +34,11 @@ public final class DesktopContextService {
         async let cursorPosition = self.gatherCursorPosition()
         async let recentApps = self.gatherRecentApps()
 
-        let clipboardContent: String? = if includeClipboardPreview {
-            await self.gatherClipboardContent()
+        let clipboardContent: String?
+        if includeClipboardPreview {
+            clipboardContent = await self.gatherClipboardContent()
         } else {
-            nil
+            clipboardContent = nil
         }
 
         return await DesktopContext(

@@ -128,10 +128,11 @@ struct CommandHelpRenderer {
                 let displayKey = theme?.command(key) ?? key
                 return displayKey
             }
-            let paddedKey: String = if key.count >= padding {
-                key
+            let paddedKey: String
+            if key.count >= padding {
+                paddedKey = key
             } else {
-                key + String(repeating: " ", count: padding - key.count)
+                paddedKey = key + String(repeating: " ", count: padding - key.count)
             }
             let displayKey = theme?.command(paddedKey) ?? paddedKey
             return "\(displayKey)  \(value)"

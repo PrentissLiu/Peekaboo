@@ -9,7 +9,7 @@ struct AgentResumeTests {
 
     // TODO: The SessionManager API has changed. These tests need to be rewritten.
     /*
-     @available(macOS 14.0, *) @Test("AgentSessionManager creates session correctly")
+     @available(macOS 13.3, *) @Test("AgentSessionManager creates session correctly")
      func sessionManagerCreatesSession() async {
          let manager = SessionManager()
          let task = "Test task"
@@ -27,7 +27,7 @@ struct AgentResumeTests {
          await manager.deleteSession(id: session.id)
      }
 
-     @available(macOS 14.0, *) @Test("AgentSessionManager adds steps correctly")
+     @available(macOS 13.3, *) @Test("AgentSessionManager adds steps correctly")
      func sessionManagerAddsSteps() async {
          let manager = SessionManager()
          let session = try! await manager.createSession(task: "Test task")
@@ -45,7 +45,7 @@ struct AgentResumeTests {
          await manager.deleteSession(id: session.id)
      }
 
-     @available(macOS 14.0, *) @Test("AgentSessionManager retrieves recent sessions")
+     @available(macOS 13.3, *) @Test("AgentSessionManager retrieves recent sessions")
      func sessionManagerRetrievesRecentSessions() async {
          let manager = SessionManager()
 
@@ -74,7 +74,7 @@ struct AgentResumeTests {
          await manager.deleteSession(id: session3.id)
      }
 
-     @available(macOS 14.0, *) @Test("AgentSessionManager handles nonexistent sessions")
+     @available(macOS 13.3, *) @Test("AgentSessionManager handles nonexistent sessions")
      func sessionManagerHandlesNonexistentSessions() async {
          let manager = SessionManager()
          let nonexistentId = "nonexistent-session-id"
@@ -85,7 +85,7 @@ struct AgentResumeTests {
 
      // MARK: - Session Persistence Tests
 
-     @available(macOS 14.0, *) @Test("AgentSessionManager persists sessions to disk")
+     @available(macOS 13.3, *) @Test("AgentSessionManager persists sessions to disk")
      func sessionManagerPersistsSessions() async {
          let manager = SessionManager()
          let session = try! await manager.createSession(task: "Persistent task")
@@ -112,7 +112,7 @@ struct AgentResumeTests {
 
      // MARK: - AgentCommand Resume Logic Tests
 
-     @available(macOS 14.0, *) @Test("AgentCommand shows recent sessions with empty resume")
+     @available(macOS 13.3, *) @Test("AgentCommand shows recent sessions with empty resume")
      func agentCommandShowsRecentSessions() async throws {
          // Create a test session first
          let manager = SessionManager()
@@ -133,7 +133,7 @@ struct AgentResumeTests {
          await manager.deleteSession(id: session.id)
      }
 
-     @available(macOS 14.0, *) @Test("AgentCommand validates session resumption")
+     @available(macOS 13.3, *) @Test("AgentCommand validates session resumption")
      func agentCommandValidatesSessionResumption() async {
          let manager = SessionManager()
 

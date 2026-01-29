@@ -1,12 +1,16 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 5.8
 import PackageDescription
 
+#if swift(>=5.9)
 let approachableConcurrencySettings: [SwiftSetting] = [
     .enableExperimentalFeature("StrictConcurrency"),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .defaultIsolation(MainActor.self),
 ]
+#else
+let approachableConcurrencySettings: [SwiftSetting] = []
+#endif
 
 let package = Package(
     name: "PeekabooTestHost",
@@ -26,6 +30,5 @@ let package = Package(
             sources: ["TestHostApp.swift", "ContentView.swift"],
             swiftSettings: approachableConcurrencySettings
         ),
-    ],
-    swiftLanguageModes: [.v6]
+    ]
 )

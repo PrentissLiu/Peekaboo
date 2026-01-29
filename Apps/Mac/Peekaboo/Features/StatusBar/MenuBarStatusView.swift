@@ -6,8 +6,8 @@ import SwiftUI
 struct MenuBarStatusView: View {
     private let logger = Logger(subsystem: "boo.peekaboo.app", category: "MenuBarStatus")
 
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
     @Environment(\.openWindow) private var openWindow
 
     @State private var inputText = ""

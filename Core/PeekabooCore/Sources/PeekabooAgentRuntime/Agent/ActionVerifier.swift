@@ -15,7 +15,7 @@ import Tachikoma
 
 /// Verifies that actions completed successfully by analyzing screenshots.
 /// Uses a lightweight AI model to quickly assess visual outcomes.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public final class ActionVerifier {
     private let smartCapture: SmartCaptureService

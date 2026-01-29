@@ -1,6 +1,6 @@
 import Commander
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.InitCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.InitCommand: CommanderBindableCommand {
@@ -12,7 +12,7 @@ extension ConfigCommand.InitCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.ShowCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.ShowCommand: CommanderBindableCommand {
@@ -24,7 +24,7 @@ extension ConfigCommand.ShowCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.EditCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.EditCommand: CommanderBindableCommand {
@@ -34,7 +34,7 @@ extension ConfigCommand.EditCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.ValidateCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.ValidateCommand: CommanderBindableCommand {
@@ -43,7 +43,7 @@ extension ConfigCommand.ValidateCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.AddCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.AddCommand: CommanderBindableCommand {
@@ -56,7 +56,7 @@ extension ConfigCommand.AddCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.LoginCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.LoginCommand: CommanderBindableCommand {
@@ -69,7 +69,7 @@ extension ConfigCommand.LoginCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.SetCredentialCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.SetCredentialCommand: CommanderBindableCommand {
@@ -79,7 +79,7 @@ extension ConfigCommand.SetCredentialCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.AddProviderCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.AddProviderCommand: CommanderBindableCommand {
@@ -96,7 +96,7 @@ extension ConfigCommand.AddProviderCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.ListProvidersCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.ListProvidersCommand: CommanderBindableCommand {
@@ -105,7 +105,7 @@ extension ConfigCommand.ListProvidersCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.TestProviderCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.TestProviderCommand: CommanderBindableCommand {
@@ -114,7 +114,7 @@ extension ConfigCommand.TestProviderCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.RemoveProviderCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.RemoveProviderCommand: CommanderBindableCommand {
@@ -125,7 +125,7 @@ extension ConfigCommand.RemoveProviderCommand: CommanderBindableCommand {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension ConfigCommand.ModelsProviderCommand: AsyncRuntimeCommand {}
 @MainActor
 extension ConfigCommand.ModelsProviderCommand: CommanderBindableCommand {

@@ -22,11 +22,15 @@ public final class DockService: DockServiceProtocol {
     private let feedbackClient: any AutomationFeedbackClient
     private let logger = Logger(subsystem: "boo.peekaboo.core", category: "DockService")
 
-    public init(feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient()) {
+    public init(feedbackClient: any AutomationFeedbackClient) {
         self.feedbackClient = feedbackClient
         Task { @MainActor in
             self.feedbackClient.connect()
         }
+    }
+
+    public convenience init() {
+        self.init(feedbackClient: NoopAutomationFeedbackClient())
     }
 
     public func listDockItems(includeAll: Bool = false) async throws -> [DockItem] {
@@ -89,10 +93,11 @@ public final class DockService: DockServiceProtocol {
             isRunning = element.attribute(Attribute<Bool>("AXIsApplicationRunning"))
         }
 
-        let bundleIdentifier: String? = if itemType == .application, !title.isEmpty {
-            self.findBundleIdentifier(for: title)
+        let bundleIdentifier: String?
+        if itemType == .application, !title.isEmpty {
+            bundleIdentifier = self.findBundleIdentifier(for: title)
         } else {
-            nil
+            bundleIdentifier = nil
         }
 
         return DockItem(

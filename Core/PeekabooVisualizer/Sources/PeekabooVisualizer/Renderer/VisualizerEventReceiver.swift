@@ -19,6 +19,7 @@ private func visualizerDebugLog(_ message: @autoclosure () -> String) {}
 #endif
 
 @MainActor
+@available(macOS 13.3, *)
 public final class VisualizerEventReceiver {
     private let logger = os.Logger(subsystem: "boo.peekaboo.visualizer", category: "VisualizerEventReceiver")
     private let coordinator: VisualizerCoordinator
@@ -50,7 +51,6 @@ public final class VisualizerEventReceiver {
         visualizerDebugLog("VisualizerEventReceiver: registered for distributed notifications")
     }
 
-    @MainActor
     deinit {
         if let observer {
             DistributedNotificationCenter.default().removeObserver(observer)
@@ -94,42 +94,43 @@ public final class VisualizerEventReceiver {
 
     private func execute(event: VisualizerEvent) async {
         self.logger.debug("Processing visualizer event \(event.kind.rawValue)")
-        let success: Bool = switch event.payload {
+        let success: Bool
+        switch event.payload {
         case let .screenshotFlash(rect):
-            await self.coordinator.showScreenshotFlash(in: rect)
+            success = await self.coordinator.showScreenshotFlash(in: rect)
         case let .watchCapture(rect):
-            await self.coordinator.showWatchCapture(in: rect)
+            success = await self.coordinator.showWatchCapture(in: rect)
         case let .clickFeedback(point, type):
-            await self.coordinator.showClickFeedback(at: point, type: type)
+            success = await self.coordinator.showClickFeedback(at: point, type: type)
         case let .typingFeedback(keys, duration, cadence):
-            await self.coordinator.showTypingFeedback(keys: keys, duration: duration, cadence: cadence)
+            success = await self.coordinator.showTypingFeedback(keys: keys, duration: duration, cadence: cadence)
         case let .scrollFeedback(point, direction, amount):
-            await self.coordinator.showScrollFeedback(at: point, direction: direction, amount: amount)
+            success = await self.coordinator.showScrollFeedback(at: point, direction: direction, amount: amount)
         case let .mouseMovement(from, to, duration):
-            await self.coordinator.showMouseMovement(from: from, to: to, duration: duration)
+            success = await self.coordinator.showMouseMovement(from: from, to: to, duration: duration)
         case let .swipeGesture(from, to, duration):
-            await self.coordinator.showSwipeGesture(from: from, to: to, duration: duration)
+            success = await self.coordinator.showSwipeGesture(from: from, to: to, duration: duration)
         case let .hotkeyDisplay(keys, duration):
-            await self.coordinator.showHotkeyDisplay(keys: keys, duration: duration)
+            success = await self.coordinator.showHotkeyDisplay(keys: keys, duration: duration)
         case let .appLaunch(name, iconPath):
-            await self.coordinator.showAppLaunch(appName: name, iconPath: iconPath)
+            success = await self.coordinator.showAppLaunch(appName: name, iconPath: iconPath)
         case let .appQuit(name, iconPath):
-            await self.coordinator.showAppQuit(appName: name, iconPath: iconPath)
+            success = await self.coordinator.showAppQuit(appName: name, iconPath: iconPath)
         case let .windowOperation(operation, rect, duration):
-            await self.coordinator.showWindowOperation(operation, windowRect: rect, duration: duration)
+            success = await self.coordinator.showWindowOperation(operation, windowRect: rect, duration: duration)
         case let .menuNavigation(path):
-            await self.coordinator.showMenuNavigation(menuPath: path)
+            success = await self.coordinator.showMenuNavigation(menuPath: path)
         case let .dialogInteraction(elementType, rect, action):
-            await self.coordinator.showDialogInteraction(
+            success = await self.coordinator.showDialogInteraction(
                 element: elementType,
                 elementRect: rect,
                 action: action)
         case let .spaceSwitch(from, to, direction):
-            await self.coordinator.showSpaceSwitch(from: from, to: to, direction: direction)
+            success = await self.coordinator.showSpaceSwitch(from: from, to: to, direction: direction)
         case let .elementDetection(elements, duration):
-            await self.coordinator.showElementDetection(elements: elements, duration: duration)
+            success = await self.coordinator.showElementDetection(elements: elements, duration: duration)
         case let .annotatedScreenshot(imageData, elements, windowBounds, duration):
-            await self.coordinator.showAnnotatedScreenshot(
+            success = await self.coordinator.showAnnotatedScreenshot(
                 imageData: imageData,
                 elements: elements,
                 windowBounds: windowBounds,

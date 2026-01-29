@@ -217,10 +217,11 @@ extension ImageCommand {
         )
 
         let title = result.metadata.windowInfo?.title
-        let preferredName = if let title, !title.isEmpty {
-            title
+        let preferredName: String
+        if let title, !title.isEmpty {
+            preferredName = title
         } else {
-            "window-\(windowId)"
+            preferredName = "window-\(windowId)"
         }
 
         let saved = try self.saveCaptureResult(result, preferredName: preferredName, index: nil)
@@ -752,12 +753,13 @@ extension ImageCommand: CommanderBindableCommand {
            !path.isEmpty {
             let expanded = (path as NSString).expandingTildeInPath
             let ext = URL(fileURLWithPath: expanded).pathExtension.lowercased()
-            let inferred: ImageFormat? = if ext == "jpg" || ext == "jpeg" {
-                .jpg
+            let inferred: ImageFormat?
+            if ext == "jpg" || ext == "jpeg" {
+                inferred = .jpg
             } else if ext == "png" {
-                .png
+                inferred = .png
             } else {
-                nil
+                inferred = nil
             }
             if let parsedFormat, let inferred, parsedFormat != inferred {
                 throw CommanderBindingError.invalidArgument(

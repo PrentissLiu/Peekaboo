@@ -31,13 +31,13 @@ struct ScrollAnimationView: View {
     private var arrowRotation: Angle {
         switch self.direction {
         case .up:
-            .degrees(0)
+            return .degrees(0)
         case .down:
-            .degrees(180)
+            return .degrees(180)
         case .left:
-            .degrees(-90)
+            return .degrees(-90)
         case .right:
-            .degrees(90)
+            return .degrees(90)
         }
     }
 
@@ -45,13 +45,13 @@ struct ScrollAnimationView: View {
     private var motionOffset: CGSize {
         switch self.direction {
         case .up:
-            CGSize(width: 0, height: -30)
+            return CGSize(width: 0, height: -30)
         case .down:
-            CGSize(width: 0, height: 30)
+            return CGSize(width: 0, height: 30)
         case .left:
-            CGSize(width: -30, height: 0)
+            return CGSize(width: -30, height: 0)
         case .right:
-            CGSize(width: 30, height: 0)
+            return CGSize(width: 30, height: 0)
         }
     }
 
@@ -147,6 +147,7 @@ struct ScrollAnimationView: View {
 // MARK: - Preview
 
 #if DEBUG
+#if swift(>=5.9)
 #Preview("Scroll Up") {
     ScrollAnimationView(direction: .up, amount: 3)
         .frame(width: 150, height: 150)
@@ -170,4 +171,5 @@ struct ScrollAnimationView: View {
         .frame(width: 150, height: 150)
         .background(Color.gray.opacity(0.1))
 }
+#endif
 #endif

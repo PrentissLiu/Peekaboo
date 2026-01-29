@@ -19,7 +19,7 @@
 /// 3. **Window Movement**: Move windows between Spaces
 /// 4. **Space Detection**: Find which Space contains a window
 ///
-/// ## Requirements (macOS 15 Sequoia+)
+/// ## Requirements (macOS 13.3+)
 ///
 /// - Screen Recording permission (for CGSCopySpacesForWindows)
 /// - Accessibility permission (for window manipulation)
@@ -282,13 +282,15 @@ public final class SpaceManagementService {
             guard let validSpaceID = spaceID else { continue }
 
             let spaceType = CGSSpaceGetType(connection, validSpaceID)
-            let type: SpaceInfo.SpaceType = switch spaceType {
-            case kCGSSpaceUser: .user
-            case kCGSSpaceFullscreen: .fullscreen
-            case kCGSSpaceSystem: .system
-            case kCGSSpaceTiled: .tiled
-            default: .unknown
-            }
+            let type: SpaceInfo.SpaceType = {
+                switch spaceType {
+                case kCGSSpaceUser: return .user
+                case kCGSSpaceFullscreen: return .fullscreen
+                case kCGSSpaceSystem: return .system
+                case kCGSSpaceTiled: return .tiled
+                default: return .unknown
+                }
+            }()
 
             // Get additional space information
             let spaceName = CGSSpaceCopyName(connection, validSpaceID) as String?
@@ -337,13 +339,15 @@ public final class SpaceManagementService {
         }
 
         let spaceType = CGSSpaceGetType(connection, activeSpaceID)
-        let type: SpaceInfo.SpaceType = switch spaceType {
-        case kCGSSpaceUser: .user
-        case kCGSSpaceFullscreen: .fullscreen
-        case kCGSSpaceSystem: .system
-        case kCGSSpaceTiled: .tiled
-        default: .unknown
-        }
+        let type: SpaceInfo.SpaceType = {
+            switch spaceType {
+            case kCGSSpaceUser: return .user
+            case kCGSSpaceFullscreen: return .fullscreen
+            case kCGSSpaceSystem: return .system
+            case kCGSSpaceTiled: return .tiled
+            default: return .unknown
+            }
+        }()
 
         // Get additional space information
         let spaceName = CGSSpaceCopyName(connection, activeSpaceID) as String?
@@ -401,13 +405,15 @@ public final class SpaceManagementService {
             guard let validSpaceID = spaceID else { continue }
 
             let spaceType = CGSSpaceGetType(connection, validSpaceID)
-            let type: SpaceInfo.SpaceType = switch spaceType {
-            case kCGSSpaceUser: .user
-            case kCGSSpaceFullscreen: .fullscreen
-            case kCGSSpaceSystem: .system
-            case kCGSSpaceTiled: .tiled
-            default: .unknown
-            }
+            let type: SpaceInfo.SpaceType = {
+                switch spaceType {
+                case kCGSSpaceUser: return .user
+                case kCGSSpaceFullscreen: return .fullscreen
+                case kCGSSpaceSystem: return .system
+                case kCGSSpaceTiled: return .tiled
+                default: return .unknown
+                }
+            }()
 
             // Get additional space information
             let spaceName = CGSSpaceCopyName(connection, validSpaceID) as String?

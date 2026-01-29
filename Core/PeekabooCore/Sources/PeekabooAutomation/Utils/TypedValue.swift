@@ -7,7 +7,7 @@ import Foundation
 
 /// A type-safe enum for representing heterogeneous values in a strongly-typed manner.
 /// This replaces AnyCodable and other type-erased patterns throughout the codebase.
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 public enum TypedValue: Codable, Sendable, Equatable, Hashable {
     case null
     case bool(Bool)

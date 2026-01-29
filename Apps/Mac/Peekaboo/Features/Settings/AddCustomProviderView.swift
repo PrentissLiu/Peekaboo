@@ -4,7 +4,7 @@ import SwiftUI
 /// Modern redesigned Add Custom Provider UI with card-based layout and better UX
 struct AddCustomProviderView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(PeekabooSettings.self) private var settings
+    @EnvironmentObject private var settings: PeekabooSettings
 
     @State private var currentStep: AddProviderStep = .selectType
     @State private var selectedTemplate: ProviderTemplate?

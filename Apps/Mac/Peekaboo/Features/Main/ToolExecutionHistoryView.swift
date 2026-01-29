@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Displays the complete history of tool executions for the current task
 struct ToolExecutionHistoryView: View {
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var agent: PeekabooAgent
 
     var body: some View {
         if !self.agent.toolExecutionHistory.isEmpty {

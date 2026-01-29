@@ -4,7 +4,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Press individual keys or key sequences
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct PressCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Key(s) to press")
@@ -69,10 +69,11 @@ struct PressCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConf
             }
 
             // Ensure window is focused before pressing keys.
-            let focusSnapshotId: String? = if snapshotId != nil || !self.target.hasAnyTarget {
-                snapshotId
+            let focusSnapshotId: String?
+            if snapshotId != nil || !self.target.hasAnyTarget {
+                focusSnapshotId = snapshotId
             } else {
-                nil
+                focusSnapshotId = nil
             }
 
             try await ensureFocused(

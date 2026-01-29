@@ -414,12 +414,13 @@ private struct DialogToolInputs {
             throw DialogToolInputError.missingForAction(action: .input, field: "text")
         }
 
-        let identifier: String? = if let field, !field.isEmpty {
-            field
+        let identifier: String?
+        if let field, !field.isEmpty {
+            identifier = field
         } else if let fieldIndex {
-            String(fieldIndex)
+            identifier = String(fieldIndex)
         } else {
-            nil
+            identifier = nil
         }
 
         return DialogInputRequest(text: text, fieldIdentifier: identifier, clearExisting: self.clear)

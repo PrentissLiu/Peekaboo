@@ -5,10 +5,14 @@ import PeekabooUICore
 import SwiftUI
 
 struct VisualizerSettingsView: View {
-    @Bindable var settings: PeekabooSettings
-    @Environment(VisualizerCoordinator.self) private var visualizerCoordinator
+    @ObservedObject var settings: PeekabooSettings
+    @EnvironmentObject private var visualizerCoordinator: VisualizerCoordinator
 
     private let keyboardThemes = ["classic", "modern", "ghostly"]
+
+    init(settings: PeekabooSettings) {
+        self._settings = ObservedObject(wrappedValue: settings)
+    }
 
     var body: some View {
         Form {
@@ -221,7 +225,7 @@ struct AnimationToggleRow: View {
     let animationType: String
     let settings: PeekabooSettings
 
-    @Environment(VisualizerCoordinator.self) private var visualizerCoordinator
+    @EnvironmentObject private var visualizerCoordinator: VisualizerCoordinator
     @State private var isPreviewRunning = false
 
     var body: some View {

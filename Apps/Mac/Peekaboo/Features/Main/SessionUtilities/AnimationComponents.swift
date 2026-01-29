@@ -36,7 +36,7 @@ struct AnimatedThinkingIndicator: View {
 // MARK: - Progress Indicator View
 
 struct ProgressIndicatorView: View {
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var agent: PeekabooAgent
     @State private var animationPhase = 0.0
 
     init(agent: PeekabooAgent) {

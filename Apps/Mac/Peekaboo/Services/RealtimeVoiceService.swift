@@ -3,6 +3,7 @@
 //  Peekaboo
 //
 
+import Combine
 import Foundation
 import os.log
 import PeekabooCore
@@ -10,46 +11,45 @@ import Tachikoma
 import TachikomaAudio
 
 /// Service for managing OpenAI Realtime API voice conversations
-@available(macOS 14.0, *)
-@Observable
+@available(macOS 13.3, *)
 @MainActor
-final class RealtimeVoiceService {
+final class RealtimeVoiceService: ObservableObject {
     private let logger = Logger(subsystem: "boo.peekaboo.app", category: "RealtimeVoice")
 
     // MARK: - Observable State
 
     /// The active realtime conversation
-    private(set) var conversation: RealtimeConversation?
+    @Published private(set) var conversation: RealtimeConversation?
 
     /// Whether we're connected to the Realtime API
-    private(set) var isConnected = false
+    @Published private(set) var isConnected = false
 
     /// Current conversation state
-    private(set) var connectionState: ConversationState = .idle
+    @Published private(set) var connectionState: ConversationState = .idle
 
     /// Live transcript of the conversation
-    private(set) var currentTranscript = ""
+    @Published private(set) var currentTranscript = ""
 
     /// Full conversation history
-    private(set) var conversationHistory: [String] = []
+    @Published private(set) var conversationHistory: [String] = []
 
     /// Current error if any
-    private(set) var error: Error?
+    @Published private(set) var error: Error?
 
     /// Whether audio is currently being recorded
-    private(set) var isRecording = false
+    @Published private(set) var isRecording = false
 
     /// Whether the assistant is currently speaking
-    private(set) var isSpeaking = false
+    @Published private(set) var isSpeaking = false
 
     /// Audio level for visual feedback (0.0 to 1.0)
-    private(set) var audioLevel: Float = 0.0
+    @Published private(set) var audioLevel: Float = 0.0
 
     /// Selected voice for the assistant
-    var selectedVoice: RealtimeVoice = .alloy
+    @Published var selectedVoice: RealtimeVoice = .alloy
 
     /// Custom instructions for the assistant
-    var customInstructions: String?
+    @Published var customInstructions: String?
 
     // MARK: - Dependencies
 

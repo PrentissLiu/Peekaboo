@@ -6,7 +6,7 @@ import Tachikoma
 // MARK: - @AI Property Wrapper for SwiftUI
 
 /// Property wrapper that provides reactive AI model integration for SwiftUI in Peekaboo
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @propertyWrapper
 @MainActor
 public struct AI: DynamicProperty {
@@ -41,7 +41,7 @@ public struct AI: DynamicProperty {
 // MARK: - AI Manager
 
 /// Observable object that manages AI conversations in SwiftUI for Peekaboo
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public class AIManager: ObservableObject {
     @Published public var messages: [ModelMessage] = []
@@ -211,7 +211,7 @@ public class AIManager: ObservableObject {
 
 // MARK: - SwiftUI View Extensions
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension View {
     /// Configure AI model for child views
     public func aiModel(_ model: Model) -> some View {
@@ -231,7 +231,7 @@ extension View {
 
 // MARK: - Environment Values
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension EnvironmentValues {
     public var aiModel: Model {
         get { self[AIModelKey.self] }

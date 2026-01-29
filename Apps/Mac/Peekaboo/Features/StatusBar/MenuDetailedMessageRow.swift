@@ -7,8 +7,8 @@ struct MenuDetailedMessageRow: View {
     @State private var isExpanded = false
     @State private var showingImageInspector = false
     @State private var selectedImage: NSImage?
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     private let compactAvatarSize: CGFloat = 20
     private let compactSpacing: CGFloat = 8

@@ -179,9 +179,9 @@ public enum TypingCadence: Sendable, Equatable {
     public var profile: TypingProfile {
         switch self {
         case .fixed:
-            .linear
+            return .linear
         case .human:
-            .human
+            return .human
         }
     }
 }
@@ -229,9 +229,12 @@ extension TypingCadence: Codable {
 extension ClickType: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .single: "single"
-        case .right: "right"
-        case .double: "double"
+        case .single:
+            return "single"
+        case .right:
+            return "right"
+        case .double:
+            return "double"
         }
     }
 }
@@ -239,10 +242,14 @@ extension ClickType: CustomStringConvertible {
 extension ScrollDirection: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .up: "up"
-        case .down: "down"
-        case .left: "left"
-        case .right: "right"
+        case .up:
+            return "up"
+        case .down:
+            return "down"
+        case .left:
+            return "left"
+        case .right:
+            return "right"
         }
     }
 }

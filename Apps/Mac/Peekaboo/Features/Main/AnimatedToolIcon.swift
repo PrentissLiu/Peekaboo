@@ -2,7 +2,7 @@ import PeekabooCore
 import SwiftUI
 
 /// Animated SF Symbol icon for tool executions
-@available(macOS 15.0, *)
+@available(macOS 13.3, *)
 struct AnimatedToolIcon: View {
     let toolName: String
     let isRunning: Bool

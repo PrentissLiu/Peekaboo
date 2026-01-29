@@ -172,57 +172,57 @@ struct HotkeyKeyView: View {
         // Convert key names to display symbols
         switch key.lowercased() {
         case "cmd", "command":
-            "⌘"
+            return "⌘"
         case "shift":
-            "⇧"
+            return "⇧"
         case "option", "alt":
-            "⌥"
+            return "⌥"
         case "ctrl", "control":
-            "⌃"
+            return "⌃"
         case "fn":
-            "fn"
+            return "fn"
         case "space":
-            "␣"
+            return "␣"
         case "return", "enter":
-            "⏎"
+            return "⏎"
         case "delete", "backspace":
-            "⌫"
+            return "⌫"
         case "escape", "esc":
-            "⎋"
+            return "⎋"
         case "tab":
-            "⇥"
+            return "⇥"
         case "arrow_up", "up":
-            "↑"
+            return "↑"
         case "arrow_down", "down":
-            "↓"
+            return "↓"
         case "arrow_left", "left":
-            "←"
+            return "←"
         case "arrow_right", "right":
-            "→"
+            return "→"
         default:
-            key.uppercased()
+            return key.uppercased()
         }
     }
 
     private func keyWidth(for key: String) -> CGFloat {
         switch key.lowercased() {
         case "space":
-            120
+            return 120
         case "shift", "return", "enter", "delete", "backspace":
-            80
+            return 80
         case "cmd", "command", "ctrl", "control", "option", "alt":
-            60
+            return 60
         default:
-            40
+            return 40
         }
     }
 
     private func keyFontSize(for key: String) -> CGFloat {
         switch key.lowercased() {
         case "cmd", "command", "shift", "option", "alt", "ctrl", "control":
-            20
+            return 20
         default:
-            16
+            return 16
         }
     }
 }
@@ -272,6 +272,7 @@ extension Array {
     }
 }
 
+#if swift(>=5.9)
 #Preview {
     VStack(spacing: 50) {
         HotkeyOverlayView(keys: ["Cmd", "C"])
@@ -287,3 +288,4 @@ extension Array {
             .background(Color.black.opacity(0.1))
     }
 }
+#endif

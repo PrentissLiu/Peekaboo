@@ -5,7 +5,7 @@ import PeekabooFoundation
 import UniformTypeIdentifiers
 
 /// Implementation of ProcessServiceProtocol for executing Peekaboo scripts
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public final class ProcessService: ProcessServiceProtocol {
     private let applicationService: any ApplicationServiceProtocol
@@ -342,13 +342,15 @@ extension ProcessService {
         let smooth = false // Not in ScrollParameters, using default
         let delay = 100 // Not in ScrollParameters, using default
 
-        let scrollDirection: PeekabooFoundation.ScrollDirection = switch scrollParams.direction.lowercased() {
-        case "up": .up
-        case "down": .down
-        case "left": .left
-        case "right": .right
-        default: .down
-        }
+        let scrollDirection: PeekabooFoundation.ScrollDirection = {
+            switch scrollParams.direction.lowercased() {
+            case "up": return .up
+            case "down": return .down
+            case "left": return .left
+            case "right": return .right
+            default: return .down
+            }
+        }()
 
         let request = ScrollRequest(
             direction: scrollDirection,
@@ -1001,10 +1003,11 @@ extension ProcessService {
         path: String,
         existingSnapshotId: String?) async throws -> String
     {
-        let snapshotIdentifier: String = if let existingSnapshotId {
-            existingSnapshotId
+        let snapshotIdentifier: String
+        if let existingSnapshotId = existingSnapshotId {
+            snapshotIdentifier = existingSnapshotId
         } else {
-            try await self.snapshotManager.createSnapshot()
+            snapshotIdentifier = try await self.snapshotManager.createSnapshot()
         }
         try await self.persistScreenshot(
             captureResult: captureResult,
@@ -1101,14 +1104,15 @@ extension ProcessService {
                 index: params.index,
                 resizeParams: nil)
         } else if case let .resizeWindow(params) = step.params {
-            let action = if params.maximize == true {
-                "maximize"
+            let action: String
+            if params.maximize == true {
+                action = "maximize"
             } else if params.minimize == true {
-                "minimize"
+                action = "minimize"
             } else if params.x != nil || params.y != nil {
-                "move"
+                action = "move"
             } else {
-                "resize"
+                action = "resize"
             }
 
             return WindowCommandContext(

@@ -246,31 +246,35 @@ public final class VisualizationClient: @unchecked Sendable {
     }
 
     private func log(_ level: ConsoleLogLevel, _ message: String) {
-        let osLogType: OSLogType = switch level {
-        case .trace: .debug
-        case .verbose: .debug
-        case .debug: .debug
-        case .info: .info
-        case .notice: .default
-        case .warning: .default
-        case .error: .error
-        case .fault: .fault
-        }
+        let osLogType: OSLogType = {
+            switch level {
+            case .trace: return .debug
+            case .verbose: return .debug
+            case .debug: return .debug
+            case .info: return .info
+            case .notice: return .default
+            case .warning: return .default
+            case .error: return .error
+            case .fault: return .fault
+            }
+        }()
 
         self.logger.log(level: osLogType, "\(message, privacy: .public)")
 
         guard self.consoleMirroringEnabled, level >= self.minimumConsoleLogLevel else { return }
 
-        let emoji = switch level {
-        case .trace: "TRACE"
-        case .verbose: "VERBOSE"
-        case .debug: "DEBUG"
-        case .info: "INFO"
-        case .notice: "NOTICE"
-        case .warning: "WARN"
-        case .error: "ERROR"
-        case .fault: "FAULT"
-        }
+        let emoji = {
+            switch level {
+            case .trace: return "TRACE"
+            case .verbose: return "VERBOSE"
+            case .debug: return "DEBUG"
+            case .info: return "INFO"
+            case .notice: return "NOTICE"
+            case .warning: return "WARN"
+            case .error: return "ERROR"
+            case .fault: return "FAULT"
+            }
+        }()
 
         self.consoleLogHandler("[Visualizer][\(emoji)] \(message)")
     }
@@ -292,12 +296,12 @@ public final class VisualizationClient: @unchecked Sendable {
 
     private static func consoleLogLevel(from logLevel: LogLevel) -> ConsoleLogLevel {
         switch logLevel {
-        case .trace: .trace
-        case .debug: .debug
-        case .info: .info
-        case .warning: .warning
-        case .error: .error
-        case .critical: .fault
+        case .trace: return .trace
+        case .debug: return .debug
+        case .info: return .info
+        case .warning: return .warning
+        case .error: return .error
+        case .critical: return .fault
         }
     }
 
@@ -353,22 +357,22 @@ public final class VisualizationClient: @unchecked Sendable {
 extension VisualizerEvent.Payload {
     fileprivate var eventKindDescription: String {
         switch self {
-        case .screenshotFlash: "screenshotFlash"
-        case .watchCapture: "watchCapture"
-        case .clickFeedback: "clickFeedback"
-        case .typingFeedback: "typingFeedback"
-        case .scrollFeedback: "scrollFeedback"
-        case .mouseMovement: "mouseMovement"
-        case .swipeGesture: "swipeGesture"
-        case .hotkeyDisplay: "hotkeyDisplay"
-        case .appLaunch: "appLaunch"
-        case .appQuit: "appQuit"
-        case .windowOperation: "windowOperation"
-        case .menuNavigation: "menuNavigation"
-        case .dialogInteraction: "dialogInteraction"
-        case .spaceSwitch: "spaceSwitch"
-        case .elementDetection: "elementDetection"
-        case .annotatedScreenshot: "annotatedScreenshot"
+        case .screenshotFlash: return "screenshotFlash"
+        case .watchCapture: return "watchCapture"
+        case .clickFeedback: return "clickFeedback"
+        case .typingFeedback: return "typingFeedback"
+        case .scrollFeedback: return "scrollFeedback"
+        case .mouseMovement: return "mouseMovement"
+        case .swipeGesture: return "swipeGesture"
+        case .hotkeyDisplay: return "hotkeyDisplay"
+        case .appLaunch: return "appLaunch"
+        case .appQuit: return "appQuit"
+        case .windowOperation: return "windowOperation"
+        case .menuNavigation: return "menuNavigation"
+        case .dialogInteraction: return "dialogInteraction"
+        case .spaceSwitch: return "spaceSwitch"
+        case .elementDetection: return "elementDetection"
+        case .annotatedScreenshot: return "annotatedScreenshot"
         }
     }
 }

@@ -5,7 +5,7 @@ import PeekabooFoundation
 import UniformTypeIdentifiers
 
 /// Sets clipboard content, pastes (Cmd+V), then restores the prior clipboard.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct PasteCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Text to paste")

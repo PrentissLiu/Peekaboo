@@ -913,10 +913,11 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             }
 
             let owningPid = targetWindow.owningApplication?.processID
-            let appWindows: [SCWindow] = if let owningPid {
-                content.windows.filter { $0.owningApplication?.processID == owningPid }
+            let appWindows: [SCWindow]
+            if let owningPid {
+                appWindows = content.windows.filter { $0.owningApplication?.processID == owningPid }
             } else {
-                [targetWindow]
+                appWindows = [targetWindow]
             }
 
             let resolvedIndex = appWindows.firstIndex(where: { $0.windowID == windowID }) ?? 0
@@ -946,11 +947,11 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
 
             await self.emitVisualizer(mode: visualizerMode, rect: targetWindow.frame)
 
-            let applicationInfo: ServiceApplicationInfo? = if let owningPid,
-                                                              let runningApplication =
-                                                              NSRunningApplication(processIdentifier: owningPid)
+            let applicationInfo: ServiceApplicationInfo?
+            if let owningPid,
+               let runningApplication = NSRunningApplication(processIdentifier: owningPid)
             {
-                ServiceApplicationInfo(
+                applicationInfo = ServiceApplicationInfo(
                     processIdentifier: runningApplication.processIdentifier,
                     bundleIdentifier: runningApplication.bundleIdentifier,
                     name: runningApplication.localizedName ?? runningApplication.bundleIdentifier ?? "Unknown",
@@ -959,7 +960,7 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                     isHidden: runningApplication.isHidden,
                     windowCount: appWindows.count)
             } else {
-                nil
+                applicationInfo = nil
             }
 
             let metadata = CaptureMetadata(
@@ -1276,15 +1277,16 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                     correlationId: correlationId)
             }
 
-            let bounds = if let boundsDict = targetWindow[kCGWindowBounds as String] as? [String: Any],
-                            let x = boundsDict["X"] as? CGFloat,
-                            let y = boundsDict["Y"] as? CGFloat,
-                            let width = boundsDict["Width"] as? CGFloat,
-                            let height = boundsDict["Height"] as? CGFloat
+            let bounds: CGRect
+            if let boundsDict = targetWindow[kCGWindowBounds as String] as? [String: Any],
+               let x = boundsDict["X"] as? CGFloat,
+               let y = boundsDict["Y"] as? CGFloat,
+               let width = boundsDict["Width"] as? CGFloat,
+               let height = boundsDict["Height"] as? CGFloat
             {
-                CGRect(x: x, y: y, width: width, height: height)
+                bounds = CGRect(x: x, y: y, width: width, height: height)
             } else {
-                CGRect(x: 0, y: 0, width: image.width, height: image.height)
+                bounds = CGRect(x: 0, y: 0, width: image.width, height: image.height)
             }
 
             let imageData: Data
@@ -1393,15 +1395,16 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                     correlationId: correlationId)
             }
 
-            let bounds = if let boundsDict = targetWindow[kCGWindowBounds as String] as? [String: Any],
-                            let x = boundsDict["X"] as? CGFloat,
-                            let y = boundsDict["Y"] as? CGFloat,
-                            let width = boundsDict["Width"] as? CGFloat,
-                            let height = boundsDict["Height"] as? CGFloat
+            let bounds: CGRect
+            if let boundsDict = targetWindow[kCGWindowBounds as String] as? [String: Any],
+               let x = boundsDict["X"] as? CGFloat,
+               let y = boundsDict["Y"] as? CGFloat,
+               let width = boundsDict["Width"] as? CGFloat,
+               let height = boundsDict["Height"] as? CGFloat
             {
-                CGRect(x: x, y: y, width: width, height: height)
+                bounds = CGRect(x: x, y: y, width: width, height: height)
             } else {
-                CGRect(x: 0, y: 0, width: image.width, height: image.height)
+                bounds = CGRect(x: 0, y: 0, width: image.width, height: image.height)
             }
 
             let imageData: Data
@@ -1412,10 +1415,9 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                 throw OperationError.captureFailed(reason: "Failed to convert image to PNG format")
             }
 
-            let applicationInfo: ServiceApplicationInfo? = if let runningApplication = NSRunningApplication(
-                processIdentifier: owningPid)
-            {
-                ServiceApplicationInfo(
+            let applicationInfo: ServiceApplicationInfo?
+            if let runningApplication = NSRunningApplication(processIdentifier: owningPid) {
+                applicationInfo = ServiceApplicationInfo(
                     processIdentifier: runningApplication.processIdentifier,
                     bundleIdentifier: runningApplication.bundleIdentifier,
                     name: runningApplication.localizedName ?? runningApplication.bundleIdentifier ?? "Unknown",
@@ -1424,7 +1426,7 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                     isHidden: runningApplication.isHidden,
                     windowCount: appWindows.count)
             } else {
-                nil
+                applicationInfo = nil
             }
 
             let metadata = CaptureMetadata(
@@ -1596,22 +1598,24 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
         @available(macOS, obsoleted: 15.0)
         @MainActor
         private func captureWindowWithCGWindowList(windowID: CGWindowID) throws -> CGImage {
-            if #unavailable(macOS 14.0) {
-                let imageOptions: CGWindowImageOption = [
-                    .boundsIgnoreFraming,
-                    .bestResolution,
-                ]
-                guard
-                    let image = CGWindowListCreateImage(
-                        .infinite,
-                        [.optionIncludingWindow],
-                        windowID,
-                        imageOptions)
-                else {
-                    throw OperationError.captureFailed(reason: "CGWindowListCreateImage returned nil")
-                }
-                return image
+            if #available(macOS 14.0, *) {
+                throw OperationError.captureFailed(reason: "CGWindowListCreateImage not available on macOS 14+")
             }
+
+            let imageOptions: CGWindowImageOption = [
+                .boundsIgnoreFraming,
+                .bestResolution,
+            ]
+            guard
+                let image = CGWindowListCreateImage(
+                    .infinite,
+                    [.optionIncludingWindow],
+                    windowID,
+                    imageOptions)
+            else {
+                throw OperationError.captureFailed(reason: "CGWindowListCreateImage returned nil")
+            }
+            return image
 
             throw OperationError.captureFailed(
                 reason: "CGWindowListCreateImage is deprecated; use ScreenCaptureKit instead")

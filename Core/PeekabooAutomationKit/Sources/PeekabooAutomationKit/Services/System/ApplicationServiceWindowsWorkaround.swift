@@ -107,12 +107,13 @@ extension ApplicationService {
         let isOnScreen = windowInfo[kCGWindowIsOnscreen as String] as? Bool ?? true
         let sharingRaw = windowInfo[kCGWindowSharingState as String] as? Int
         let sharingState = sharingRaw.flatMap { WindowSharingState(rawValue: $0) }
-        let excludedFromMenu: Bool = if ownerPID == getpid(),
-                                        let window = NSApp.window(withWindowNumber: windowID)
+        let excludedFromMenu: Bool
+        if ownerPID == getpid(),
+           let window = NSApp.window(withWindowNumber: windowID)
         {
-            window.isExcludedFromWindowsMenu
+            excludedFromMenu = window.isExcludedFromWindowsMenu
         } else {
-            false
+            excludedFromMenu = false
         }
 
         let info = ServiceWindowInfo(
@@ -151,8 +152,8 @@ extension ApplicationService {
         windows: [ServiceWindowInfo]) -> [UnifiedToolOutput<ServiceWindowListData>.Summary.Highlight]
     {
         var highlights: [UnifiedToolOutput<ServiceWindowListData>.Summary.Highlight] = []
-        let minimizedCount = windows.count(where: { $0.isMinimized })
-        let offScreenCount = windows.count(where: { $0.isOffScreen })
+        let minimizedCount = windows.filter { $0.isMinimized }.count
+        let offScreenCount = windows.filter { $0.isOffScreen }.count
 
         if minimizedCount > 0 {
             highlights.append(.init(
@@ -177,8 +178,8 @@ extension ApplicationService {
         highlights: [UnifiedToolOutput<ServiceWindowListData>.Summary.Highlight],
         startTime: Date) -> UnifiedToolOutput<ServiceWindowListData>
     {
-        let minimizedCount = windows.count(where: { $0.isMinimized })
-        let offScreenCount = windows.count(where: { $0.isOffScreen })
+        let minimizedCount = windows.filter { $0.isMinimized }.count
+        let offScreenCount = windows.filter { $0.isOffScreen }.count
 
         return UnifiedToolOutput(
             data: ServiceWindowListData(windows: windows, targetApplication: app),

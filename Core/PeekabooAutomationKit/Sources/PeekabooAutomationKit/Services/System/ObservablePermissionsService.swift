@@ -1,5 +1,5 @@
+import Combine
 import Foundation
-import Observation
 import os.log
 
 @MainActor
@@ -23,28 +23,27 @@ public protocol ObservablePermissionsServiceProtocol {
 }
 
 /// Observable wrapper for PermissionsService that provides UI-friendly state management
-@available(macOS 14.0, *)
-@Observable
+@available(macOS 13.3, *)
 @MainActor
-public final class ObservablePermissionsService: ObservablePermissionsServiceProtocol {
+public final class ObservablePermissionsService: ObservablePermissionsServiceProtocol, ObservableObject {
     // MARK: - Properties
 
     /// Core permissions service
     private let core: PermissionsService
 
     /// Current permission status
-    public private(set) var status: PermissionsStatus
+    @Published public private(set) var status: PermissionsStatus
 
     /// Individual permission states for UI binding
-    public private(set) var screenRecordingStatus: PermissionState = .notDetermined
-    public private(set) var accessibilityStatus: PermissionState = .notDetermined
-    public private(set) var appleScriptStatus: PermissionState = .notDetermined
+    @Published public private(set) var screenRecordingStatus: PermissionState = .notDetermined
+    @Published public private(set) var accessibilityStatus: PermissionState = .notDetermined
+    @Published public private(set) var appleScriptStatus: PermissionState = .notDetermined
 
     /// Timer for monitoring permission changes
     private var monitorTimer: Timer?
 
     /// Whether monitoring is active
-    public private(set) var isMonitoring = false
+    @Published public private(set) var isMonitoring = false
 
     private let logger = Logger(subsystem: "boo.peekaboo.core", category: "ObservablePermissions")
 

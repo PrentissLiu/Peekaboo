@@ -30,11 +30,11 @@ struct ClickAnimationView: View {
     private var rippleColor: Color {
         switch self.clickType {
         case .single:
-            Color.blue
+            return Color.blue
         case .double:
-            Color.purple
+            return Color.purple
         case .right:
-            Color.orange
+            return Color.orange
         }
     }
 
@@ -42,11 +42,11 @@ struct ClickAnimationView: View {
     private var clickLabel: String {
         switch self.clickType {
         case .single:
-            "Click"
+            return "Click"
         case .double:
-            "Double Click"
+            return "Double Click"
         case .right:
-            "Right Click"
+            return "Right Click"
         }
     }
 
@@ -127,6 +127,7 @@ struct ClickAnimationView: View {
 // MARK: - Preview
 
 #if DEBUG
+#if swift(>=5.9)
 #Preview("Single Click") {
     ClickAnimationView(clickType: .single, animationSpeed: 1.0)
         .frame(width: 300, height: 300)
@@ -144,4 +145,5 @@ struct ClickAnimationView: View {
         .frame(width: 300, height: 300)
         .background(Color.gray.opacity(0.1))
 }
+#endif
 #endif

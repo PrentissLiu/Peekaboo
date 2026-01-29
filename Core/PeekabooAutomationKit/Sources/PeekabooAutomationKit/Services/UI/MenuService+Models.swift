@@ -22,9 +22,9 @@ private let menuClock = ContinuousClock()
     @_spi(Testing) public static func from(policy: SearchPolicy) -> MenuTraversalLimits {
         switch policy {
         case .balanced:
-            MenuTraversalLimits(maxDepth: 8, maxChildren: 500, timeBudget: 3.0)
+            return MenuTraversalLimits(maxDepth: 8, maxChildren: 500, timeBudget: 3.0)
         case .debug:
-            MenuTraversalLimits(maxDepth: 16, maxChildren: 1500, timeBudget: 10.0)
+            return MenuTraversalLimits(maxDepth: 16, maxChildren: 1500, timeBudget: 10.0)
         }
     }
 }

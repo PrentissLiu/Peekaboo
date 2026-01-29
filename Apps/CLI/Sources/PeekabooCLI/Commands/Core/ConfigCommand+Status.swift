@@ -1,7 +1,7 @@
 import Foundation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct ProviderStatusReporter {
     private let timeoutSeconds: Double

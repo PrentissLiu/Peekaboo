@@ -514,15 +514,13 @@ extension ElementDetectionService {
                 return lArea > rArea
             }
 
-            let targetWindowInfo: ServiceWindowInfo? = if let title,
-                                                          let match = ordered
-                                                              .first(where: {
-                                                                  $0.title.localizedCaseInsensitiveContains(title)
-                                                              })
+            let targetWindowInfo: ServiceWindowInfo?
+            if let title,
+               let match = ordered.first(where: { $0.title.localizedCaseInsensitiveContains(title) })
             {
-                match
+                targetWindowInfo = match
             } else {
-                ordered.first
+                targetWindowInfo = ordered.first
             }
 
             guard let windowInfo = targetWindowInfo,

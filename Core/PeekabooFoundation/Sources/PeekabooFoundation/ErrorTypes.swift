@@ -135,33 +135,60 @@ public enum CaptureError: Error, LocalizedError, Sendable {
 
     public var exitCode: Int32 {
         switch self {
-        case .noDisplaysAvailable: 10
-        case .noDisplaysFound: 32
-        case .screenRecordingPermissionDenied: 11
-        case .accessibilityPermissionDenied: 12
-        case .appleScriptPermissionDenied: 33
-        case .invalidDisplayID: 13
-        case .captureCreationFailed: 14
-        case .windowNotFound: 15
-        case .windowTitleNotFound: 21
-        case .windowCaptureFailed: 16
-        case .fileWriteError: 17
-        case .appNotFound: 18
-        case .invalidWindowIndexOld: 19
-        case .invalidArgument: 20
-        case .unknownError: 1
-        case .noWindowsFound: 7
-        case .fileIOError: 22
-        case .captureFailure: 23
-        case .permissionDeniedScreenRecording: 24
-        case .noFrontmostApplication: 25
-        case .invalidCaptureArea: 26
-        case .invalidDisplayIndex: 27
-        case .ambiguousAppIdentifier: 28
-        case .invalidWindowIndex: 29
-        case .captureFailed: 30
-        case .imageConversionFailed: 31
-        case .detectionTimedOut: 32
+        case .noDisplaysAvailable:
+            return 10
+        case .noDisplaysFound:
+            return 32
+        case .screenRecordingPermissionDenied:
+            return 11
+        case .accessibilityPermissionDenied:
+            return 12
+        case .appleScriptPermissionDenied:
+            return 33
+        case .invalidDisplayID:
+            return 13
+        case .captureCreationFailed:
+            return 14
+        case .windowNotFound:
+            return 15
+        case .windowTitleNotFound:
+            return 21
+        case .windowCaptureFailed:
+            return 16
+        case .fileWriteError:
+            return 17
+        case .appNotFound:
+            return 18
+        case .invalidWindowIndexOld:
+            return 19
+        case .invalidArgument:
+            return 20
+        case .unknownError:
+            return 1
+        case .noWindowsFound:
+            return 7
+        case .fileIOError:
+            return 22
+        case .captureFailure:
+            return 23
+        case .permissionDeniedScreenRecording:
+            return 24
+        case .noFrontmostApplication:
+            return 25
+        case .invalidCaptureArea:
+            return 26
+        case .invalidDisplayIndex:
+            return 27
+        case .ambiguousAppIdentifier:
+            return 28
+        case .invalidWindowIndex:
+            return 29
+        case .captureFailed:
+            return 30
+        case .imageConversionFailed:
+            return 31
+        case .detectionTimedOut:
+            return 32
         }
     }
 }

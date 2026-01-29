@@ -115,15 +115,15 @@ public final class ClipboardService: ClipboardServiceProtocol {
     public func get(prefer uti: UTType?) throws -> ClipboardReadResult? {
         guard let types = self.pasteboard.types, !types.isEmpty else { return nil }
 
-        let targetType: NSPasteboard.PasteboardType = if let uti,
-                                                         let preferred = types
-                                                             .first(where: { $0.rawValue == uti.identifier })
+        let targetType: NSPasteboard.PasteboardType
+        if let uti,
+           let preferred = types.first(where: { $0.rawValue == uti.identifier })
         {
-            preferred
+            targetType = preferred
         } else if let stringType = types.first(where: { $0 == .string || $0 == .init("public.utf8-plain-text") }) {
-            stringType
+            targetType = stringType
         } else {
-            types[0]
+            targetType = types[0]
         }
 
         let data: Data?
@@ -189,14 +189,15 @@ public final class ClipboardService: ClipboardServiceProtocol {
         }
 
         let primary = request.representations.first!
-        let preview: String? = if let text = request.alsoText {
-            Self.makePreview(text)
+        let preview: String?
+        if let text = request.alsoText {
+            preview = Self.makePreview(text)
         } else if primary.utiIdentifier == UTType.plainText.identifier,
                   let string = String(data: primary.data, encoding: .utf8)
         {
-            Self.makePreview(string)
+            preview = Self.makePreview(string)
         } else {
-            nil
+            preview = nil
         }
 
         return ClipboardReadResult(

@@ -9,7 +9,7 @@ read_when:
 
 ## Requirements
 
-- **macOS 15.0+ (Sequoia)** – core automation APIs depend on Sequoia.
+- **macOS 13.3+ (Ventura)** – supported baseline for automation APIs.
 - **Screen Recording (required)** – enables CGWindow capture and multi-app automation.
 - **Accessibility (recommended)** – improves window focus, menu interaction, and dialog control.
 

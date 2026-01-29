@@ -6,7 +6,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Click on UI elements identified in the current snapshot using intelligent element finding and smart waiting.
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 struct ClickCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Element text or query to click")
@@ -103,10 +103,11 @@ struct ClickCommand: ErrorHandlingCommand, OutputFormattable {
                 // For element-based clicks, try to get a snapshot but allow fallback
                 let explicitSnapshotId = self.snapshot?.trimmingCharacters(in: .whitespacesAndNewlines)
                 let providedSnapshotId = explicitSnapshotId?.isEmpty == false ? explicitSnapshotId : nil
-                let snapshotIdForAutomation: String? = if let providedSnapshotId {
-                    providedSnapshotId
+                let snapshotIdForAutomation: String?
+                if let providedSnapshotId {
+                    snapshotIdForAutomation = providedSnapshotId
                 } else {
-                    await self.services.snapshots.getMostRecentSnapshot()
+                    snapshotIdForAutomation = await self.services.snapshots.getMostRecentSnapshot()
                 }
 
                 // Use snapshot if available, otherwise use empty string to indicate no snapshot.
@@ -120,10 +121,11 @@ struct ClickCommand: ErrorHandlingCommand, OutputFormattable {
                     )
                 }
 
-                let focusSnapshotId: String? = if providedSnapshotId != nil || !self.target.hasAnyTarget {
-                    activeSnapshotId.isEmpty ? nil : activeSnapshotId
+                let focusSnapshotId: String?
+                if providedSnapshotId != nil || !self.target.hasAnyTarget {
+                    focusSnapshotId = activeSnapshotId.isEmpty ? nil : activeSnapshotId
                 } else {
-                    nil
+                    focusSnapshotId = nil
                 }
 
                 try await self.focusApplicationIfNeeded(snapshotId: focusSnapshotId)

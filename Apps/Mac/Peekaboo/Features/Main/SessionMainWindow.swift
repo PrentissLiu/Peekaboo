@@ -3,8 +3,8 @@ import PeekabooCore
 import SwiftUI
 
 struct SessionMainWindow: View {
-    @Environment(SessionStore.self) private var sessionStore
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
 
     @State private var selectedSessionId: String?
     @State private var searchText = ""
@@ -32,8 +32,8 @@ struct SessionMainWindow: View {
 // MARK: - Session Detail Container
 
 struct SessionDetailContainer: View {
-    @Environment(SessionStore.self) private var sessionStore
-    @Environment(PeekabooAgent.self) private var agent
+    @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
 
     let selectedSessionId: String?
 
@@ -53,7 +53,7 @@ struct SessionDetailContainer: View {
 #Preview {
     let settings = PeekabooSettings()
     SessionMainWindow()
-        .environment(SessionStore())
-        .environment(PeekabooAgent(settings: settings, sessionStore: SessionStore()))
-        .environment(Permissions())
+        .environmentObject(SessionStore())
+        .environmentObject(PeekabooAgent(settings: settings, sessionStore: SessionStore()))
+        .environmentObject(Permissions())
 }

@@ -6,18 +6,17 @@
 //
 
 import AppKit
-import Observation
 import SwiftUI
 
 public struct AllAppsOverlayView: View {
-    @Bindable private var overlayManager: OverlayManager
+    @ObservedObject private var overlayManager: OverlayManager
     let preset: any ElementStyleProvider
 
     public init(
         overlayManager: OverlayManager,
         preset: any ElementStyleProvider = InspectorVisualizationPreset())
     {
-        self._overlayManager = Bindable(overlayManager)
+        self._overlayManager = ObservedObject(wrappedValue: overlayManager)
         self.preset = preset
     }
 

@@ -51,7 +51,7 @@ enum ScreenCaptureBridge {
 }
 
 /// Capture a screenshot and build an interactive UI map
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 struct SeeCommand: ApplicationResolvable, ErrorHandlingCommand, RuntimeOptionsConfigurable {
     @Option(help: "Application name to capture, or special values: 'menubar', 'frontmost'")
     var app: String?

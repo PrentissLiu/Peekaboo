@@ -1,7 +1,7 @@
 import Foundation
 
 /// Enumeration of all available agent tools (legacy - will be removed)
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public enum LegacyAgentTool: String, CaseIterable, Sendable {
     // Vision tools
     case see

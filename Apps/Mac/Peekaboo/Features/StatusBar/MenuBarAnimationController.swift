@@ -26,7 +26,6 @@ final class MenuBarAnimationController: ObservableObject {
     @Published private(set) var isAnimating: Bool = false
 
     /// Animation timer
-    @ObservationIgnored
     private var animationTimer: Timer?
 
     /// Cache for rendered icons
@@ -124,16 +123,18 @@ final class MenuBarAnimationController: ObservableObject {
 
                 // Adaptive timing based on animation needs
                 let currentInterval = interval
-                let targetInterval: TimeInterval = if self.isAnimating {
-                    // Active animation
-                    if self.framesSinceLastChange < 5 {
-                        0.0167 // 60 fps for smooth animation
+                let targetInterval: TimeInterval = {
+                    if self.isAnimating {
+                        // Active animation
+                        if self.framesSinceLastChange < 5 {
+                            return 0.0167 // 60 fps for smooth animation
+                        } else {
+                            return 0.033 // 30 fps when movement is subtle
+                        }
                     } else {
-                        0.033 // 30 fps when movement is subtle
+                        return 0.5 // Very slow when static
                     }
-                } else {
-                    0.5 // Very slow when static
-                }
+                }()
 
                 // Only restart timer if interval needs significant change
                 if abs(currentInterval - targetInterval) > 0.005 {

@@ -1,8 +1,8 @@
 import AppKit
 import ApplicationServices
+import Combine
 import CoreGraphics
 import Foundation
-import Observation
 import os.log
 import PeekabooCore
 
@@ -11,15 +11,14 @@ import PeekabooCore
 /// `Permissions` provides a centralized interface for checking and monitoring the system
 /// permissions required by Peekaboo, including Screen Recording and Accessibility.
 /// It uses the ObservablePermissionsService from PeekabooCore under the hood.
-@Observable
 @MainActor
-final class Permissions {
+final class Permissions: ObservableObject {
     private let permissionsService: any ObservablePermissionsServiceProtocol
     private let logger = Logger(subsystem: "com.peekaboo.peekaboo", category: "Permissions")
 
-    var screenRecordingStatus: ObservablePermissionsService.PermissionState = .notDetermined
-    var accessibilityStatus: ObservablePermissionsService.PermissionState = .notDetermined
-    var appleScriptStatus: ObservablePermissionsService.PermissionState = .notDetermined
+    @Published var screenRecordingStatus: ObservablePermissionsService.PermissionState = .notDetermined
+    @Published var accessibilityStatus: ObservablePermissionsService.PermissionState = .notDetermined
+    @Published var appleScriptStatus: ObservablePermissionsService.PermissionState = .notDetermined
 
     var hasAllPermissions: Bool {
         self.screenRecordingStatus == .authorized && self.accessibilityStatus == .authorized

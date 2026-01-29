@@ -55,7 +55,7 @@ func iconForTool(_ toolName: String) -> String {
 }
 
 /// AI Agent command that uses new Chat Completions API architecture
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 struct AgentCommand: RuntimeOptionsConfigurable {
     static let commandDescription = CommandDescription(
         commandName: "agent",
@@ -251,7 +251,7 @@ final class EscapeKeyMonitor {
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 extension AgentCommand {
     @MainActor
     mutating func run() async throws {

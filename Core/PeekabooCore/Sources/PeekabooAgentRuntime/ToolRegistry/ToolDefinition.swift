@@ -15,7 +15,7 @@ public struct PeekabooToolCommandDescription: Sendable {
 }
 
 /// Represents a tool's complete definition used across CLI, agent, and documentation
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 public struct PeekabooToolDefinition: Sendable {
     public let name: String
     public let commandName: String? // CLI command name (if different from tool name)

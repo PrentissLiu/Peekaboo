@@ -22,15 +22,17 @@ enum PermissionHelpers {
         let envSocket = ProcessInfo.processInfo.environment["PEEKABOO_BRIDGE_SOCKET"]
         let resolvedOverride = override ?? envSocket
 
-        let candidates: [String] = if let explicit = resolvedOverride, !explicit.isEmpty {
-            [explicit]
-        } else {
-            [
-                PeekabooBridgeConstants.peekabooSocketPath,
-                PeekabooBridgeConstants.claudeSocketPath,
-                PeekabooBridgeConstants.clawdbotSocketPath,
-            ]
-        }
+        let candidates: [String] = {
+            if let explicit = resolvedOverride, !explicit.isEmpty {
+                return [explicit]
+            } else {
+                return [
+                    PeekabooBridgeConstants.peekabooSocketPath,
+                    PeekabooBridgeConstants.claudeSocketPath,
+                    PeekabooBridgeConstants.clawdbotSocketPath,
+                ]
+            }
+        }()
 
         let identity = PeekabooBridgeClientIdentity(
             bundleIdentifier: Bundle.main.bundleIdentifier,
@@ -77,15 +79,17 @@ enum PermissionHelpers {
             ? await self.remotePermissionsStatus(socketPath: socketPath)
             : nil
 
-        let status: PermissionsStatus = if let remoteStatus {
-            remoteStatus
-        } else {
-            await Task { @MainActor in
-                let screenRecording = await services.screenCapture.hasScreenRecordingPermission()
-                let accessibility = await services.automation.hasAccessibilityPermission()
-                return PermissionsStatus(screenRecording: screenRecording, accessibility: accessibility)
-            }.value
-        }
+        let status: PermissionsStatus = {
+            if let remoteStatus {
+                return remoteStatus
+            } else {
+                return await Task { @MainActor in
+                    let screenRecording = await services.screenCapture.hasScreenRecordingPermission()
+                    let accessibility = await services.automation.hasAccessibilityPermission()
+                    return PermissionsStatus(screenRecording: screenRecording, accessibility: accessibility)
+                }.value
+            }
+        }()
 
         let permissionList = [
             PermissionInfo(

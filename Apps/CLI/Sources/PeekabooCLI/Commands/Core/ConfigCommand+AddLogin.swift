@@ -2,7 +2,7 @@ import Commander
 import Foundation
 import Tachikoma
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 extension ConfigCommand {
     struct AddCommand: ConfigRuntimeCommand {
@@ -89,10 +89,12 @@ extension ConfigCommand {
             case .success:
                 self.output.success(message: "[ok] OAuth tokens stored for \(pid.displayName.lowercased())")
             case let .failure(reason):
-                let message: String = switch reason {
-                case .unsupported: "OAuth not supported for provider"
-                case let .general(text): text
-                }
+                let message: String = {
+                    switch reason {
+                    case .unsupported: return "OAuth not supported for provider"
+                    case let .general(text): return text
+                    }
+                }()
                 self.output.error(code: "OAUTH_ERROR", message: message)
                 throw ExitCode.failure
             }

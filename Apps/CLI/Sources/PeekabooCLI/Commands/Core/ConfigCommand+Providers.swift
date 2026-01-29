@@ -30,7 +30,7 @@ func withTimeout<T: Sendable>(
     }
 }
 
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 extension ConfigCommand {
     /// Add a custom AI provider.

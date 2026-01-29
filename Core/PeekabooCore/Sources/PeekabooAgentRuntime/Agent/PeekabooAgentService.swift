@@ -9,7 +9,7 @@ import Tachikoma
 // MARK: - Helper Types
 
 /// Simple event delegate wrapper for streaming
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 final class StreamingEventDelegate: @unchecked Sendable, AgentEventDelegate {
     let onChunk: @MainActor @Sendable (String) async -> Void
@@ -38,7 +38,7 @@ final class StreamingEventDelegate: @unchecked Sendable, AgentEventDelegate {
 // MARK: - Peekaboo Agent Service
 
 /// Service that integrates the new agent architecture with PeekabooCore services
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 @MainActor
 public final class PeekabooAgentService: AgentServiceProtocol {
     let services: any PeekabooServiceProviding
@@ -61,36 +61,38 @@ public final class PeekabooAgentService: AgentServiceProtocol {
             let config = TachikomaConfiguration.current
 
             // Determine the provider based on the model
-            let apiKey: String? = switch model {
-            case .openai:
-                config.getAPIKey(for: .openai)
-            case .anthropic:
-                config.getAPIKey(for: .anthropic)
-            case .google:
-                config.getAPIKey(for: .google)
-            case .mistral:
-                config.getAPIKey(for: .mistral)
-            case .groq:
-                config.getAPIKey(for: .groq)
-            case .grok:
-                config.getAPIKey(for: .grok)
-            case .ollama:
-                config.getAPIKey(for: .ollama)
-            case .lmstudio:
-                config.getAPIKey(for: .lmstudio)
-            case .azureOpenAI:
-                config.getAPIKey(for: .azureOpenAI)
-            case .openRouter:
-                config.getAPIKey(for: .custom("openrouter"))
-            case .together:
-                config.getAPIKey(for: .custom("together"))
-            case .replicate:
-                config.getAPIKey(for: .custom("replicate"))
-            case .openaiCompatible, .anthropicCompatible:
-                nil // Custom endpoints may have keys embedded
-            case .custom:
-                nil // Custom providers handle their own keys
-            }
+            let apiKey: String? = {
+                switch model {
+                case .openai:
+                    return config.getAPIKey(for: .openai)
+                case .anthropic:
+                    return config.getAPIKey(for: .anthropic)
+                case .google:
+                    return config.getAPIKey(for: .google)
+                case .mistral:
+                    return config.getAPIKey(for: .mistral)
+                case .groq:
+                    return config.getAPIKey(for: .groq)
+                case .grok:
+                    return config.getAPIKey(for: .grok)
+                case .ollama:
+                    return config.getAPIKey(for: .ollama)
+                case .lmstudio:
+                    return config.getAPIKey(for: .lmstudio)
+                case .azureOpenAI:
+                    return config.getAPIKey(for: .azureOpenAI)
+                case .openRouter:
+                    return config.getAPIKey(for: .custom("openrouter"))
+                case .together:
+                    return config.getAPIKey(for: .custom("together"))
+                case .replicate:
+                    return config.getAPIKey(for: .custom("replicate"))
+                case .openaiCompatible, .anthropicCompatible:
+                    return nil // Custom endpoints may have keys embedded
+                case .custom:
+                    return nil // Custom providers handle their own keys
+                }
+            }()
 
             // Mask the API key
             guard let key = apiKey, !key.isEmpty else {

@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SessionDetailWindowView: View {
     let sessionId: String?
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var sessionStore: SessionStore
 
     var body: some View {
         if let sessionId,

@@ -63,7 +63,7 @@ public final class ConfigurationManager: @unchecked Sendable {
     private var credentials: [String: String] = [:]
 
     #if canImport(Configuration)
-    @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, *)
+    @available(macOS 13.3, iOS 18.0, watchOS 11.0, tvOS 18.0, *)
     private static var environmentReader: ConfigReader {
         enum Holder {
             static let reader = ConfigReader(

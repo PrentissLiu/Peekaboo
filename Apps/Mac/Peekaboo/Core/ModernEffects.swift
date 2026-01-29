@@ -11,7 +11,7 @@ import SwiftUI
 /// Provides modern visual effects that look native on each macOS version
 /// - macOS 14-25: Uses native materials and standard macOS styling
 /// - macOS 26+: Uses new Liquid Glass effects when available
-@available(macOS 14.0, *)
+@available(macOS 13.3, *)
 struct ModernEffectView<Content: View>: View {
     let style: ModernEffectStyle
     let cornerRadius: CGFloat

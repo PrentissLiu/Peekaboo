@@ -29,27 +29,27 @@ struct AppLifecycleView: View {
         var color: Color {
             switch self {
             case .launch:
-                .green
+                return .green
             case .quit:
-                .red
+                return .red
             }
         }
 
         var symbol: String {
             switch self {
             case .launch:
-                "arrow.up.circle.fill"
+                return "arrow.up.circle.fill"
             case .quit:
-                "xmark.circle.fill"
+                return "xmark.circle.fill"
             }
         }
 
         var text: String {
             switch self {
             case .launch:
-                "Launching"
+                return "Launching"
             case .quit:
-                "Quitting"
+                return "Quitting"
             }
         }
     }
@@ -235,6 +235,7 @@ struct AppParticle: View {
     }
 }
 
+#if swift(>=5.9)
 #Preview {
     VStack(spacing: 50) {
         AppLifecycleView(
@@ -252,3 +253,4 @@ struct AppParticle: View {
             .background(Color.black.opacity(0.8))
     }
 }
+#endif

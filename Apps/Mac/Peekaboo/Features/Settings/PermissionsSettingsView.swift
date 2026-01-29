@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PermissionsSettingsView: View {
-    @Environment(Permissions.self) private var permissions
+    @EnvironmentObject private var permissions: Permissions
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -28,7 +28,7 @@ struct PermissionsSettingsView: View {
 struct PermissionsSettingsView_Previews: PreviewProvider {
     static var previews: some View {
         PermissionsSettingsView()
-            .environment(Permissions())
+            .environmentObject(Permissions())
             .frame(width: 550, height: 700)
     }
 }

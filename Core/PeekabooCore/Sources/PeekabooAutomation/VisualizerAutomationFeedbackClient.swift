@@ -45,15 +45,17 @@ public final class VisualizerAutomationFeedbackClient: AutomationFeedbackClient 
         windowRect: CGRect,
         duration: TimeInterval) async -> Bool
     {
-        let op: WindowOperation = switch kind {
-        case .close: .close
-        case .minimize: .minimize
-        case .maximize: .maximize
-        case .move: .move
-        case .resize: .resize
-        case .setBounds: .setBounds
-        case .focus: .focus
-        }
+        let op: WindowOperation = {
+            switch kind {
+            case .close: return .close
+            case .minimize: return .minimize
+            case .maximize: return .maximize
+            case .move: return .move
+            case .resize: return .resize
+            case .setBounds: return .setBounds
+            case .focus: return .focus
+            }
+        }()
         return await self.client.showWindowOperation(op, windowRect: windowRect, duration: duration)
     }
 
@@ -70,10 +72,12 @@ public final class VisualizerAutomationFeedbackClient: AutomationFeedbackClient 
     }
 
     public func showSpaceSwitch(from: Int, to: Int, direction: SpaceSwitchDirection) async -> Bool {
-        let mapped: SpaceDirection = switch direction {
-        case .left: .left
-        case .right: .right
-        }
+        let mapped: SpaceDirection = {
+            switch direction {
+            case .left: return .left
+            case .right: return .right
+            }
+        }()
         return await self.client.showSpaceSwitch(from: from, to: to, direction: mapped)
     }
 

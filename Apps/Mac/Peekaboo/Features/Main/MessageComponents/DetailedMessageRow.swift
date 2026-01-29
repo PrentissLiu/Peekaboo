@@ -9,8 +9,8 @@ struct DetailedMessageRow: View {
     @State private var showingImageInspector = false
     @State private var selectedImage: NSImage?
     @State private var appeared = false
-    @Environment(PeekabooAgent.self) private var agent
-    @Environment(SessionStore.self) private var sessionStore
+    @EnvironmentObject private var agent: PeekabooAgent
+    @EnvironmentObject private var sessionStore: SessionStore
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
