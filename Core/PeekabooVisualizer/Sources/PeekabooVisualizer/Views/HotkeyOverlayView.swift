@@ -271,21 +271,3 @@ extension Array {
         index >= 0 && index < count ? self[index] : nil
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        HotkeyOverlayView(keys: ["Cmd", "C"])
-            .frame(width: 400, height: 200)
-            .background(Color.black.opacity(0.1))
-
-        HotkeyOverlayView(keys: ["Cmd", "Shift", "T"])
-            .frame(width: 400, height: 200)
-            .background(Color.black.opacity(0.1))
-
-        HotkeyOverlayView(keys: ["Ctrl", "Alt", "Delete"])
-            .frame(width: 400, height: 200)
-            .background(Color.black.opacity(0.1))
-    }
-}
-#endif

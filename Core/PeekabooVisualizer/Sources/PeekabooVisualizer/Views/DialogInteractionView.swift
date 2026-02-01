@@ -221,30 +221,3 @@ extension DialogActionType {
         }
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        DialogInteractionView(
-            element: .button,
-            elementRect: CGRect(x: 0, y: 0, width: 120, height: 40),
-            action: .clickButton)
-            .frame(width: 200, height: 100)
-            .background(Color.black.opacity(0.1))
-
-        DialogInteractionView(
-            element: .textField,
-            elementRect: CGRect(x: 0, y: 0, width: 200, height: 30),
-            action: .enterText)
-            .frame(width: 300, height: 100)
-            .background(Color.black.opacity(0.1))
-
-        DialogInteractionView(
-            element: .checkbox,
-            elementRect: CGRect(x: 0, y: 0, width: 20, height: 20),
-            action: .clickButton)
-            .frame(width: 100, height: 100)
-            .background(Color.black.opacity(0.1))
-    }
-}
-#endif

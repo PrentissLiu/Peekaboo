@@ -151,24 +151,3 @@ struct MenuItemView: View {
 }
 
 // Removed - already defined in HotkeyOverlayView.swift
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        MenuNavigationView(
-            menuPath: ["File", "New", "Project"])
-            .frame(width: 500, height: 100)
-            .background(Color.black.opacity(0.1))
-
-        MenuNavigationView(
-            menuPath: ["Edit", "Find", "Find and Replace..."])
-            .frame(width: 600, height: 100)
-            .background(Color.black.opacity(0.1))
-
-        MenuNavigationView(
-            menuPath: ["View", "Show Sidebar"])
-            .frame(width: 400, height: 100)
-            .background(Color.black.opacity(0.1))
-    }
-}
-#endif

@@ -232,23 +232,3 @@ extension SpaceDirection {
         }
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        SpaceTransitionView(
-            from: 1,
-            to: 2,
-            direction: .right)
-            .frame(width: 600, height: 300)
-            .background(Color.black)
-
-        SpaceTransitionView(
-            from: 3,
-            to: 1,
-            direction: .left)
-            .frame(width: 600, height: 300)
-            .background(Color.black)
-    }
-}
-#endif

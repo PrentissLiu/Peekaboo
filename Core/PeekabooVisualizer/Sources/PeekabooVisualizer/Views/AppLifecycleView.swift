@@ -234,23 +234,3 @@ struct AppParticle: View {
         }
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        AppLifecycleView(
-            appName: "Safari",
-            iconPath: nil,
-            action: .launch)
-            .frame(width: 300, height: 300)
-            .background(Color.black.opacity(0.8))
-
-        AppLifecycleView(
-            appName: "TextEdit",
-            iconPath: nil,
-            action: .quit)
-            .frame(width: 300, height: 300)
-            .background(Color.black.opacity(0.8))
-    }
-}
-#endif

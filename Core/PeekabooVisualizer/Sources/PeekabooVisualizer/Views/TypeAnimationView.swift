@@ -316,36 +316,3 @@ struct SpecialKeyView: View {
         .scaleEffect(self.isPressed ? 0.9 : 1.0)
     }
 }
-
-// MARK: - Preview
-
-#if DEBUG
-#if swift(>=5.9)
-#Preview("Modern Theme") {
-    TypeAnimationView(
-        keys: ["H", "e", "l", "l", "o", " ", "W", "o", "r", "l", "d"],
-        theme: .modern,
-        cadence: .human(wordsPerMinute: 140))
-        .frame(width: 600, height: 300)
-        .background(Color.gray.opacity(0.1))
-}
-
-#Preview("Classic Theme") {
-    TypeAnimationView(
-        keys: ["T", "e", "s", "t", "{return}", "1", "2", "3"],
-        theme: .classic,
-        cadence: .fixed(milliseconds: 20))
-        .frame(width: 600, height: 300)
-        .background(Color.gray.opacity(0.1))
-}
-
-#Preview("Ghostly Theme") {
-    TypeAnimationView(
-        keys: ["G", "h", "o", "s", "t", "{tab}", "M", "o", "d", "e"],
-        theme: .ghostly,
-        cadence: nil)
-        .frame(width: 600, height: 300)
-        .background(Color.gray.opacity(0.1))
-}
-#endif
-#endif

@@ -111,14 +111,3 @@ struct MouseTrailView: View {
         }
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    MouseTrailView(
-        from: CGPoint(x: 100, y: 100),
-        to: CGPoint(x: 300, y: 300),
-        duration: 1.0)
-        .frame(width: 400, height: 400)
-        .background(Color.black.opacity(0.1))
-}
-#endif

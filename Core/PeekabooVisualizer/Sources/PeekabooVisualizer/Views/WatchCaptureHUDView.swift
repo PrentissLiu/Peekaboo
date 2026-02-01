@@ -68,36 +68,17 @@ struct WatchCaptureHUDView: View {
     }
 }
 
-#if swift(>=5.9)
-#Preview("Watch HUD") {
-    WatchCaptureHUDView(sequence: 0)
-        .padding()
-        .background(Color.black.opacity(0.6))
-}
-#endif
-
-private struct WatchTimelineView: View {
+struct WatchTimelineView: View {
     let activeIndex: Int
     let totalSegments: Int
 
     var body: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<self.totalSegments, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 3)
-                    .fill(self.segmentColor(for: index))
-                    .frame(width: 36, height: 6)
-                    .animation(.easeInOut(duration: 0.3), value: self.activeIndex)
+        HStack(spacing: 4) {
+            ForEach(0..<max(totalSegments, 0), id: \.self) { index in
+                Capsule()
+                    .fill(index == activeIndex ? Color.pink.opacity(0.85) : Color.white.opacity(0.25))
+                    .frame(width: 10, height: 4)
             }
         }
-    }
-
-private func segmentColor(for index: Int) -> Color {
-        if index == self.activeIndex {
-            return Color.pink
-        }
-        if index == (self.activeIndex - 1 + self.totalSegments) % self.totalSegments {
-            return Color.pink.opacity(0.4)
-        }
-        return Color.white.opacity(0.25)
     }
 }

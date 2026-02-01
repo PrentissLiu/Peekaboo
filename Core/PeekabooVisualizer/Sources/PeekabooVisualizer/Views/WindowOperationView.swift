@@ -314,21 +314,3 @@ extension View {
         self.scaleEffect(x: scale.width, y: scale.height)
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack(spacing: 50) {
-        WindowOperationView(
-            operation: .close,
-            windowRect: CGRect(x: 0, y: 0, width: 300, height: 200))
-            .frame(width: 400, height: 300)
-            .background(Color.black.opacity(0.1))
-
-        WindowOperationView(
-            operation: .resize,
-            windowRect: CGRect(x: 0, y: 0, width: 300, height: 200))
-            .frame(width: 400, height: 300)
-            .background(Color.black.opacity(0.1))
-    }
-}
-#endif

@@ -177,25 +177,3 @@ struct SwipePathView: View {
         }
     }
 }
-
-#if swift(>=5.9)
-#Preview {
-    VStack {
-        SwipePathView(
-            from: CGPoint(x: 50, y: 200),
-            to: CGPoint(x: 350, y: 200),
-            duration: 0.8,
-            isTouch: true)
-            .frame(width: 400, height: 400)
-            .background(Color.black.opacity(0.1))
-
-        SwipePathView(
-            from: CGPoint(x: 200, y: 50),
-            to: CGPoint(x: 200, y: 350),
-            duration: 0.8,
-            isTouch: false)
-            .frame(width: 400, height: 400)
-            .background(Color.black.opacity(0.1))
-    }
-}
-#endif
