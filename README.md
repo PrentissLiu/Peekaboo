@@ -2,6 +2,11 @@
 
 ![Peekaboo Banner](assets/peekaboo.png)
 
+> [!IMPORTANT]
+> **macOS 13 (Ventura) & Intel (x86_64) Compatibility**
+> This fork maintains a `backport/macos13` branch specifically optimized for macOS 13 and Intel-based Mac systems.
+> It includes architecture-specific build scripts (`scripts/build-swift-amd64.sh`) and compatibility patches for Swift 5.8.
+
 [![npm package](https://img.shields.io/badge/npm_package-3.0.0--beta1-brightgreen?logo=npm&logoColor=white&style=flat-square)](https://www.npmjs.com/package/@steipete/peekaboo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffd60a?style=flat-square)](https://opensource.org/licenses/MIT)
 [![macOS 13.3+ (Ventura)](https://img.shields.io/badge/macOS-13.3%2B_(Ventura)-0078d7?logo=apple&logoColor=white&style=flat-square)](https://www.apple.com/macos/)
