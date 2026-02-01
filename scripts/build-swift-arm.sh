@@ -8,6 +8,7 @@ FINAL_BINARY_NAME="peekaboo"
 FINAL_BINARY_PATH="$PROJECT_ROOT/$FINAL_BINARY_NAME"
 SIGN_IDENTITY="${SIGN_IDENTITY:-}"
 CODESIGN_TIMESTAMP="${CODESIGN_TIMESTAMP:-auto}"
+TARGET_ARCH="${TARGET_ARCH:-arm64}"
 
 if command -v xcbeautify >/dev/null 2>&1; then
     USE_XCBEAUTIFY=1
@@ -124,13 +125,13 @@ BUILD_DATE=$(date -Iseconds)
 echo "🧾 Embedding version metadata in Info.plist..."
 generate_info_plist
 
-echo "🏗️ Building for arm64 (Apple Silicon) only..."
+echo "🏗️ Building for ${TARGET_ARCH}..."
 (
     cd "$SWIFT_PROJECT_PATH"
-    swift build --arch arm64 -c release $SWIFT_OPTIMIZATION_FLAGS 2>&1 | pipe_build_output
+    swift build --arch "$TARGET_ARCH" -c release $SWIFT_OPTIMIZATION_FLAGS 2>&1 | pipe_build_output
 )
-cp "$SWIFT_PROJECT_PATH/.build/arm64-apple-macosx/release/$FINAL_BINARY_NAME" "$FINAL_BINARY_PATH.tmp"
-echo "✅ arm64 build complete"
+cp "$SWIFT_PROJECT_PATH/.build/${TARGET_ARCH}-apple-macosx/release/$FINAL_BINARY_NAME" "$FINAL_BINARY_PATH.tmp"
+echo "✅ ${TARGET_ARCH} build complete"
 
 echo "🤏 Stripping symbols for further size reduction..."
 # -S: Remove debugging symbols
@@ -162,4 +163,4 @@ echo "🔍 Verifying final binary..."
 lipo -info "$FINAL_BINARY_PATH"
 ls -lh "$FINAL_BINARY_PATH"
 
-echo "🎉 ARM64 binary '$FINAL_BINARY_PATH' created and optimized successfully!"
+echo "🎉 ${TARGET_ARCH} binary '$FINAL_BINARY_PATH' created and optimized successfully!"
