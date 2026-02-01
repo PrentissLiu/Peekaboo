@@ -33,20 +33,16 @@ final class SingleShotFrameSource: CaptureFrameSource {
         let sourceRect = request.sourceRect
         let scaleFactor = Self.scaleFactor(for: display, preference: request.scale)
 
-        let filter = SCContentFilter(display: display, excludingWindows: [])
-        let config = SCStreamConfiguration()
-        config.sourceRect = sourceRect
-        config.width = Int(sourceRect.width * scaleFactor)
-        config.height = Int(sourceRect.height * scaleFactor)
-        config.captureResolution = .best
-        config.showsCursor = false
-
         let start = Date()
         let image = try await RetryHandler.withRetry(policy: .standard) {
             try await withTimeout(seconds: 3.0) {
-                try await SCScreenshotManager.captureImage(
-                    contentFilter: filter,
-                    configuration: config)
+                if let cgImage = CGDisplayCreateImage(display.displayID, rect: sourceRect) {
+                    return cgImage
+                }
+                if let cgImage = CGDisplayCreateImage(display.displayID) {
+                    return cgImage
+                }
+                throw OperationError.captureFailed(reason: "Single-shot capture returned nil image")
             }
         }
         let duration = Date().timeIntervalSince(start)

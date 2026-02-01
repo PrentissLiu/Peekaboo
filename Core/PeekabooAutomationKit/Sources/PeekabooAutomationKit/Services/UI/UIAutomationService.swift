@@ -13,9 +13,9 @@ private struct SearchLimits {
     static func from(policy: SearchPolicy) -> SearchLimits {
         switch policy {
         case .balanced:
-            SearchLimits(maxDepth: 8, maxChildren: 200, timeBudget: 0.15)
+            return SearchLimits(maxDepth: 8, maxChildren: 200, timeBudget: 0.15)
         case .debug:
-            SearchLimits(maxDepth: 32, maxChildren: 2000, timeBudget: 1.0)
+            return SearchLimits(maxDepth: 32, maxChildren: 2000, timeBudget: 1.0)
         }
     }
 }
@@ -195,19 +195,7 @@ public final class UIAutomationService: UIAutomationServiceProtocol {
         )
     }
 
-    public convenience init(
-        snapshotManager: any SnapshotManagerProtocol,
-        loggingService: any LoggingServiceProtocol,
-        searchPolicy: SearchPolicy = .balanced,
-        feedbackClient: any AutomationFeedbackClient)
-    {
-        self.init(
-            snapshotManager: snapshotManager,
-            loggingService: loggingService,
-            searchPolicy: searchPolicy,
-            feedbackClient: feedbackClient
-        )
-    }
+    // Avoid duplicate convenience init with the same signature as the designated initializer.
 }
 
 extension UIAutomationService {

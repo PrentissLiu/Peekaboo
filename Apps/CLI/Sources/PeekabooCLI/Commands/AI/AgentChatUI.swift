@@ -246,7 +246,7 @@ final class AgentChatUI {
         let label = displayName ?? name
         let detail = summary.flatMap { $0.isEmpty ? nil : $0 }
         let body = detail.map { "**\(label)** – \($0)" } ?? "**\(label)**"
-        let content = ["⚒", icon, body].compactMap(\.self).joined(separator: " ")
+        let content = ["⚒", icon, body].compactMap { $0 }.joined(separator: " ")
         self.messages.addChild(self.colorLine(content, color: self.accentBlue))
         self.requestRender()
     }
@@ -257,7 +257,7 @@ final class AgentChatUI {
         let label = displayName ?? name
         let detail = summary.flatMap { $0.isEmpty ? nil : $0 }
         let body = detail.map { "**\(label)** – \($0)" } ?? "**\(label)**"
-        let content = [prefix, icon, body].compactMap(\.self).joined(separator: " ")
+        let content = [prefix, icon, body].compactMap { $0 }.joined(separator: " ")
         self.messages.addChild(self.colorLine(content, color: color))
         self.requestRender()
     }
@@ -266,7 +266,7 @@ final class AgentChatUI {
         let label = displayName ?? name
         let detail = summary.flatMap { $0.isEmpty ? nil : $0 }
         let body = detail.map { "**\(label)** – \($0)" } ?? "**\(label)**"
-        let content = ["↻", icon, body].compactMap(\.self).joined(separator: " ")
+        let content = ["↻", icon, body].compactMap { $0 }.joined(separator: " ")
         self.messages.addChild(self.colorLine(content, color: self.accentBlue))
         self.requestRender()
     }
@@ -557,11 +557,16 @@ final class AgentChatEventDelegate: AgentEventDelegate {
 
     private func valuesEqual(_ lhs: Any, _ rhs: Any) -> Bool {
         switch (lhs, rhs) {
-        case let (l as String, r as String): l == r
-        case let (l as Int, r as Int): l == r
-        case let (l as Double, r as Double): l == r
-        case let (l as Bool, r as Bool): l == r
-        default: false
+        case let (l as String, r as String):
+            return l == r
+        case let (l as Int, r as Int):
+            return l == r
+        case let (l as Double, r as Double):
+            return l == r
+        case let (l as Bool, r as Bool):
+            return l == r
+        default:
+            return false
         }
     }
 

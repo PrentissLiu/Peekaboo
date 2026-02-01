@@ -5,6 +5,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for interacting with system dialogs and alerts.
+@available(macOS 13.3, *)
 public struct DialogTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "DialogTool")
     private let context: MCPToolContext
@@ -338,11 +339,11 @@ private enum DialogToolInputError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case let .missing(field):
-            "Missing required parameter: \(field)"
+            return "Missing required parameter: \(field)"
         case let .invalid(field, value):
-            "Invalid \(field): \(value)"
+            return "Invalid \(field): \(value)"
         case let .missingForAction(action, field):
-            "Missing required parameter for \(action.rawValue): \(field)"
+            return "Missing required parameter for \(action.rawValue): \(field)"
         }
     }
 }

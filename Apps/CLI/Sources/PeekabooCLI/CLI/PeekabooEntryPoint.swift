@@ -5,6 +5,7 @@ import Foundation
 import PeekabooCore
 
 /// Shared entry point used by the executable target.
+@available(macOS 13.3, *)
 @MainActor
 public func runPeekabooCLI() async {
     let status = await executePeekabooCLI(arguments: CommandLine.arguments)
@@ -12,6 +13,7 @@ public func runPeekabooCLI() async {
 }
 
 /// Internal helper that runs the CLI and returns an exit code (used by tests).
+@available(macOS 13.3, *)
 @MainActor
 func executePeekabooCLI(arguments: [String]) async -> Int32 {
     #if DEBUG

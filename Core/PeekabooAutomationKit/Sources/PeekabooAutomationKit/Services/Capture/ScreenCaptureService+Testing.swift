@@ -130,8 +130,21 @@ extension ScreenCaptureService {
     @_spi(Testing) public static func makeTestService(
         fixtures: TestFixtures,
         permissionGranted: Bool = true,
+        apis: [ScreenCaptureAPI] = [.modern]) -> ScreenCaptureService
+    {
+        self.makeTestService(
+            fixtures: fixtures,
+            permissionGranted: permissionGranted,
+            apis: apis,
+            loggingService: MockLoggingService())
+    }
+
+    @MainActor
+    @_spi(Testing) public static func makeTestService(
+        fixtures: TestFixtures,
+        permissionGranted: Bool = true,
         apis: [ScreenCaptureAPI] = [.modern],
-        loggingService: any LoggingServiceProtocol = MockLoggingService()) -> ScreenCaptureService
+        loggingService: any LoggingServiceProtocol) -> ScreenCaptureService
     {
         let dependencies = Dependencies(
             feedbackClient: MockVisualizationClient(),
@@ -288,7 +301,7 @@ private final class MockModernCaptureOperator: ModernScreenCaptureOperating, Leg
         visualizerMode _: CaptureVisualizerMode,
         scale: CaptureScalePreference) async throws -> CaptureResult
     {
-        let allWindows = self.fixtures.windowsByPID.values.flatMap(\.self)
+        let allWindows = self.fixtures.windowsByPID.values.flatMap { $0 }
         guard let target = allWindows.first(where: { CGWindowID($0.title.hashValue) == windowID }) else {
             throw PeekabooError.windowNotFound(criteria: "window_id \(windowID)")
         }

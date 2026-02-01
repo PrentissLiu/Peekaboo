@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension DialogCommand.ClickSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -15,6 +16,7 @@ extension DialogCommand.ClickSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension DialogCommand.InputSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -35,6 +37,7 @@ extension DialogCommand.InputSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension DialogCommand.FileSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -63,6 +66,7 @@ extension DialogCommand.FileSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension DialogCommand.DismissSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -78,6 +82,7 @@ extension DialogCommand.DismissSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension DialogCommand.ListSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

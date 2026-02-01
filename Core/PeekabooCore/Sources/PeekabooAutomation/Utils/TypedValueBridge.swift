@@ -6,40 +6,40 @@ enum TypedValueBridge {
     static func typedValue(from value: MCP.Value) -> Tachikoma.TypedValue {
         switch value {
         case .null:
-            .null
+            return .null
         case let .bool(v):
-            .bool(v)
+            return .bool(v)
         case let .int(v):
-            .int(v)
+            return .int(v)
         case let .double(v):
-            .double(v)
+            return .double(v)
         case let .string(v):
-            .string(v)
+            return .string(v)
         case let .array(values):
-            .array(values.map { self.typedValue(from: $0) })
+            return .array(values.map { self.typedValue(from: $0) })
         case let .object(dict):
-            .object(dict.mapValues { self.typedValue(from: $0) })
+            return .object(dict.mapValues { self.typedValue(from: $0) })
         default:
-            .null
+            return .null
         }
     }
 
     static func mcpValue(from typedValue: Tachikoma.TypedValue) -> MCP.Value {
         switch typedValue {
         case .null:
-            .null
+            return .null
         case let .bool(v):
-            .bool(v)
+            return .bool(v)
         case let .int(v):
-            .int(v)
+            return .int(v)
         case let .double(v):
-            .double(v)
+            return .double(v)
         case let .string(v):
-            .string(v)
+            return .string(v)
         case let .array(values):
-            .array(values.map { self.mcpValue(from: $0) })
+            return .array(values.map { self.mcpValue(from: $0) })
         case let .object(dict):
-            .object(dict.mapValues { self.mcpValue(from: $0) })
+            return .object(dict.mapValues { self.mcpValue(from: $0) })
         }
     }
 
@@ -51,19 +51,19 @@ enum TypedValueBridge {
     static func anyAgentValue(from typedValue: Tachikoma.TypedValue) -> AnyAgentToolValue {
         switch typedValue {
         case .null:
-            AnyAgentToolValue(null: ())
+            return AnyAgentToolValue(null: ())
         case let .bool(v):
-            AnyAgentToolValue(bool: v)
+            return AnyAgentToolValue(bool: v)
         case let .int(v):
-            AnyAgentToolValue(int: v)
+            return AnyAgentToolValue(int: v)
         case let .double(v):
-            AnyAgentToolValue(double: v)
+            return AnyAgentToolValue(double: v)
         case let .string(v):
-            AnyAgentToolValue(string: v)
+            return AnyAgentToolValue(string: v)
         case let .array(values):
-            AnyAgentToolValue(array: values.map { self.anyAgentValue(from: $0) })
+            return AnyAgentToolValue(array: values.map { self.anyAgentValue(from: $0) })
         case let .object(dict):
-            AnyAgentToolValue(object: dict.mapValues { self.anyAgentValue(from: $0) })
+            return AnyAgentToolValue(object: dict.mapValues { self.anyAgentValue(from: $0) })
         }
     }
 

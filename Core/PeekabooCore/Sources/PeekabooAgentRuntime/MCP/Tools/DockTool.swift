@@ -6,6 +6,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for interacting with the macOS Dock
+@available(macOS 13.3, *)
 public struct DockTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "DockTool")
     private let context: MCPToolContext

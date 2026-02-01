@@ -218,9 +218,9 @@ extension MouseMovementProfile {
     fileprivate var logDescription: String {
         switch self {
         case .linear:
-            "linear"
+            return "linear"
         case .human:
-            "human"
+            return "human"
         }
     }
 }

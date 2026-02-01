@@ -8,6 +8,7 @@ import PeekabooFoundation
 /// Moves the mouse cursor to specific coordinates or UI elements.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Coordinates as x,y (e.g., 100,200)")
     var coordinates: String?
@@ -341,6 +342,7 @@ struct MoveCommand: ErrorHandlingCommand, OutputFormattable {
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct MoveResult: Codable {
     let success: Bool
     let targetLocation: [String: Double]
@@ -378,8 +380,9 @@ struct MoveResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension MoveCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "move",
@@ -411,9 +414,11 @@ extension MoveCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MoveCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MoveCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.coordinates = try values.decodeOptionalPositional(0, label: "coordinates")

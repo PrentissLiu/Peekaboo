@@ -2,6 +2,7 @@ import Darwin
 import Foundation
 
 /// Comprehensive terminal capability detection for progressive enhancement
+@available(macOS 13.3, *)
 struct TerminalCapabilities {
     let isInteractive: Bool
     let supportsColors: Bool
@@ -27,6 +28,7 @@ struct TerminalCapabilities {
 }
 
 /// Terminal detection utilities following modern CLI best practices
+@available(macOS 13.3, *)
 enum TerminalDetector {
     /// Detect comprehensive terminal capabilities
     static func detectCapabilities() -> TerminalCapabilities {
@@ -226,20 +228,21 @@ enum TerminalDetector {
 
 // MARK: - Output Mode Extensions
 
+@available(macOS 13.3, *)
 extension OutputMode {
     /// Get a human-readable description of the output mode
     var description: String {
         switch self {
         case .minimal:
-            "Minimal (no colors, CI-friendly)"
+            return "Minimal (no colors, CI-friendly)"
         case .compact:
-            "Compact (colors and icons)"
+            return "Compact (colors and icons)"
         case .enhanced:
-            "Enhanced (rich formatting and progress)"
+            return "Enhanced (rich formatting and progress)"
         case .quiet:
-            "Quiet (results only)"
+            return "Quiet (results only)"
         case .verbose:
-            "Verbose (debug information)"
+            return "Verbose (debug information)"
         }
     }
 
@@ -247,9 +250,9 @@ extension OutputMode {
     var supportsColors: Bool {
         switch self {
         case .minimal, .quiet:
-            false
+            return false
         case .compact, .enhanced, .verbose:
-            true
+            return true
         }
     }
 
@@ -257,9 +260,9 @@ extension OutputMode {
     var supportsRichFormatting: Bool {
         switch self {
         case .minimal, .quiet, .compact:
-            false
+            return false
         case .enhanced, .verbose:
-            true
+            return true
         }
     }
 }

@@ -6,6 +6,7 @@ import PeekabooFoundation
 
 /// Manage the Peekaboo headless daemon lifecycle.
 @MainActor
+@available(macOS 13.3, *)
 struct DaemonCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "daemon",
@@ -24,10 +25,11 @@ struct DaemonCommand: ParsableCommand {
     )
 }
 
+@available(macOS 13.3, *)
 extension DaemonCommand {
     @MainActor
     struct Start: OutputFormattable, RuntimeOptionsConfigurable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "start",
@@ -117,7 +119,7 @@ extension DaemonCommand {
 
     @MainActor
     struct Stop: OutputFormattable, RuntimeOptionsConfigurable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "stop",
@@ -187,7 +189,7 @@ extension DaemonCommand {
 
     @MainActor
     struct Status: OutputFormattable, RuntimeOptionsConfigurable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "status",
@@ -234,7 +236,7 @@ extension DaemonCommand {
 
     @MainActor
     struct Run: AsyncRuntimeCommand, CommanderBindableCommand, RuntimeOptionsConfigurable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "run",
@@ -285,9 +287,11 @@ extension DaemonCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DaemonCommand.Start: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DaemonCommand.Start: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.bridgeSocket = values.singleOption("bridge-socket")
@@ -298,9 +302,11 @@ extension DaemonCommand.Start: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DaemonCommand.Stop: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DaemonCommand.Stop: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.bridgeSocket = values.singleOption("bridge-socket")
@@ -310,9 +316,11 @@ extension DaemonCommand.Stop: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DaemonCommand.Status: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DaemonCommand.Status: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.bridgeSocket = values.singleOption("bridge-socket")

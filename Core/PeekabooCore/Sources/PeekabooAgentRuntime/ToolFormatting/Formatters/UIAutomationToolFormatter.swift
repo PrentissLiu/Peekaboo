@@ -10,17 +10,17 @@ public class UIAutomationToolFormatter: BaseToolFormatter {
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .click:
-            self.formatClickResult(result)
+            return self.formatClickResult(result)
         case .type:
-            self.formatTypeResult(result)
+            return self.formatTypeResult(result)
         case .hotkey:
-            self.formatHotkeyResult(result)
+            return self.formatHotkeyResult(result)
         case .press:
-            self.formatPressResult(result)
+            return self.formatPressResult(result)
         case .scroll:
-            self.formatScrollResult(result)
+            return self.formatScrollResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 
@@ -449,22 +449,22 @@ public class UIAutomationToolFormatter: BaseToolFormatter {
 
     private func formatSpecialKey(_ key: String) -> String {
         switch key.lowercased() {
-        case "return", "enter": "⏎ Enter"
-        case "tab": "⇥ Tab"
-        case "escape", "esc": "⎋ Escape"
-        case "space": "␣ Space"
-        case "delete", "backspace": "⌫ Delete"
-        case "up", "arrow_up": "↑ Up"
-        case "down", "arrow_down": "↓ Down"
-        case "left", "arrow_left": "← Left"
-        case "right", "arrow_right": "→ Right"
-        case "home": "↖ Home"
-        case "end": "↘ End"
-        case "pageup", "page_up": "⇞ Page Up"
-        case "pagedown", "page_down": "⇟ Page Down"
+        case "return", "enter": return "⏎ Enter"
+        case "tab": return "⇥ Tab"
+        case "escape", "esc": return "⎋ Escape"
+        case "space": return "␣ Space"
+        case "delete", "backspace": return "⌫ Delete"
+        case "up", "arrow_up": return "↑ Up"
+        case "down", "arrow_down": return "↓ Down"
+        case "left", "arrow_left": return "← Left"
+        case "right", "arrow_right": return "→ Right"
+        case "home": return "↖ Home"
+        case "end": return "↘ End"
+        case "pageup", "page_up": return "⇞ Page Up"
+        case "pagedown", "page_down": return "⇟ Page Down"
         case "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12":
-            "[tap] \(key.uppercased())"
-        default: key
+            return "[tap] \(key.uppercased())"
+        default: return key
         }
     }
 

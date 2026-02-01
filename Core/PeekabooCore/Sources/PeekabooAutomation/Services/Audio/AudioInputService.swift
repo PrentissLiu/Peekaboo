@@ -24,23 +24,23 @@ public enum AudioInputError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .alreadyRecording:
-            "Already recording audio"
+            return "Already recording audio"
         case .notRecording:
-            "Not currently recording"
+            return "Not currently recording"
         case let .fileNotFound(url):
-            "Audio file not found at \(url.path)"
+            return "Audio file not found at \(url.path)"
         case let .unsupportedFileType(type):
-            "Unsupported audio file type: \(type)"
+            return "Unsupported audio file type: \(type)"
         case let .fileTooLarge(size):
-            "Audio file too large: \(size) bytes (max 25MB)"
+            return "Audio file too large: \(size) bytes (max 25MB)"
         case .microphonePermissionDenied:
-            "Microphone permission denied"
+            return "Microphone permission denied"
         case let .audioSessionError(message):
-            "Audio session error: \(message)"
+            return "Audio session error: \(message)"
         case let .transcriptionFailed(message):
-            "Transcription failed: \(message)"
+            return "Transcription failed: \(message)"
         case .apiKeyMissing:
-            "OpenAI API key is required for transcription"
+            return "OpenAI API key is required for transcription"
         }
     }
 }
@@ -54,7 +54,7 @@ public final class AudioInputService: ObservableObject {
     private let credentialProvider: any AudioTranscriptionCredentialProviding
     private let logger = Logger(subsystem: "boo.peekaboo.core", category: "AudioInputService")
     private let recorder: any AudioRecorderProtocol
-    private nonisolated(unsafe) var stateObservationTask: Task<Void, Never>?
+    private var stateObservationTask: Task<Void, Never>?
 
     @Published public private(set) var isRecording = false
     @Published public private(set) var recordingDuration: TimeInterval = 0

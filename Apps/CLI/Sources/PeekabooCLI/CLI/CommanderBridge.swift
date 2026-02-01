@@ -4,12 +4,14 @@ protocol CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature
 }
 
+@available(macOS 13.3, *)
 struct CommanderCommandDescriptor {
     let metadata: CommandDescriptor
     let type: any ParsableCommand.Type
     let subcommands: [CommanderCommandDescriptor]
 }
 
+@available(macOS 13.3, *)
 struct CommanderCommandSummary: Codable, Sendable {
     struct Argument: Codable, Sendable {
         let label: String
@@ -38,6 +40,7 @@ struct CommanderCommandSummary: Codable, Sendable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 enum CommanderRegistryBuilder {
     static func buildDescriptors() -> [CommanderCommandDescriptor] {
         CommandRegistry.entries.map { self.buildDescriptor(for: $0.type) }
@@ -107,6 +110,7 @@ enum CommanderRegistryBuilder {
     }
 }
 
+@available(macOS 13.3, *)
 extension CommanderCommandSummary {
     fileprivate init(descriptor: CommanderCommandDescriptor) {
         let signature = descriptor.metadata.signature
@@ -141,6 +145,7 @@ extension CommanderCommandSummary {
     }
 }
 
+@available(macOS 13.3, *)
 extension OptionDefinition {
     nonisolated static func commandOption(
         _ label: String,
@@ -158,6 +163,7 @@ extension OptionDefinition {
     }
 }
 
+@available(macOS 13.3, *)
 extension FlagDefinition {
     nonisolated static func commandFlag(
         _ label: String,
@@ -174,6 +180,7 @@ extension FlagDefinition {
     }
 }
 
+@available(macOS 13.3, *)
 extension String {
     fileprivate nonisolated func commanderized() -> String {
         guard !isEmpty else { return self }
@@ -190,26 +197,28 @@ extension String {
     }
 }
 
+@available(macOS 13.3, *)
 extension CommanderName {
     fileprivate var cliSpelling: String {
         switch self {
         case let .short(value), let .aliasShort(value):
-            "-\(value)"
+            return "-\(value)"
         case let .long(value), let .aliasLong(value):
-            "--\(value)"
+            return "--\(value)"
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension OptionParsingStrategy {
     fileprivate var displayName: String {
         switch self {
         case .singleValue:
-            "singleValue"
+            return "singleValue"
         case .upToNextOption:
-            "upToNextOption"
+            return "upToNextOption"
         case .remaining:
-            "remaining"
+            return "remaining"
         }
     }
 }

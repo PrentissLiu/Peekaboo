@@ -353,7 +353,7 @@ public final class SnapshotManager: SnapshotManagerProtocol {
                 element.label,
                 element.value,
                 element.role,
-            ].compactMap(\.self).joined(separator: " ").lowercased()
+            ].compactMap { $0 }.joined(separator: " ").lowercased()
 
             return searchableText.contains(lowercaseQuery)
         }.sorted { lhs, rhs in
@@ -458,43 +458,43 @@ public final class SnapshotManager: SnapshotManagerProtocol {
 
     private func convertElementTypeToRole(_ type: ElementType) -> String {
         switch type {
-        case .button: "AXButton"
-        case .textField: "AXTextField"
-        case .link: "AXLink"
-        case .image: "AXImage"
-        case .group: "AXGroup"
-        case .slider: "AXSlider"
-        case .checkbox: "AXCheckBox"
-        case .menu: "AXMenu"
-        case .staticText: "AXStaticText"
-        case .radioButton: "AXRadioButton"
-        case .menuItem: "AXMenuItem"
-        case .window: "AXWindow"
-        case .dialog: "AXDialog"
-        case .other: "AXUnknown"
+        case .button: return "AXButton"
+        case .textField: return "AXTextField"
+        case .link: return "AXLink"
+        case .image: return "AXImage"
+        case .group: return "AXGroup"
+        case .slider: return "AXSlider"
+        case .checkbox: return "AXCheckBox"
+        case .menu: return "AXMenu"
+        case .staticText: return "AXStaticText"
+        case .radioButton: return "AXRadioButton"
+        case .menuItem: return "AXMenuItem"
+        case .window: return "AXWindow"
+        case .dialog: return "AXDialog"
+        case .other: return "AXUnknown"
         }
     }
 
     private func convertRoleToElementType(_ role: String) -> ElementType {
         switch role {
-        case "AXButton": .button
-        case "AXTextField", "AXTextArea": .textField
-        case "AXLink": .link
-        case "AXImage": .image
-        case "AXGroup": .group
-        case "AXSlider": .slider
-        case "AXCheckBox": .checkbox
-        case "AXMenu", "AXMenuItem": .menu
-        default: .other
+        case "AXButton": return .button
+        case "AXTextField", "AXTextArea": return .textField
+        case "AXLink": return .link
+        case "AXImage": return .image
+        case "AXGroup": return .group
+        case "AXSlider": return .slider
+        case "AXCheckBox": return .checkbox
+        case "AXMenu", "AXMenuItem": return .menu
+        default: return .other
         }
     }
 
     private func isActionableType(_ type: ElementType) -> Bool {
         switch type {
         case .button, .textField, .link, .checkbox, .slider, .menu, .menuItem, .radioButton:
-            true
+            return true
         case .image, .group, .other, .staticText, .window, .dialog:
-            false
+            return false
         }
     }
 
@@ -560,7 +560,7 @@ public final class SnapshotManager: SnapshotManagerProtocol {
 
     private func countScreenshots(in snapshotURL: URL) -> Int {
         let files = try? FileManager.default.contentsOfDirectory(at: snapshotURL, includingPropertiesForKeys: nil)
-        return files?.count(where: { $0.pathExtension == "png" }) ?? 0
+        return files?.filter { $0.pathExtension == "png" }.count ?? 0
     }
 
     private func calculateDirectorySize(_ url: URL) -> Int64 {

@@ -5,6 +5,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 struct MenuBarClickVerifier {
     let services: any PeekabooServiceProviding
 

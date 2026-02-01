@@ -5,6 +5,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Menu-specific errors
+@available(macOS 13.3, *)
 enum MenuError: Error {
     case menuBarNotFound
     case menuItemNotFound(String)
@@ -14,29 +15,31 @@ enum MenuError: Error {
     case menuOperationFailed(String)
 }
 
+@available(macOS 13.3, *)
 extension MenuError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .menuBarNotFound:
-            "Menu bar not found"
+            return "Menu bar not found"
         case let .menuItemNotFound(path):
-            "Menu item not found: \(path)"
+            return "Menu item not found: \(path)"
         case let .submenuNotFound(path):
-            "Submenu not found: \(path)"
+            return "Submenu not found: \(path)"
         case .menuExtraNotFound:
-            "Menu extra not found"
+            return "Menu extra not found"
         case let .menuItemDisabled(path):
-            "Menu item is disabled: \(path)"
+            return "Menu item is disabled: \(path)"
         case let .menuOperationFailed(reason):
-            "Menu operation failed: \(reason)"
+            return "Menu operation failed: \(reason)"
         }
     }
 }
 
 /// Interact with application menu bar items and system menu extras
 @MainActor
+@available(macOS 13.3, *)
 struct MenuCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "menu",
@@ -69,6 +72,7 @@ struct MenuCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand {
     // MARK: - Click Menu Item
 
@@ -932,6 +936,7 @@ private struct FocusIgnoringMissingWindowsRequest {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 private func ensureFocusIgnoringMissingWindows(
     request: FocusIgnoringMissingWindowsRequest,
     options: any FocusOptionsProtocol,
@@ -959,6 +964,7 @@ private func ensureFocusIgnoringMissingWindows(
 }
 
 @MainActor
+@available(macOS 13.3, *)
 private func findMenuItem(
     canonicalPath: String,
     in menus: [Menu]
@@ -975,6 +981,7 @@ private func findMenuItem(
     return nil
 }
 
+@available(macOS 13.3, *)
 private func findMenuItem(
     in items: [MenuItem],
     canonicalPath: String
@@ -991,8 +998,9 @@ private func findMenuItem(
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ClickSubcommand {
-    fileprivate static func canonicalizeMenuPath(_ rawPath: String) -> String {
+    nonisolated fileprivate static func canonicalizeMenuPath(_ rawPath: String) -> String {
         rawPath
             .split(separator: ">")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -1029,8 +1037,9 @@ func normalizeMenuSelection(item: String?, path: String?) -> (item: String?, pat
 // MARK: - Subcommand Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ClickSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "click",
@@ -1040,9 +1049,11 @@ extension MenuCommand.ClickSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ClickSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ClickSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.target = try values.makeInteractionTargetOptions()
@@ -1053,8 +1064,9 @@ extension MenuCommand.ClickSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ClickExtraSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "click-extra",
@@ -1064,9 +1076,11 @@ extension MenuCommand.ClickExtraSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ClickExtraSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ClickExtraSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.title = try values.requireOption("title", as: String.self)
@@ -1076,8 +1090,9 @@ extension MenuCommand.ClickExtraSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ListSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "list",
@@ -1087,9 +1102,11 @@ extension MenuCommand.ListSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ListSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.target = try values.makeInteractionTargetOptions()
@@ -1099,8 +1116,9 @@ extension MenuCommand.ListSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ListAllSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "list-all",
@@ -1110,9 +1128,11 @@ extension MenuCommand.ListAllSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ListAllSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuCommand.ListAllSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.includeDisabled = values.flag("includeDisabled")
@@ -1122,6 +1142,7 @@ extension MenuCommand.ListAllSubcommand: CommanderBindableCommand {
 
 // MARK: - Data Structures
 
+@available(macOS 13.3, *)
 struct MenuClickResult: Codable {
     let action: String
     let app: String
@@ -1129,6 +1150,7 @@ struct MenuClickResult: Codable {
     let clicked_item: String
 }
 
+@available(macOS 13.3, *)
 struct MenuExtraClickResult: Codable {
     let action: String
     let menu_extra: String
@@ -1138,6 +1160,7 @@ struct MenuExtraClickResult: Codable {
 }
 
 // Typed menu structures for JSON output
+@available(macOS 13.3, *)
 struct MenuListData: Codable {
     let app: String
     let owner_name: String?
@@ -1145,6 +1168,7 @@ struct MenuListData: Codable {
     let menu_structure: [MenuData]
 }
 
+@available(macOS 13.3, *)
 struct MenuData: Codable {
     let title: String
     let bundle_id: String?
@@ -1153,6 +1177,7 @@ struct MenuData: Codable {
     let items: [MenuItemData]?
 }
 
+@available(macOS 13.3, *)
 struct MenuItemData: Codable {
     let title: String
     let bundle_id: String?

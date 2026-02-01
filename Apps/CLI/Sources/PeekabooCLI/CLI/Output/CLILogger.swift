@@ -17,13 +17,13 @@ public enum LogLevel: Int, Comparable, Sendable {
 
     var name: String {
         switch self {
-        case .trace: "TRACE"
-        case .verbose: "VERBOSE"
-        case .debug: "DEBUG"
-        case .info: "INFO"
-        case .warning: "WARN"
-        case .error: "ERROR"
-        case .critical: "CRITICAL"
+        case .trace: return "TRACE"
+        case .verbose: return "VERBOSE"
+        case .debug: return "DEBUG"
+        case .info: return "INFO"
+        case .warning: return "WARN"
+        case .error: return "ERROR"
+        case .critical: return "CRITICAL"
         }
     }
 }
@@ -34,16 +34,16 @@ public enum LogLevel: Int, Comparable, Sendable {
 /// and buffered collection (for JSON output mode) to avoid interfering with structured output.
 final class Logger: @unchecked Sendable {
     static let shared = Logger()
-    private nonisolated(unsafe) var debugLogs: [String] = []
-    private nonisolated(unsafe) var isJsonOutputMode = false
-    private nonisolated(unsafe) var verboseMode = false
+    private var debugLogs: [String] = []
+    private var isJsonOutputMode = false
+    private var verboseMode = false
     private let defaultMinimumLogLevel: LogLevel
-    private nonisolated(unsafe) var minimumLogLevel: LogLevel
+    private var minimumLogLevel: LogLevel
     private let queue = DispatchQueue(label: "logger.queue", attributes: .concurrent)
     private let iso8601Formatter: ISO8601DateFormatter
 
     // Performance tracking
-    private nonisolated(unsafe) var performanceTimers: [String: Date] = [:]
+    private var performanceTimers: [String: Date] = [:]
 
     private init() {
         self.iso8601Formatter = ISO8601DateFormatter()
@@ -297,14 +297,14 @@ public enum CLIInstrumentation {
 extension LogLevel {
     static func parse(raw: String) -> LogLevel? {
         switch raw.lowercased() {
-        case "trace": .trace
-        case "verbose": .verbose
-        case "debug": .debug
-        case "info": .info
-        case "warning", "warn": .warning
-        case "error": .error
-        case "critical": .critical
-        default: nil
+        case "trace": return .trace
+        case "verbose": return .verbose
+        case "debug": return .debug
+        case "info": return .info
+        case "warning", "warn": return .warning
+        case "error": return .error
+        case "critical": return .critical
+        default: return nil
         }
     }
 }

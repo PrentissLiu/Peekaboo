@@ -9,6 +9,7 @@ import PeekabooCore
 
 /// Entry point for Model Context Protocol related subcommands.
 @MainActor
+@available(macOS 13.3, *)
 struct MCPCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "mcp",

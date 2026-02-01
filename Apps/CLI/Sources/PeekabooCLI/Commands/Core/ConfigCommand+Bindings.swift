@@ -3,6 +3,7 @@ import Commander
 @available(macOS 13.3, *)
 extension ConfigCommand.InitCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.InitCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.force = values.flag("force")
@@ -15,6 +16,7 @@ extension ConfigCommand.InitCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.ShowCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.ShowCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.effective = values.flag("effective")
@@ -27,6 +29,7 @@ extension ConfigCommand.ShowCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.EditCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.EditCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.editor = values.singleOption("editor")
@@ -37,6 +40,7 @@ extension ConfigCommand.EditCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.ValidateCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.ValidateCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values
@@ -46,6 +50,7 @@ extension ConfigCommand.ValidateCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.AddCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.AddCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.provider = try values.decodePositional(0, label: "provider")
@@ -59,6 +64,7 @@ extension ConfigCommand.AddCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.LoginCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.LoginCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.provider = try values.decodePositional(0, label: "provider")
@@ -72,6 +78,7 @@ extension ConfigCommand.LoginCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.SetCredentialCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.SetCredentialCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.key = try values.decodePositional(0, label: "key")
@@ -82,6 +89,7 @@ extension ConfigCommand.SetCredentialCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.AddProviderCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.AddProviderCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.providerId = try values.decodePositional(0, label: "providerId")
@@ -99,6 +107,7 @@ extension ConfigCommand.AddProviderCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.ListProvidersCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.ListProvidersCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values
@@ -108,6 +117,7 @@ extension ConfigCommand.ListProvidersCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.TestProviderCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.TestProviderCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.providerId = try values.decodePositional(0, label: "providerId")
@@ -117,6 +127,7 @@ extension ConfigCommand.TestProviderCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.RemoveProviderCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.RemoveProviderCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.providerId = try values.decodePositional(0, label: "providerId")
@@ -128,6 +139,7 @@ extension ConfigCommand.RemoveProviderCommand: CommanderBindableCommand {
 @available(macOS 13.3, *)
 extension ConfigCommand.ModelsProviderCommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand.ModelsProviderCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.providerId = try values.decodePositional(0, label: "providerId")

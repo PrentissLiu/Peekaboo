@@ -3,6 +3,7 @@ import Foundation
 import PeekabooCore
 
 /// CLI-facing wrapper that maps command-line flags to core focus options.
+@available(macOS 13.3, *)
 struct FocusCommandOptions: CommanderParsable, FocusOptionsProtocol {
     @Flag(name: .long, help: "Disable automatic focus before interaction (not recommended)")
     var noAutoFocus = false

@@ -7,8 +7,9 @@ import PeekabooFoundation
 
 /// Command for interacting with macOS menu bar items (status items).
 @MainActor
+@available(macOS 13.3, *)
 struct MenuBarCommand: ParsableCommand, OutputFormattable {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "menubar",
@@ -331,9 +332,11 @@ private struct JSONErrorOutput: Codable {
     let executionTime: TimeInterval
 }
 
+@available(macOS 13.3, *)
 extension MenuBarCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension MenuBarCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.action = try values.decodePositional(0, label: "action")

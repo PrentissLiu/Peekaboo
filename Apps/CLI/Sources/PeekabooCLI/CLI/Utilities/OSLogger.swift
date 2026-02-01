@@ -3,6 +3,7 @@ import os
 
 /// OS Logger instance for CLI-specific logging using the unified logging system
 /// This complements the custom Logger class used for CLI output formatting
+@available(macOS 13.3, *)
 extension os.Logger {
     /// Logger for CLI-specific operations
     static let cli = os.Logger(subsystem: "boo.peekaboo.cli", category: "CLI")

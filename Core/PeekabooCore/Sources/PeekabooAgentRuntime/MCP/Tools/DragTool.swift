@@ -5,6 +5,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for performing drag and drop operations between UI elements or coordinates
+@available(macOS 13.3, *)
 public struct DragTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "DragTool")
     private let context: MCPToolContext
@@ -141,11 +142,13 @@ public struct DragTool: MCPTool {
                 throw CoordinateParseError(message: "No active snapshot. Run 'see' command first to capture UI state.")
             }
             if let element = await snapshot.getElement(byId: query) {
+                let appName = await snapshot.applicationName
+                let windowTitle = await snapshot.windowTitle
                 return DragPointDescription(
                     point: element.centerPoint,
                     description: "element \(query) (\(element.humanDescription))",
-                    targetApp: snapshot.applicationName,
-                    windowTitle: snapshot.windowTitle,
+                    targetApp: appName,
+                    windowTitle: windowTitle,
                     elementRole: element.summaryRole,
                     elementLabel: element.summaryLabel)
             }
@@ -163,11 +166,13 @@ public struct DragTool: MCPTool {
             }
 
             let element = matches.first { $0.isActionable } ?? matches[0]
+            let appName = await snapshot.applicationName
+            let windowTitle = await snapshot.windowTitle
             return DragPointDescription(
                 point: element.centerPoint,
                 description: element.humanDescription,
-                targetApp: snapshot.applicationName,
-                windowTitle: snapshot.windowTitle,
+                targetApp: appName,
+                windowTitle: windowTitle,
                 elementRole: element.summaryRole,
                 elementLabel: element.summaryLabel)
         }

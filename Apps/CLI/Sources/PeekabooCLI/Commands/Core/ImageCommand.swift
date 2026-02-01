@@ -7,6 +7,7 @@ import PeekabooCore
 import PeekabooFoundation
 import UniformTypeIdentifiers
 
+@available(macOS 13.3, *)
 struct ImageAnalysisData: Codable {
     let provider: String
     let model: String
@@ -19,6 +20,7 @@ private typealias CaptureFocus = PeekabooCore.CaptureFocus
 
 @MainActor
 
+@available(macOS 13.3, *)
 struct ImageCommand: ApplicationResolvable, ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Option(name: .long, help: "Target application name, bundle ID, 'PID:12345', 'menubar', or 'frontmost'")
     var app: String?
@@ -184,10 +186,12 @@ struct ImageCommand: ApplicationResolvable, ErrorHandlingCommand, OutputFormatta
 
 // MARK: - Supporting Types & Helpers
 
+@available(macOS 13.3, *)
 struct ImageCaptureResult: Codable {
     let files: [SavedFile]
 }
 
+@available(macOS 13.3, *)
 struct ImageAnalyzeResult: Codable {
     let files: [SavedFile]
     let analysis: ImageAnalysisData
@@ -195,6 +199,7 @@ struct ImageAnalyzeResult: Codable {
 
 // MARK: - Capture Helpers
 
+@available(macOS 13.3, *)
 extension ImageCommand {
     private func determineMode() -> CaptureMode {
         if let mode {
@@ -627,24 +632,26 @@ extension ImageCommand {
 
 // MARK: - Format Helpers
 
+@available(macOS 13.3, *)
 extension ImageFormat {
     fileprivate var fileExtension: String {
         switch self {
-        case .png: "png"
-        case .jpg: "jpg"
+        case .png: return "png"
+        case .jpg: return "jpg"
         }
     }
 
     fileprivate var mimeType: String {
         switch self {
-        case .png: "image/png"
-        case .jpg: "image/jpeg"
+        case .png: return "image/png"
+        case .jpg: return "image/jpeg"
         }
     }
 }
 
 // MARK: - Capture Bridge
 
+@available(macOS 13.3, *)
 private enum ImageCaptureBridge {
     static func captureScreen(
         services: any PeekabooServiceProviding,
@@ -718,8 +725,9 @@ private enum ImageCaptureBridge {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ImageCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "image",
@@ -730,9 +738,11 @@ extension ImageCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ImageCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ImageCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")

@@ -208,7 +208,7 @@ public final class TypeService {
             let description = element.attributes["description"]?.lowercased()
             let placeholder = element.attributes["placeholder"]?.lowercased()
 
-            let candidates = [label, value, identifier, description, placeholder].compactMap(\.self)
+            let candidates = [label, value, identifier, description, placeholder].compactMap { $0 }
             guard candidates.contains(where: { $0.contains(queryLower) }) else { continue }
 
             var score = 0
@@ -378,9 +378,9 @@ extension TypingCadence {
     fileprivate var logDescription: String {
         switch self {
         case let .fixed(milliseconds):
-            "fixed(\(milliseconds)ms)"
+            return "fixed(\(milliseconds)ms)"
         case let .human(wordsPerMinute):
-            "human(\(wordsPerMinute) WPM)"
+            return "human(\(wordsPerMinute) WPM)"
         }
     }
 }

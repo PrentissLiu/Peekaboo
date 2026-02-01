@@ -3,6 +3,7 @@ import Foundation
 import PeekabooCore
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     private func captureMenuBar() async throws -> CaptureResult {
         let rect = try self.menuBarRect()

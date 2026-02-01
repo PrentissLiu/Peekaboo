@@ -126,19 +126,32 @@ extension ElementInfo {
     /// Returns a human-readable type description
     public var typeDescription: String {
         switch self.role {
-        case "AXTextField": "text field"
-        case "AXTextArea": "text area"
-        case "AXSecureTextField": "password field"
-        case "AXSearchField": "search field"
-        case "AXComboBox": "combo box"
-        case "AXButton": "button"
-        case "AXMenuButton": "menu button"
-        case "AXPopUpButton": "popup button"
-        case "AXWebArea": "web content"
-        case "AXGroup": "group"
-        case "AXStaticText": "static text"
-        case "AXLink": "link"
-        default: self.role.replacingOccurrences(of: "AX", with: "").lowercased()
+        case "AXTextField":
+            return "text field"
+        case "AXTextArea":
+            return "text area"
+        case "AXSecureTextField":
+            return "password field"
+        case "AXSearchField":
+            return "search field"
+        case "AXComboBox":
+            return "combo box"
+        case "AXButton":
+            return "button"
+        case "AXMenuButton":
+            return "menu button"
+        case "AXPopUpButton":
+            return "popup button"
+        case "AXWebArea":
+            return "web content"
+        case "AXGroup":
+            return "group"
+        case "AXStaticText":
+            return "static text"
+        case "AXLink":
+            return "link"
+        default:
+            return self.role.replacingOccurrences(of: "AX", with: "").lowercased()
         }
     }
 }

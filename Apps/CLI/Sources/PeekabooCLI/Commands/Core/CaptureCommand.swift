@@ -10,8 +10,9 @@ typealias LiveCaptureFocus = PeekabooCore.CaptureFocus
 typealias LiveCaptureSessionResult = PeekabooCore.CaptureSessionResult
 
 @MainActor
+@available(macOS 13.3, *)
 struct CaptureCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "capture",
@@ -26,6 +27,7 @@ struct CaptureCommand: ParsableCommand {
 // MARK: Live capture
 
 @MainActor
+@available(macOS 13.3, *)
 struct CaptureLiveCommand: ApplicationResolvable, ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     // Targeting
     @Option(name: .long, help: "Target application name, bundle ID, or 'PID:12345'") var app: String?
@@ -348,8 +350,9 @@ struct CaptureLiveCommand: ApplicationResolvable, ErrorHandlingCommand, OutputFo
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureLiveCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "live",
@@ -360,9 +363,11 @@ extension CaptureLiveCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureLiveCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension CaptureLiveCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")
@@ -396,6 +401,7 @@ extension CaptureLiveCommand: CommanderBindableCommand {
 // MARK: Video capture
 
 @MainActor
+@available(macOS 13.3, *)
 struct CaptureVideoCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Input video file") var input: String
     @Option(name: .long, help: "Sample FPS (default 2). Mutually exclusive with --every-ms") var sampleFps: Double?
@@ -543,8 +549,9 @@ struct CaptureVideoCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOpti
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureVideoCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "video",
@@ -555,9 +562,11 @@ extension CaptureVideoCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureVideoCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension CaptureVideoCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.input = try values.requiredPositional(0, label: "input")
@@ -580,8 +589,9 @@ extension CaptureVideoCommand: CommanderBindableCommand {
 // MARK: Hidden alias
 
 @MainActor
+@available(macOS 13.3, *)
 struct CaptureWatchAlias: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "watch", abstract: "Alias for capture live", version: "1.0.0")
         }
@@ -590,13 +600,17 @@ struct CaptureWatchAlias: ParsableCommand {
     private var live = CaptureLiveCommand()
 
     mutating func run(using runtime: CommandRuntime) async throws {
-        try await self.live.run(using: runtime)
+        var command = self.live
+        try await command.run(using: runtime)
+        self.live = command
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureWatchAlias: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension CaptureWatchAlias: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         try self.live.applyCommanderValues(values)
@@ -604,4 +618,5 @@ extension CaptureWatchAlias: CommanderBindableCommand {
 }
 
 // Back-compat alias for tests/agents
+@available(macOS 13.3, *)
 typealias WatchCommand = CaptureLiveCommand

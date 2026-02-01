@@ -7,6 +7,7 @@ import Tachikoma
 import TachikomaMCP
 
 /// MCP tool for analyzing images with AI
+@available(macOS 13.3, *)
 public struct AnalyzeTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "AnalyzeTool")
 

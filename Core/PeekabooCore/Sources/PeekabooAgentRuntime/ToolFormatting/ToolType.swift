@@ -87,24 +87,24 @@ public enum ToolType: String, CaseIterable, Sendable {
     var category: ToolCategory {
         switch self {
         case .see, .screenshot, .windowCapture, .analyze:
-            .vision
+            return .vision
         case .click, .type, .scroll, .hotkey, .drag, .move, .swipe, .press:
-            .ui
+            return .ui
         case .launchApp, .listApps, .quitApp, .focusApp, .hideApp, .unhideApp, .switchApp:
-            .app
+            return .app
         case .focusWindow, .resizeWindow, .listWindows, .minimizeWindow, .maximizeWindow, .listScreens:
-            .window
+            return .window
         case .menuClick, .listMenus, .dialogClick, .dialogInput:
-            .menu
+            return .menu
         case .listDock, .dockClick, .dockLaunch:
-            .dock
+            return .dock
         case .findElement, .listElements, .focused:
-            .element
+            return .element
         case .shell, .wait, .clipboard, .copyToClipboard, .pasteFromClipboard, .listSpaces, .switchSpace,
              .moveWindowToSpace:
-            .system
+            return .system
         case .taskCompleted, .needMoreInformation, .needInfo:
-            .completion
+            return .completion
         }
     }
 
@@ -113,63 +113,63 @@ public enum ToolType: String, CaseIterable, Sendable {
         // Special cases first
         switch self {
         case .taskCompleted:
-            "\(AgentDisplayTokens.Status.success)"
+            return "\(AgentDisplayTokens.Status.success)"
         case .needMoreInformation, .needInfo:
-            "\(AgentDisplayTokens.Status.info)"
+            return "\(AgentDisplayTokens.Status.info)"
         case .wait:
-            "\(AgentDisplayTokens.Status.time)"
+            return "\(AgentDisplayTokens.Status.time)"
         case .shell:
-            "[sh]"
+            return "[sh]"
         case .scroll:
-            "[scrl]"
+            return "[scrl]"
         case .type, .hotkey, .press:
-            "[type]"
+            return "[type]"
         case .click, .dialogClick:
-            "[tap]"
+            return "[tap]"
         default:
             // Use category icon
-            self.category.icon
+            return self.category.icon
         }
     }
 
     /// Human-readable display name for the tool
     public var displayName: String {
         switch self {
-        case .launchApp: "Launch Application"
-        case .listApps: "List Applications"
-        case .quitApp: "Quit Application"
-        case .focusApp: "Focus Application"
-        case .hideApp: "Hide Application"
-        case .unhideApp: "Show Application"
-        case .switchApp: "Switch Application"
-        case .focusWindow: "Focus Window"
-        case .resizeWindow: "Resize Window"
-        case .listWindows: "List Windows"
-        case .minimizeWindow: "Minimize Window"
-        case .maximizeWindow: "Maximize Window"
-        case .listScreens: "List Screens"
-        case .menuClick: "Click Menu"
-        case .listMenus: "List Menus"
-        case .dialogClick: "Click Dialog"
-        case .dialogInput: "Enter Dialog Input"
-        case .listDock: "List Dock Items"
-        case .dockClick: "Click Dock Item"
-        case .dockLaunch: "Launch from Dock"
-        case .findElement: "Find Element"
-        case .listElements: "List Elements"
-        case .windowCapture: "Capture Window"
-        case .taskCompleted: "Task Completed"
-        case .needMoreInformation: "Need More Information"
-        case .needInfo: "Need Information"
-        case .clipboard: "Clipboard"
-        case .copyToClipboard: "Copy to Clipboard"
-        case .pasteFromClipboard: "Paste from Clipboard"
-        case .listSpaces: "List Spaces"
-        case .switchSpace: "Switch Space"
-        case .moveWindowToSpace: "Move Window to Space"
+        case .launchApp: return "Launch Application"
+        case .listApps: return "List Applications"
+        case .quitApp: return "Quit Application"
+        case .focusApp: return "Focus Application"
+        case .hideApp: return "Hide Application"
+        case .unhideApp: return "Show Application"
+        case .switchApp: return "Switch Application"
+        case .focusWindow: return "Focus Window"
+        case .resizeWindow: return "Resize Window"
+        case .listWindows: return "List Windows"
+        case .minimizeWindow: return "Minimize Window"
+        case .maximizeWindow: return "Maximize Window"
+        case .listScreens: return "List Screens"
+        case .menuClick: return "Click Menu"
+        case .listMenus: return "List Menus"
+        case .dialogClick: return "Click Dialog"
+        case .dialogInput: return "Enter Dialog Input"
+        case .listDock: return "List Dock Items"
+        case .dockClick: return "Click Dock Item"
+        case .dockLaunch: return "Launch from Dock"
+        case .findElement: return "Find Element"
+        case .listElements: return "List Elements"
+        case .windowCapture: return "Capture Window"
+        case .taskCompleted: return "Task Completed"
+        case .needMoreInformation: return "Need More Information"
+        case .needInfo: return "Need Information"
+        case .clipboard: return "Clipboard"
+        case .copyToClipboard: return "Copy to Clipboard"
+        case .pasteFromClipboard: return "Paste from Clipboard"
+        case .listSpaces: return "List Spaces"
+        case .switchSpace: return "Switch Space"
+        case .moveWindowToSpace: return "Move Window to Space"
         default:
             // Default: capitalize and replace underscores
-            rawValue
+            return rawValue
                 .split(separator: "_")
                 .map(\.capitalized)
                 .joined(separator: " ")
@@ -180,9 +180,9 @@ public enum ToolType: String, CaseIterable, Sendable {
     var isCommunicationTool: Bool {
         switch self {
         case .taskCompleted, .needMoreInformation, .needInfo:
-            true
+            return true
         default:
-            false
+            return false
         }
     }
 

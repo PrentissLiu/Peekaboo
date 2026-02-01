@@ -3,6 +3,7 @@
 //  PeekabooCLI
 //
 
+@available(macOS 13.3, *)
 enum AgentMessages {
     enum Chat {
         static let jsonDisabled = "Interactive chat is not available while --json output is enabled."

@@ -108,7 +108,7 @@ public enum VerifiableActionType: String, Sendable, Hashable, CaseIterable {
     public var isMutating: Bool {
         switch self {
         case .click, .type, .scroll, .hotkey, .drag, .launchApp, .menu, .dialog:
-            true
+            return true
         }
     }
 }

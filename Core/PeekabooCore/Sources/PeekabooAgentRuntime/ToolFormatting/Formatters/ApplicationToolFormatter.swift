@@ -10,17 +10,17 @@ public class ApplicationToolFormatter: BaseToolFormatter {
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .listApps:
-            self.formatListAppsResult(result)
+            return self.formatListAppsResult(result)
         case .launchApp:
-            self.formatLaunchAppResult(result)
+            return self.formatLaunchAppResult(result)
         case .focusWindow:
-            self.formatFocusWindowResult(result)
+            return self.formatFocusWindowResult(result)
         case .listWindows:
-            self.formatListWindowsResult(result)
+            return self.formatListWindowsResult(result)
         case .resizeWindow:
-            self.formatResizeWindowResult(result)
+            return self.formatResizeWindowResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 

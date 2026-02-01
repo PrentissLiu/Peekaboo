@@ -34,6 +34,7 @@ extension PasteCommand: CommanderSignatureProviding {
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 extension PasteCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.text = values.positional.first

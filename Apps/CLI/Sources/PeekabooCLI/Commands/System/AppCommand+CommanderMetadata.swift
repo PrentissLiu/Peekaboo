@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension AppCommand.LaunchSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -39,6 +40,7 @@ extension AppCommand.LaunchSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.QuitSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -75,6 +77,7 @@ extension AppCommand.QuitSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.HideSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -94,6 +97,7 @@ extension AppCommand.HideSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.UnhideSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -120,6 +124,7 @@ extension AppCommand.UnhideSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.SwitchSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -146,6 +151,7 @@ extension AppCommand.SwitchSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.ListSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -165,6 +171,7 @@ extension AppCommand.ListSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.RelaunchSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

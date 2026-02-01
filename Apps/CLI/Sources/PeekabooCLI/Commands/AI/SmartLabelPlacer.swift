@@ -13,9 +13,12 @@ protocol SmartLabelPlacerTextDetecting: AnyObject {
     func analyzeRegion(_ rect: NSRect, in image: NSImage) -> AcceleratedTextDetector.EdgeDensityResult
 }
 
+@available(macOS 13.3, *)
 extension AcceleratedTextDetector: SmartLabelPlacerTextDetecting {}
 
 /// Handles intelligent label placement for UI element annotations
+@MainActor
+@available(macOS 13.3, *)
 final class SmartLabelPlacer {
     static let defaultScoreRegionPadding: CGFloat = 6
 
@@ -563,6 +566,7 @@ final class SmartLabelPlacer {
     }
 }
 
+@available(macOS 13.3, *)
 extension SmartLabelPlacer {
     /// Returns a rect clamped to the provided bounds. If there is no overlap,
     /// it returns the original rect to avoid zero-sized inputs.
@@ -577,6 +581,7 @@ extension SmartLabelPlacer {
 
 // MARK: - Debug Visualization
 
+@available(macOS 13.3, *)
 extension SmartLabelPlacer {
     /// Creates a debug image showing edge detection results
     func createDebugVisualization(for rect: NSRect) -> NSImage? {

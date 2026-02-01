@@ -10,7 +10,7 @@ public enum FormattingUtilities {
     /// Format keyboard shortcut with proper symbols
     public static func formatKeyboardShortcut(_ keys: String) -> String {
         // Format keyboard shortcut with proper symbols
-        keys.replacingOccurrences(of: "cmd", with: "⌘")
+        return keys.replacingOccurrences(of: "cmd", with: "⌘")
             .replacingOccurrences(of: "command", with: "⌘")
             .replacingOccurrences(of: "shift", with: "⇧")
             .replacingOccurrences(of: "option", with: "⌥")
@@ -45,16 +45,16 @@ public enum FormattingUtilities {
     /// Format a file path to show only the filename
     public static func filename(from path: String) -> String {
         // Format a file path to show only the filename
-        (path as NSString).lastPathComponent
+        return (path as NSString).lastPathComponent
     }
 
     /// Format plural text
     public static func pluralize(_ count: Int, singular: String, plural: String? = nil) -> String {
         // Format plural text
         if count == 1 {
-            "\(count) \(singular)"
+            return "\(count) \(singular)"
         } else {
-            "\(count) \(plural ?? singular + "s")"
+            return "\(count) \(plural ?? singular + "s")"
         }
     }
 

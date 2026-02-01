@@ -10,6 +10,7 @@ import PeekabooAutomation
 #endif
 
 /// MCP tool for moving the mouse cursor
+@available(macOS 13.3, *)
 public struct MoveTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "MoveTool")
     private let context: MCPToolContext
@@ -212,11 +213,13 @@ public struct MoveTool: MCPTool {
             let location = CGPoint(x: element.frame.midX, y: element.frame.midY)
             let label = element.title ?? element.label ?? "untitled"
             let summary = "element \(elementId) (\(element.role): \(label))"
+            let appName = await snapshot.applicationName
+            let windowTitle = await snapshot.windowTitle
             return ResolvedMoveTarget(
                 location: location,
                 description: summary,
-                targetApp: snapshot.applicationName,
-                windowTitle: snapshot.windowTitle,
+                targetApp: appName,
+                windowTitle: windowTitle,
                 elementRole: element.summaryRole,
                 elementLabel: element.summaryLabel)
         }

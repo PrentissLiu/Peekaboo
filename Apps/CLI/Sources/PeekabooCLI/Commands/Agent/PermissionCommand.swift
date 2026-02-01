@@ -6,6 +6,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 /// Manage and request system permissions
+@available(macOS 13.3, *)
 struct PermissionCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "permission",
@@ -32,11 +33,12 @@ struct PermissionCommand: ParsableCommand {
     )
 }
 
+@available(macOS 13.3, *)
 extension PermissionCommand {
     // MARK: - Status Subcommand
 
     struct StatusSubcommand: OutputFormattable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "status",
@@ -114,7 +116,7 @@ extension PermissionCommand {
     // MARK: - Request Screen Recording Subcommand
 
     struct RequestScreenRecordingSubcommand: OutputFormattable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "request-screen-recording",
@@ -232,7 +234,7 @@ extension PermissionCommand {
     // MARK: - Request Accessibility Subcommand
 
     struct RequestAccessibilitySubcommand: OutputFormattable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "request-accessibility",
@@ -340,14 +342,20 @@ private struct AgentPermissionActionResult: Codable {
     let granted: Bool?
 }
 
+@available(macOS 13.3, *)
 extension PermissionCommand.StatusSubcommand: ParsableCommand {}
 
+@available(macOS 13.3, *)
 extension PermissionCommand.StatusSubcommand: AsyncRuntimeCommand {}
 
+@available(macOS 13.3, *)
 extension PermissionCommand.RequestScreenRecordingSubcommand: ParsableCommand {}
 
+@available(macOS 13.3, *)
 extension PermissionCommand.RequestScreenRecordingSubcommand: AsyncRuntimeCommand {}
 
+@available(macOS 13.3, *)
 extension PermissionCommand.RequestAccessibilitySubcommand: ParsableCommand {}
 
+@available(macOS 13.3, *)
 extension PermissionCommand.RequestAccessibilitySubcommand: AsyncRuntimeCommand {}

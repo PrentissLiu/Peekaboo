@@ -62,13 +62,13 @@ public enum ClipboardServiceError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .empty:
-            "Clipboard is empty."
+            return "Clipboard is empty."
         case let .sizeExceeded(current, limit):
-            "Clipboard write blocked: size \(current) bytes exceeds \(limit) bytes. Use allowLarge to override."
+            return "Clipboard write blocked: size \(current) bytes exceeds \(limit) bytes. Use allowLarge to override."
         case let .slotNotFound(slot):
-            "Clipboard slot '\(slot)' not found."
+            return "Clipboard slot '\(slot)' not found."
         case let .writeFailed(reason):
-            "Failed to write to clipboard: \(reason)"
+            return "Failed to write to clipboard: \(reason)"
         }
     }
 }

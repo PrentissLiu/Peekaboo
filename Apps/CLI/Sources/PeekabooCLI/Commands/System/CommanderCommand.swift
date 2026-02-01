@@ -4,6 +4,7 @@ import PeekabooFoundation
 
 @MainActor
 
+@available(macOS 13.3, *)
 struct CommanderCommand: ParsableCommand {
     @Flag(names: [.long, .customShort("v", allowingJoined: false)], help: "Enable verbose logging for diagnostics")
     var verbose = false
@@ -29,11 +30,13 @@ struct CommanderCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 struct CommanderDiagnostics: Codable {
     let commands: [CommanderCommandSummary]
 }
 
 @MainActor
+@available(macOS 13.3, *)
 struct CommanderDiagnosticsReporter {
     let runtime: CommandRuntime
 
@@ -59,6 +62,7 @@ struct CommanderDiagnosticsReporter {
     }
 }
 
+@available(macOS 13.3, *)
 extension JSONEncoder {
     fileprivate static var pretty: JSONEncoder {
         let encoder = JSONEncoder()
@@ -67,6 +71,7 @@ extension JSONEncoder {
     }
 }
 
+@available(macOS 13.3, *)
 extension CommanderCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.verbose = values.flag("verbose")

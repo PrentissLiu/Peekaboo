@@ -239,41 +239,41 @@ extension ElementDetectionService {
     private func mapRoleToElementType(_ role: String) -> ElementType {
         switch role.lowercased() {
         case "axbutton", "axpopupbutton":
-            .button
+            return .button
         case _ where Self.textFieldRoles.contains(role.lowercased()):
-            .textField
+            return .textField
         case "axlink", "axweblink":
-            .link
+            return .link
         case "aximage":
-            .image
+            return .image
         case "axstatictext", "axtext":
-            .other // text not in protocol
+            return .other // text not in protocol
         case "axcheckbox":
-            .checkbox
+            return .checkbox
         case "axradiobutton":
-            .checkbox // Use checkbox for radio buttons
+            return .checkbox // Use checkbox for radio buttons
         case "axcombobox":
-            .other // Not in protocol
+            return .other // Not in protocol
         case "axslider":
-            .slider
+            return .slider
         case "axmenu":
-            .menu
+            return .menu
         case "axmenuitem":
-            .other // menuItem not in protocol
+            return .other // menuItem not in protocol
         case "axtab":
-            .other // Not in protocol
+            return .other // Not in protocol
         case "axtable":
-            .other // Not in protocol
+            return .other // Not in protocol
         case "axlist":
-            .other // Not in protocol
+            return .other // Not in protocol
         case "axgroup":
-            .group
+            return .group
         case "axtoolbar":
-            .other // Not in protocol
+            return .other // Not in protocol
         case "axwindow":
-            .other // Not in protocol
+            return .other // Not in protocol
         default:
-            .other
+            return .other
         }
     }
 

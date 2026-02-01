@@ -4,6 +4,7 @@ import PeekabooCore
 import TachikomaMCP
 
 @MainActor
+@available(macOS 13.3, *)
 struct ToolsCommand: OutputFormattable, RuntimeOptionsConfigurable {
     private static let abstractText = "List available tools with filtering and display options"
     private static let descriptionText = "Tools command for listing and filtering available tools"
@@ -145,10 +146,13 @@ struct ToolsCommand: OutputFormattable, RuntimeOptionsConfigurable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ToolsCommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension ToolsCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ToolsCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.noSort = values.flag("noSort")

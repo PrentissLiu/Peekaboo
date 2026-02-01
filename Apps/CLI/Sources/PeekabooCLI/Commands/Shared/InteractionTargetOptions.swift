@@ -7,6 +7,7 @@ import PeekabooFoundation
 /// Shared targeting options for interaction commands.
 ///
 /// These options are always optional. When you provide a window selector, an app selector must be present.
+@available(macOS 13.3, *)
 struct InteractionTargetOptions: CommanderParsable, ApplicationResolvable {
     @Option(name: .long, help: "Target application name, bundle ID, or 'PID:12345'")
     var app: String?

@@ -3,6 +3,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 enum SnapshotValidation {
     static func requireDetectionResult(
         snapshotId: String,

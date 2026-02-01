@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension ListSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -14,6 +15,7 @@ extension ListSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension SwitchSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -28,6 +30,7 @@ extension SwitchSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension MoveWindowSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

@@ -4,6 +4,7 @@ import PeekabooCore
 
 /// Check Peekaboo permissions.
 @MainActor
+@available(macOS 13.3, *)
 struct PermissionsCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "permissions",
@@ -20,6 +21,7 @@ struct PermissionsCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension PermissionsCommand {
     @MainActor
     struct StatusSubcommand: OutputFormattable, RuntimeOptionsConfigurable {
@@ -100,8 +102,9 @@ extension PermissionsCommand {
 // MARK: - Subcommand Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension PermissionsCommand.StatusSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "status",
@@ -111,9 +114,11 @@ extension PermissionsCommand.StatusSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension PermissionsCommand.StatusSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension PermissionsCommand.StatusSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.noRemote = values.flag("no-remote")
@@ -122,8 +127,9 @@ extension PermissionsCommand.StatusSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension PermissionsCommand.GrantSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "grant",
@@ -133,9 +139,11 @@ extension PermissionsCommand.GrantSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension PermissionsCommand.GrantSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension PermissionsCommand.GrantSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values

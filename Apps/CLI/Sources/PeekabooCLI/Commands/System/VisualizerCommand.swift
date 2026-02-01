@@ -7,8 +7,9 @@ import PeekabooFoundation
 import PeekabooVisualizer
 
 @MainActor
+@available(macOS 13.3, *)
 struct VisualizerCommand: RuntimeOptionsConfigurable, OutputFormattable, ErrorHandlingCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "visualizer",
@@ -204,4 +205,5 @@ private struct VisualizerSmokeSequence {
     }
 }
 
+@available(macOS 13.3, *)
 extension VisualizerCommand: AsyncRuntimeCommand {}

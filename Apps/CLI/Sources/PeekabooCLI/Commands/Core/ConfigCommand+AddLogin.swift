@@ -4,6 +4,7 @@ import Tachikoma
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand {
     struct AddCommand: ConfigRuntimeCommand {
         static let commandDescription = CommandDescription(

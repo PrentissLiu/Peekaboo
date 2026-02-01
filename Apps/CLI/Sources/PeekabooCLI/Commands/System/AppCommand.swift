@@ -7,6 +7,7 @@ import PeekabooFoundation
 
 /// Control macOS applications
 @MainActor
+@available(macOS 13.3, *)
 struct AppCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "app",
@@ -917,8 +918,10 @@ struct AppCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.LaunchSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.LaunchSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.decodeOptionalPositional(0, label: "app")
@@ -929,10 +932,12 @@ extension AppCommand.LaunchSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.QuitSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable,
     ApplicationResolvable,
     ApplicationResolver {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.QuitSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")
@@ -943,9 +948,11 @@ extension AppCommand.QuitSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.HideSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable,
 ApplicationResolvablePositional, ApplicationResolver {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.HideSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.requireOption("app", as: String.self)
@@ -953,9 +960,11 @@ extension AppCommand.HideSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.UnhideSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable,
 ApplicationResolvablePositional, ApplicationResolver {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.UnhideSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.requireOption("app", as: String.self)
@@ -964,9 +973,11 @@ extension AppCommand.UnhideSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.SwitchSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable,
 ApplicationResolver {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.SwitchSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.to = values.singleOption("to")
@@ -975,8 +986,10 @@ extension AppCommand.SwitchSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.ListSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.ListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.includeHidden = values.flag("includeHidden")
@@ -984,9 +997,11 @@ extension AppCommand.ListSubcommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension AppCommand.RelaunchSubcommand: AsyncRuntimeCommand, ErrorHandlingCommand, OutputFormattable,
 ApplicationResolvablePositional, ApplicationResolver {}
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand.RelaunchSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.decodePositional(0, label: "app")

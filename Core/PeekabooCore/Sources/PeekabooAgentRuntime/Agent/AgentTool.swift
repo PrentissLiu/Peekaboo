@@ -56,28 +56,28 @@ public enum LegacyAgentTool: String, CaseIterable, Sendable {
     /// Get a human-readable display name
     public var displayName: String {
         switch self {
-        case .see: "See"
-        case .screenshot: "Screenshot"
-        case .windowCapture: "Window Capture"
-        case .click: "Click"
-        case .type: "Type"
-        case .scroll: "Scroll"
-        case .press: "Press"
-        case .hotkey: "Hotkey"
-        case .listSpaces: "List Spaces"
-        case .listScreens: "List Screens"
-        case .switchSpace: "Switch Space"
-        case .moveWindowToSpace: "Move Window to Space"
-        case .listApps: "List Apps"
-        case .launchApp: "Launch App"
-        case .menuClick: "Menu Click"
-        case .listMenus: "List Menus"
-        case .dialogClick: "Dialog Click"
-        case .dialogInput: "Dialog Input"
-        case .dockClick: "Dock Click"
-        case .listDock: "List Dock"
-        case .shell: "Shell"
-        case .wait: "Wait"
+        case .see: return "See"
+        case .screenshot: return "Screenshot"
+        case .windowCapture: return "Window Capture"
+        case .click: return "Click"
+        case .type: return "Type"
+        case .scroll: return "Scroll"
+        case .press: return "Press"
+        case .hotkey: return "Hotkey"
+        case .listSpaces: return "List Spaces"
+        case .listScreens: return "List Screens"
+        case .switchSpace: return "Switch Space"
+        case .moveWindowToSpace: return "Move Window to Space"
+        case .listApps: return "List Apps"
+        case .launchApp: return "Launch App"
+        case .menuClick: return "Menu Click"
+        case .listMenus: return "List Menus"
+        case .dialogClick: return "Dialog Click"
+        case .dialogInput: return "Dialog Input"
+        case .dockClick: return "Dock Click"
+        case .listDock: return "List Dock"
+        case .shell: return "Shell"
+        case .wait: return "Wait"
         }
     }
 
@@ -85,21 +85,21 @@ public enum LegacyAgentTool: String, CaseIterable, Sendable {
     public var category: ToolCategory {
         switch self {
         case .see, .screenshot, .windowCapture:
-            .vision
+            return .vision
         case .click, .type, .scroll, .press, .hotkey:
-            .automation
+            return .automation
         case .listSpaces, .listScreens, .switchSpace, .moveWindowToSpace:
-            .window
+            return .window
         case .listApps, .launchApp:
-            .app
+            return .app
         case .menuClick, .listMenus, .dialogClick, .dialogInput:
-            .menu
+            return .menu
         case .dockClick, .listDock:
-            .system
+            return .system
         case .shell:
-            .system
+            return .system
         case .wait:
-            .system
+            return .system
         }
     }
 }

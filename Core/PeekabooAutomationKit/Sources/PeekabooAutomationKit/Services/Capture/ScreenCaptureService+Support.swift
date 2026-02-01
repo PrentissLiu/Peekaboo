@@ -10,9 +10,9 @@ import Foundation
 import PeekabooFoundation
 @preconcurrency import ScreenCaptureKit
 
-extension SCShareableContent: @retroactive @unchecked Sendable {}
-extension SCDisplay: @retroactive @unchecked Sendable {}
-extension SCWindow: @retroactive @unchecked Sendable {}
+extension SCShareableContent: @unchecked Sendable {}
+extension SCDisplay: @unchecked Sendable {}
+extension SCWindow: @unchecked Sendable {}
 
 @MainActor
 @_spi(Testing) public protocol ModernScreenCaptureOperating: Sendable {
@@ -80,8 +80,10 @@ struct ScreenRecordingPermissionChecker: ScreenRecordingPermissionEvaluating {
 
     var description: String {
         switch self {
-        case .modern: "ScreenCaptureKit"
-        case .legacy: "CGWindowList"
+        case .modern:
+            return "ScreenCaptureKit"
+        case .legacy:
+            return "CGWindowList"
         }
     }
 }
@@ -111,15 +113,15 @@ struct ScreenRecordingPermissionChecker: ScreenRecordingPermissionEvaluating {
     private static func resolveValue(_ value: String) -> [ScreenCaptureAPI] {
         switch value {
         case "auto":
-            [.modern, .legacy]
+            return [.modern, .legacy]
         case "modern", "modern-only", "sckit", "sc", "screen-capture-kit", "sck":
-            [.modern]
+            return [.modern]
         case "classic", "cg", "legacy", "legacy-only", "false", "0", "no":
-            [.legacy]
+            return [.legacy]
         case "true", "1", "yes":
-            [.modern, .legacy]
+            return [.modern, .legacy]
         default:
-            [.modern, .legacy]
+            return [.modern, .legacy]
         }
     }
 

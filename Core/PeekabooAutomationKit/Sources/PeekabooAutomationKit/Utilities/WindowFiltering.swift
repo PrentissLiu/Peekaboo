@@ -17,27 +17,27 @@ public enum WindowFiltering {
         var thresholds: Thresholds {
             switch self {
             case .capture:
-                .default
+                return .default
             case .list:
-                Thresholds(minWidth: 60, minHeight: 60, minAlpha: 0.0)
+                return Thresholds(minWidth: 60, minHeight: 60, minAlpha: 0.0)
             }
         }
 
         var requireShareable: Bool {
             switch self {
             case .capture:
-                true
+                return true
             case .list:
-                false
+                return false
             }
         }
 
         var requireOnScreen: Bool {
             switch self {
             case .capture:
-                true
+                return true
             case .list:
-                false
+                return false
             }
         }
     }

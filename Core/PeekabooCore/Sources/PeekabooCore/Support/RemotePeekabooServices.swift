@@ -552,6 +552,7 @@ public final class RemoteApplicationService: ApplicationServiceProtocol {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 public final class RemotePeekabooServices: PeekabooServiceProviding {
     public let logging: any LoggingServiceProtocol
     public let screenCapture: any ScreenCaptureServiceProtocol

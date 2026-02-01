@@ -8,6 +8,7 @@ import PeekabooFoundation
 import ScreenCaptureKit
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     func captureAllScreens() async throws -> [CaptureResult] {
         var results: [CaptureResult] = []

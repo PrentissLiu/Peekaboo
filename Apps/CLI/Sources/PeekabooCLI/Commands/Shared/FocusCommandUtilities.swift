@@ -2,11 +2,13 @@ import Commander
 import CoreGraphics
 import PeekabooCore
 
+@available(macOS 13.3, *)
 enum FocusTargetRequest: Equatable, Sendable {
     case windowId(CGWindowID)
     case bestWindow(applicationName: String, windowTitle: String?)
 }
 
+@available(macOS 13.3, *)
 enum FocusTargetResolver {
     static func resolve(
         windowID: CGWindowID?,
@@ -35,6 +37,7 @@ enum FocusTargetResolver {
 }
 
 /// Ensure the target window is focused before executing a command.
+@available(macOS 13.3, *)
 func ensureFocused(
     snapshotId: String? = nil,
     windowID: CGWindowID? = nil,
@@ -63,16 +66,15 @@ func ensureFocused(
         windowTitle: windowTitle
     )
 
-    let targetWindow: CGWindowID? = {
-        switch targetRequest {
-        case let .windowId(windowID):
-            return windowID
-        case let .bestWindow(applicationName, windowTitle):
-            return try? await focusService.findBestWindow(applicationName: applicationName, windowTitle: windowTitle)
-        case nil:
-            return nil
-        }
-    }()
+    let targetWindow: CGWindowID?
+    switch targetRequest {
+    case let .windowId(windowID):
+        targetWindow = windowID
+    case let .bestWindow(applicationName, windowTitle):
+        targetWindow = try? await focusService.findBestWindow(applicationName: applicationName, windowTitle: windowTitle)
+    case nil:
+        targetWindow = nil
+    }
 
     guard let windowID = targetWindow else {
         return
@@ -123,6 +125,7 @@ func ensureFocused(
 }
 
 /// Ensure focus using shared interaction target flags (`--app/--pid/--window-title/--window-index`).
+@available(macOS 13.3, *)
 func ensureFocused(
     snapshotId: String? = nil,
     target: InteractionTargetOptions,
@@ -142,6 +145,7 @@ func ensureFocused(
 }
 
 @MainActor
+@available(macOS 13.3, *)
 final class FocusManagementActor {
     static let shared = FocusManagementActor()
 

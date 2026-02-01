@@ -5,6 +5,7 @@
 
 import Commander
 
+@available(macOS 13.3, *)
 struct CommandRegistryEntry {
     enum Category: String, Codable, CaseIterable {
         case core
@@ -19,6 +20,7 @@ struct CommandRegistryEntry {
     let category: Category
 }
 
+@available(macOS 13.3, *)
 struct CommandDefinition: Codable {
     let name: String
     let typeName: String
@@ -29,6 +31,7 @@ struct CommandDefinition: Codable {
     let subcommandCount: Int
 }
 
+@available(macOS 13.3, *)
 enum CommandRegistry {
     @MainActor
     static let entries: [CommandRegistryEntry] = [

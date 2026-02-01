@@ -322,19 +322,19 @@ public enum FocusError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case let .applicationNotRunning(name):
-            "Application '\(name)' is not running"
+            return "Application '\(name)' is not running"
         case let .noWindowsFound(name):
-            "No windows found for application '\(name)'"
+            return "No windows found for application '\(name)'"
         case let .windowNotFound(id):
-            "Window with ID \(id) not found"
+            return "Window with ID \(id) not found"
         case let .axElementNotFound(id):
-            "Could not find accessibility element for window ID \(id)"
+            return "Could not find accessibility element for window ID \(id)"
         case let .focusVerificationFailed(id):
-            "Failed to verify focus for window ID \(id)"
+            return "Failed to verify focus for window ID \(id)"
         case let .focusVerificationTimeout(id):
-            "Timeout while verifying focus for window ID \(id)"
+            return "Timeout while verifying focus for window ID \(id)"
         case .timeoutWaitingForCondition:
-            "Timeout while waiting for condition"
+            return "Timeout while waiting for condition"
         }
     }
 }

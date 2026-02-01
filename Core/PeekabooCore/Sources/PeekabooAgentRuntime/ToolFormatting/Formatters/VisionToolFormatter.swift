@@ -11,13 +11,13 @@ public class VisionToolFormatter: BaseToolFormatter {
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .see:
-            self.formatSeeResult(result)
+            return self.formatSeeResult(result)
         case .screenshot:
-            self.formatScreenshotResult(result)
+            return self.formatScreenshotResult(result)
         case .windowCapture:
-            self.formatWindowCaptureResult(result)
+            return self.formatWindowCaptureResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 

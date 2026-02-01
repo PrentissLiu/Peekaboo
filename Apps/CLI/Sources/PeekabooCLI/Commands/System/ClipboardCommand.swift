@@ -5,8 +5,9 @@ import UniformTypeIdentifiers
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct ClipboardCommand: OutputFormattable, RuntimeOptionsConfigurable {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "clipboard",
@@ -74,7 +75,10 @@ struct ClipboardCommand: OutputFormattable, RuntimeOptionsConfigurable {
     var outputLogger: Logger { self.logger }
 
     private var configuration: CommandRuntime.Configuration {
-        if let runtime { runtime.configuration } else { self.runtimeOptions.makeConfiguration() }
+        if let runtime {
+            return runtime.configuration
+        }
+        return self.runtimeOptions.makeConfiguration()
     }
 
     var jsonOutput: Bool { self.configuration.jsonOutput }
@@ -342,6 +346,7 @@ struct ClipboardCommand: OutputFormattable, RuntimeOptionsConfigurable {
     }
 }
 
+@available(macOS 13.3, *)
 struct ClipboardCommandResult: Codable {
     let action: String
     let uti: String?
@@ -352,6 +357,7 @@ struct ClipboardCommandResult: Codable {
     let verification: ClipboardVerifyResult?
 }
 
+@available(macOS 13.3, *)
 struct ClipboardVerifyResult: Codable {
     let ok: Bool
     let verifiedTypes: [String]
@@ -359,10 +365,13 @@ struct ClipboardVerifyResult: Codable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ClipboardCommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension ClipboardCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ClipboardCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.action = try values.requireOption("action", as: String.self)

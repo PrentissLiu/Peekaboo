@@ -4,6 +4,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for pausing execution
+@available(macOS 13.3, *)
 public struct SleepTool: MCPTool {
     public let name = "sleep"
     public let description = """

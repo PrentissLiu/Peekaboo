@@ -17,6 +17,7 @@ protocol RunningApplicationHandle {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension NSRunningApplication: RunningApplicationHandle {}
 
 // MARK: - Launcher abstraction
@@ -30,6 +31,7 @@ protocol ApplicationLaunching {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 enum ApplicationLaunchEnvironment {
     static var launcher: any ApplicationLaunching = NSWorkspaceApplicationLauncher()
 }
@@ -72,6 +74,7 @@ protocol ApplicationURLResolving {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 enum ApplicationURLResolverEnvironment {
     static var resolver: any ApplicationURLResolving = DefaultApplicationURLResolver()
 }

@@ -12,6 +12,7 @@ import TauTUI
 
 // Temporary session info struct until PeekabooAgentService implements session management
 // Test: Icon notifications are now working
+@available(macOS 13.3, *)
 struct AgentSessionInfo: Codable {
     let id: String
     let task: String
@@ -41,6 +42,7 @@ private func aiDebugPrint(_ message: String) {
 }
 
 /// Output modes for agent execution with progressive enhancement
+@available(macOS 13.3, *)
 enum OutputMode {
     case minimal // CI/pipes - no colors, simple text
     case compact // Basic colors and icons (legacy default)
@@ -55,6 +57,7 @@ func iconForTool(_ toolName: String) -> String {
 }
 
 /// AI Agent command that uses new Chat Completions API architecture
+@MainActor
 @available(macOS 13.3, *)
 struct AgentCommand: RuntimeOptionsConfigurable {
     static let commandDescription = CommandDescription(
@@ -173,7 +176,6 @@ struct AgentCommand: RuntimeOptionsConfigurable {
     var verbose: Bool { self.runtime?.configuration.verbose ?? self.runtimeOptions.verbose }
 }
 
-@MainActor
 private final class TerminalModeGuard {
     private let fd: Int32
     private var original = termios()
@@ -200,7 +202,6 @@ private final class TerminalModeGuard {
         self.active = false
     }
 
-    @MainActor
     deinit {
         self.restore()
     }
@@ -1039,30 +1040,32 @@ extension AgentCommand {
     private func providerDisplayName(for model: LanguageModel) -> String {
         switch model {
         case .openai:
-            "OpenAI"
+            return "OpenAI"
         case .anthropic:
-            "Anthropic"
+            return "Anthropic"
         case .google:
-            "Google"
+            return "Google"
         default:
-            "the selected provider"
+            return "the selected provider"
         }
     }
 
     private func providerEnvironmentVariable(for model: LanguageModel) -> String {
         switch model {
         case .openai:
-            "OPENAI_API_KEY"
+            return "OPENAI_API_KEY"
         case .anthropic:
-            "ANTHROPIC_API_KEY"
+            return "ANTHROPIC_API_KEY"
         case .google:
-            "GEMINI_API_KEY"
+            return "GEMINI_API_KEY"
         default:
-            "provider API key"
+            return "provider API key"
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension AgentCommand: ParsableCommand {}
 
+@available(macOS 13.3, *)
 extension AgentCommand: AsyncRuntimeCommand {}

@@ -1004,7 +1004,7 @@ enum ConfigurationValidationError: LocalizedError {
              let .invalidAPIKey(msg),
              let .invalidHeaders(msg),
              let .invalidModels(msg):
-            msg
+            return msg
         }
     }
 }

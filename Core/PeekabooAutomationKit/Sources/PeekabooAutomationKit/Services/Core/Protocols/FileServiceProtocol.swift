@@ -146,13 +146,13 @@ public enum FileServiceError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case let .snapshotNotFound(snapshotId):
-            "Snapshot '\(snapshotId)' not found"
+            return "Snapshot '\(snapshotId)' not found"
         case let .directoryNotFound(url):
-            "Directory not found: \(url.path)"
+            return "Directory not found: \(url.path)"
         case let .insufficientPermissions(url):
-            "Insufficient permissions to access: \(url.path)"
+            return "Insufficient permissions to access: \(url.path)"
         case let .fileSystemError(message):
-            "File system error: \(message)"
+            return "File system error: \(message)"
         }
     }
 }

@@ -6,13 +6,14 @@ import PeekabooFoundation
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct OpenCommand: ParsableCommand, OutputFormattable, ErrorHandlingCommand, RuntimeOptionsConfigurable {
     @MainActor
     static var launcher: any ApplicationLaunching = ApplicationLaunchEnvironment.launcher
     @MainActor
     static var resolver: any ApplicationURLResolving = ApplicationURLResolverEnvironment.resolver
 
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "open",
@@ -183,6 +184,7 @@ struct OpenCommand: ParsableCommand, OutputFormattable, ErrorHandlingCommand, Ru
     }
 }
 
+@available(macOS 13.3, *)
 struct OpenResult: Codable {
     let success: Bool
     let action: String
@@ -196,9 +198,11 @@ struct OpenResult: Codable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension OpenCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension OpenCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.target = try values.decodePositional(0, label: "target", as: String.self)

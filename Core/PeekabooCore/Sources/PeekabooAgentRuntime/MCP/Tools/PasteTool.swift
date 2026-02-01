@@ -6,6 +6,7 @@ import TachikomaMCP
 import UniformTypeIdentifiers
 
 /// MCP tool for atomic clipboard+paste+restore.
+@available(macOS 13.3, *)
 public struct PasteTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "PasteTool")
     private let context: MCPToolContext

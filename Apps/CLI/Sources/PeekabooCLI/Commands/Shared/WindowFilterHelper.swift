@@ -1,5 +1,6 @@
 import PeekabooCore
 
+@available(macOS 13.3, *)
 enum WindowFilterHelper {
     /// Shared window filtering for capture/list flows. Keeps heuristics consistent across commands.
     static func filter(

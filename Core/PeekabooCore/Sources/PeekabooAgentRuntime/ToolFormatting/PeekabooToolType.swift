@@ -59,57 +59,57 @@ public enum PeekabooToolType: String, CaseIterable, Sendable {
     /// Human-readable display name for the tool
     public var displayName: String {
         switch self {
-        case .see: "Capture Screen"
-        case .screenshot: "Take Screenshot"
-        case .windowCapture: "Capture Window"
-        case .click: "Click"
-        case .type: "Type Text"
-        case .scroll: "Scroll"
-        case .hotkey: "Press Hotkey"
-        case .press: "Press Key"
-        case .launchApp: "Launch Application"
-        case .listApps: "List Applications"
-        case .focusWindow: "Focus Window"
-        case .listWindows: "List Windows"
-        case .resizeWindow: "Resize Window"
-        case .findElement: "Find Element"
-        case .listElements: "List Elements"
-        case .focused: "Get Focused Element"
-        case .menuClick: "Click Menu"
-        case .listMenus: "List Menus"
-        case .listDock: "List Dock Items"
-        case .dockClick: "Click Dock Item"
-        case .dialogClick: "Click Dialog Button"
-        case .dialogInput: "Enter Dialog Text"
-        case .shell: "Run Shell Command"
-        case .wait: "Wait"
-        case .listSpaces: "List Spaces"
-        case .switchSpace: "Switch Space"
-        case .moveWindowToSpace: "Move Window to Space"
-        case .listScreens: "List Displays"
-        case .taskCompleted: "Task Completed"
-        case .needMoreInformation: "Need More Information"
+        case .see: return "Capture Screen"
+        case .screenshot: return "Take Screenshot"
+        case .windowCapture: return "Capture Window"
+        case .click: return "Click"
+        case .type: return "Type Text"
+        case .scroll: return "Scroll"
+        case .hotkey: return "Press Hotkey"
+        case .press: return "Press Key"
+        case .launchApp: return "Launch Application"
+        case .listApps: return "List Applications"
+        case .focusWindow: return "Focus Window"
+        case .listWindows: return "List Windows"
+        case .resizeWindow: return "Resize Window"
+        case .findElement: return "Find Element"
+        case .listElements: return "List Elements"
+        case .focused: return "Get Focused Element"
+        case .menuClick: return "Click Menu"
+        case .listMenus: return "List Menus"
+        case .listDock: return "List Dock Items"
+        case .dockClick: return "Click Dock Item"
+        case .dialogClick: return "Click Dialog Button"
+        case .dialogInput: return "Enter Dialog Text"
+        case .shell: return "Run Shell Command"
+        case .wait: return "Wait"
+        case .listSpaces: return "List Spaces"
+        case .switchSpace: return "Switch Space"
+        case .moveWindowToSpace: return "Move Window to Space"
+        case .listScreens: return "List Displays"
+        case .taskCompleted: return "Task Completed"
+        case .needMoreInformation: return "Need More Information"
         }
     }
 
     /// Icon for the tool
     public var icon: String {
         switch self {
-        case .see, .screenshot, .windowCapture: "[see]"
-        case .click, .dialogClick: "[tap]"
-        case .type, .dialogInput, .hotkey, .press: "[type]"
-        case .listApps, .launchApp: "[apps]"
-        case .listWindows, .focusWindow, .resizeWindow: "[win]"
-        case .scroll: "[scrl]"
-        case .findElement, .listElements, .focused: "🔍"
-        case .shell: "[sh]"
-        case .menuClick, .listMenus: "[menu]"
-        case .listDock, .dockClick: "[menu]"
-        case .listSpaces, .switchSpace, .moveWindowToSpace: "[win]"
-        case .listScreens: "[scrn]"
-        case .wait: "\(AgentDisplayTokens.Status.time)"
-        case .taskCompleted: "\(AgentDisplayTokens.Status.success)"
-        case .needMoreInformation: "\(AgentDisplayTokens.Status.info)"
+        case .see, .screenshot, .windowCapture: return "[see]"
+        case .click, .dialogClick: return "[tap]"
+        case .type, .dialogInput, .hotkey, .press: return "[type]"
+        case .listApps, .launchApp: return "[apps]"
+        case .listWindows, .focusWindow, .resizeWindow: return "[win]"
+        case .scroll: return "[scrl]"
+        case .findElement, .listElements, .focused: return "🔍"
+        case .shell: return "[sh]"
+        case .menuClick, .listMenus: return "[menu]"
+        case .listDock, .dockClick: return "[menu]"
+        case .listSpaces, .switchSpace, .moveWindowToSpace: return "[win]"
+        case .listScreens: return "[scrn]"
+        case .wait: return "\(AgentDisplayTokens.Status.time)"
+        case .taskCompleted: return "\(AgentDisplayTokens.Status.success)"
+        case .needMoreInformation: return "\(AgentDisplayTokens.Status.info)"
         }
     }
 
@@ -117,33 +117,35 @@ public enum PeekabooToolType: String, CaseIterable, Sendable {
     public var category: ToolCategory {
         switch self {
         case .see, .screenshot, .windowCapture:
-            .vision
+            return .vision
         case .click, .type, .scroll, .hotkey, .press:
-            .ui
+            return .ui
         case .launchApp, .listApps:
-            .app
+            return .app
         case .focusWindow, .listWindows, .resizeWindow, .listSpaces, .switchSpace, .moveWindowToSpace, .listScreens:
-            .window
+            return .window
         case .findElement, .listElements, .focused:
-            .element
+            return .element
         case .menuClick, .listMenus:
-            .menu
+            return .menu
         case .listDock, .dockClick:
-            .dock
+            return .dock
         case .dialogClick, .dialogInput:
-            .dialog
+            return .dialog
         case .shell, .wait:
-            .system
+            return .system
         case .taskCompleted, .needMoreInformation:
-            .completion
+            return .completion
         }
     }
 
     /// Whether this is a communication tool (shouldn't show output)
     public var isCommunicationTool: Bool {
         switch self {
-        case .taskCompleted, .needMoreInformation: true
-        default: false
+        case .taskCompleted, .needMoreInformation:
+            return true
+        default:
+            return false
         }
     }
 }

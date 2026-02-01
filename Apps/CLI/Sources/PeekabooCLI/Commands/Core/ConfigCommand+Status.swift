@@ -3,6 +3,7 @@ import Tachikoma
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct ProviderStatusReporter {
     private let timeoutSeconds: Double
 
@@ -42,11 +43,11 @@ struct ProviderStatusReporter {
     private func describe(source: String, validation: TKValidationResult) -> String {
         switch validation {
         case .success:
-            "ready (\(source), validated)"
+            return "ready (\(source), validated)"
         case let .failure(reason):
-            "stored (\(source), validation failed: \(reason))"
+            return "stored (\(source), validation failed: \(reason))"
         case let .timeout(seconds):
-            "stored (\(source), validation timed out after \(Int(seconds))s)"
+            return "stored (\(source), validation timed out after \(Int(seconds))s)"
         }
     }
 

@@ -5,6 +5,7 @@ import TachikomaMCP
 import UniformTypeIdentifiers
 
 /// MCP tool for reading and writing the macOS clipboard.
+@available(macOS 13.3, *)
 public struct ClipboardTool: MCPTool {
     public let name = "clipboard"
     private let context: MCPToolContext

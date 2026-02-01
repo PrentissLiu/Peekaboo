@@ -3,6 +3,8 @@ import Foundation
 
 // MARK: - Binder
 
+@MainActor
+@available(macOS 13.3, *)
 enum CommanderCLIBinder {
     static func instantiateCommand(
         type: any ParsableCommand.Type,
@@ -63,6 +65,7 @@ enum CommanderCLIBinder {
 
 // MARK: - Bindable Protocol
 
+@available(macOS 13.3, *)
 struct CommanderBindableValues {
     let positional: [String]
     let options: [String: [String]]
@@ -161,6 +164,8 @@ struct CommanderBindableValues {
     }
 }
 
+@MainActor
+@available(macOS 13.3, *)
 extension CommanderBindableValues {
     func makeWindowOptions() throws -> WindowIdentificationOptions {
         var options = WindowIdentificationOptions()
@@ -222,10 +227,12 @@ extension CommanderBindableValues {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 protocol CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws
 }
 
+@available(macOS 13.3, *)
 enum CommanderBindingError: LocalizedError, Sendable, Equatable {
     case missingArgument(label: String)
     case invalidArgument(label: String, value: String, reason: String)
@@ -233,9 +240,9 @@ enum CommanderBindingError: LocalizedError, Sendable, Equatable {
     var errorDescription: String? {
         switch self {
         case let .missingArgument(label):
-            "Missing argument: \(label)"
+            return "Missing argument: \(label)"
         case let .invalidArgument(label, value, reason):
-            "Invalid value '\(value)' for \(label): \(reason)"
+            return "Invalid value '\(value)' for \(label): \(reason)"
         }
     }
 }

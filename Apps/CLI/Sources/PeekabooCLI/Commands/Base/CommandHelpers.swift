@@ -7,6 +7,7 @@ import PeekabooFoundation
 
 // MARK: - Action Extensions
 
+@available(macOS 13.3, *)
 extension Attribute where T == String {
     static var hide: Attribute<String> { Attribute("AXHide") }
     static var unhide: Attribute<String> { Attribute("AXUnhide") }
@@ -16,6 +17,7 @@ extension Attribute where T == String {
 
 /// Async wrapper for finding applications using PeekabooCore services
 @MainActor
+@available(macOS 13.3, *)
 func findApplication(
     identifier: String,
     services: any PeekabooServiceProviding

@@ -369,7 +369,7 @@ public enum SmartCaptureError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .imageConversionFailed:
-            "Failed to convert capture result to CGImage"
+            return "Failed to convert capture result to CGImage"
         }
     }
 }

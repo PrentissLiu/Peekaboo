@@ -1,6 +1,7 @@
 import Foundation
 
 /// A text output stream that writes to a file handle
+@available(macOS 13.3, *)
 struct FileHandleTextOutputStream: TextOutputStream {
     private let fileHandle: FileHandle
 

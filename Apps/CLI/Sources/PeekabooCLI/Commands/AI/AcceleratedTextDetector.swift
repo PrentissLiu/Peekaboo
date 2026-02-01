@@ -56,8 +56,11 @@ final class AcceleratedTextDetector {
         self.allocateBuffers()
     }
 
-    @MainActor deinit {
-        self.deallocateBuffers()
+    deinit {
+        free(self.sourceBuffer.data)
+        free(self.gradientXBuffer.data)
+        free(self.gradientYBuffer.data)
+        free(self.magnitudeBuffer.data)
     }
 
     // MARK: - Public Methods
@@ -145,13 +148,6 @@ final class AcceleratedTextDetector {
         self.magnitudeBuffer.width = vImagePixelCount(self.maxBufferWidth)
         self.magnitudeBuffer.height = vImagePixelCount(self.maxBufferHeight)
         self.magnitudeBuffer.rowBytes = self.maxBufferWidth * bytesPerPixel
-    }
-
-    private func deallocateBuffers() {
-        free(self.sourceBuffer.data)
-        free(self.gradientXBuffer.data)
-        free(self.gradientYBuffer.data)
-        free(self.magnitudeBuffer.data)
     }
 
     private func performQuickCheck(_ rect: NSRect, in image: NSImage) -> EdgeDensityResult? {

@@ -8,6 +8,7 @@ import TachikomaMCP
 private typealias ToolScrollDirection = PeekabooFoundation.ScrollDirection
 
 /// MCP tool for scrolling UI elements or at current mouse position
+@available(macOS 13.3, *)
 public struct ScrollTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "ScrollTool")
     private let context: MCPToolContext
@@ -70,15 +71,15 @@ public struct ScrollTool: MCPTool {
     private func parseScrollDirection(_ direction: String) -> ToolScrollDirection? {
         switch direction.lowercased() {
         case "up":
-            .up
+            return .up
         case "down":
-            .down
+            return .down
         case "left":
-            .left
+            return .left
         case "right":
-            .right
+            return .right
         default:
-            nil
+            return nil
         }
     }
 
@@ -159,10 +160,11 @@ public struct ScrollTool: MCPTool {
 
         let label = element.title ?? element.label ?? "untitled"
         let description = "on \(element.role): \(label)"
+        let appName = await snapshot.applicationName
         return ScrollTargetDescription(
             elementId: elementId,
             description: description,
-            appName: snapshot.applicationName)
+            appName: appName)
     }
 }
 

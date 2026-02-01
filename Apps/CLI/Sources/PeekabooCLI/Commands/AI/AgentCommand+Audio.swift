@@ -24,7 +24,7 @@ extension AgentCommand {
 
     private func processAudioInput() async throws -> String? {
         self.logAudioStartMessage()
-        let audioService = self.services.audioInput
+        let audioService = await MainActor.run { self.services.audioInput }
 
         do {
             let transcript = try await self.transcribeAudio(using: audioService)

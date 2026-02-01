@@ -5,6 +5,7 @@ import PeekabooFoundation
 import TachikomaMCP
 
 /// MCP tool for live/video capture (frames + contact sheet).
+@available(macOS 13.3, *)
 public struct CaptureTool: MCPTool {
     private let context: MCPToolContext
 

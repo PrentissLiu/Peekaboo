@@ -6,6 +6,7 @@ import PeekabooFoundation
 import TachikomaMCP
 
 /// MCP tool for clicking UI elements
+@available(macOS 13.3, *)
 public struct ClickTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "ClickTool")
     private let context: MCPToolContext
@@ -104,21 +105,25 @@ public struct ClickTool: MCPTool {
         case let .elementId(identifier):
             let snapshot = try await self.requireSnapshot(id: request.snapshotId)
             let element = try await self.requireElement(id: identifier, snapshot: snapshot)
+            let appName = await snapshot.applicationName
+            let windowTitle = await snapshot.windowTitle
             return ClickResolution(
                 location: element.centerPoint,
                 elementDescription: element.humanDescription,
-                targetApp: snapshot.applicationName,
-                windowTitle: snapshot.windowTitle,
+                targetApp: appName,
+                windowTitle: windowTitle,
                 elementRole: element.humanRole,
                 elementLabel: element.displayLabel)
         case let .query(text):
             let snapshot = try await self.requireSnapshot(id: request.snapshotId)
             let element = try await self.findElement(matching: text, snapshot: snapshot)
+            let appName = await snapshot.applicationName
+            let windowTitle = await snapshot.windowTitle
             return ClickResolution(
                 location: element.centerPoint,
                 elementDescription: element.humanDescription,
-                targetApp: snapshot.applicationName,
-                windowTitle: snapshot.windowTitle,
+                targetApp: appName,
+                windowTitle: windowTitle,
                 elementRole: element.humanRole,
                 elementLabel: element.displayLabel)
         }

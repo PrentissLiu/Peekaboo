@@ -37,12 +37,19 @@ public final class ProcessService: ProcessServiceProtocol {
         self.clipboardService = clipboardService
     }
 
+    public convenience init() {
+        self.init(feedbackClient: NoopAutomationFeedbackClient())
+    }
+
     public convenience init(
-        feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient())
+        feedbackClient: any AutomationFeedbackClient)
     {
         let snapshotManager = SnapshotManager()
         let loggingService = LoggingService()
-        let applicationService = ApplicationService(feedbackClient: feedbackClient)
+        let permissionsService = PermissionsService()
+        let applicationService = ApplicationService(
+            permissions: permissionsService,
+            feedbackClient: feedbackClient)
         let windowManagementService = WindowManagementService(
             applicationService: applicationService,
             feedbackClient: feedbackClient)
@@ -185,6 +192,7 @@ public final class ProcessService: ProcessServiceProtocol {
     }
 }
 
+@available(macOS 13.3, *)
 @MainActor
 extension ProcessService {
     public func executeStep(
@@ -226,6 +234,7 @@ extension ProcessService {
     }
 }
 
+@available(macOS 13.3, *)
 @MainActor
 extension ProcessService {
     // MARK: - Command Implementations
@@ -785,33 +794,33 @@ extension ProcessService {
     private func typedParameters(for command: String, dict: [String: String]) -> ProcessCommandParameters? {
         switch command {
         case "see":
-            .screenshot(self.typedScreenshotParameters(from: dict))
+            return .screenshot(self.typedScreenshotParameters(from: dict))
         case "click":
-            .click(self.typedClickParameters(from: dict))
+            return .click(self.typedClickParameters(from: dict))
         case "type":
-            self.typedTypeParameters(from: dict)
+            return self.typedTypeParameters(from: dict)
         case "scroll":
-            .scroll(self.typedScrollParameters(from: dict))
+            return .scroll(self.typedScrollParameters(from: dict))
         case "hotkey":
-            self.typedHotkeyParameters(from: dict)
+            return self.typedHotkeyParameters(from: dict)
         case "menu":
-            self.typedMenuParameters(from: dict)
+            return self.typedMenuParameters(from: dict)
         case "window":
-            .focusWindow(self.typedWindowParameters(from: dict))
+            return .focusWindow(self.typedWindowParameters(from: dict))
         case "app":
-            self.typedAppParameters(from: dict)
+            return self.typedAppParameters(from: dict)
         case "swipe":
-            .swipe(self.typedSwipeParameters(from: dict))
+            return .swipe(self.typedSwipeParameters(from: dict))
         case "drag":
-            self.typedDragParameters(from: dict)
+            return self.typedDragParameters(from: dict)
         case "sleep":
-            .sleep(self.typedSleepParameters(from: dict))
+            return .sleep(self.typedSleepParameters(from: dict))
         case "dock":
-            .dock(self.typedDockParameters(from: dict))
+            return .dock(self.typedDockParameters(from: dict))
         case "clipboard":
-            self.typedClipboardParameters(from: dict)
+            return self.typedClipboardParameters(from: dict)
         default:
-            nil
+            return nil
         }
     }
 
@@ -1050,11 +1059,16 @@ extension ProcessService {
 
     private func swipeDirection(from rawValue: String) -> SwipeDirection {
         switch rawValue.lowercased() {
-        case "up": .up
-        case "down": .down
-        case "left": .left
-        case "right": .right
-        default: .right
+        case "up":
+            return .up
+        case "down":
+            return .down
+        case "left":
+            return .left
+        case "right":
+            return .right
+        default:
+            return .right
         }
     }
 
@@ -1077,13 +1091,13 @@ extension ProcessService {
     private func offsetPoint(_ point: CGPoint, direction: SwipeDirection, distance: Double) -> CGPoint {
         switch direction {
         case .up:
-            CGPoint(x: point.x, y: point.y - distance)
+            return CGPoint(x: point.x, y: point.y - distance)
         case .down:
-            CGPoint(x: point.x, y: point.y + distance)
+            return CGPoint(x: point.x, y: point.y + distance)
         case .left:
-            CGPoint(x: point.x - distance, y: point.y)
+            return CGPoint(x: point.x - distance, y: point.y)
         case .right:
-            CGPoint(x: point.x + distance, y: point.y)
+            return CGPoint(x: point.x + distance, y: point.y)
         }
     }
 

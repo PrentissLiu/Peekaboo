@@ -5,6 +5,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     func menuBarCandidateOCRMatcher(hints: [String]) -> MenuBarPopoverResolver.CandidateOCR {
         let normalized = hints.map { $0.lowercased() }

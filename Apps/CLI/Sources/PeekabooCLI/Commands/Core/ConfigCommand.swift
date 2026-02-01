@@ -6,6 +6,7 @@ import PeekabooFoundation
 /// Manage Peekaboo configuration files and settings.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct ConfigCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "config",

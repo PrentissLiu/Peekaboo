@@ -6,6 +6,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for listing various system items
+@available(macOS 13.3, *)
 public struct ListTool: MCPTool {
     private let context: MCPToolContext
 
@@ -228,9 +229,9 @@ private enum ListInputError: Error {
     var message: String {
         switch self {
         case .missingApp:
-            "For 'application_windows', the 'app' parameter is required."
+            return "For 'application_windows', the 'app' parameter is required."
         case let .invalidDetail(value):
-            "Unknown value in 'include_window_details': \(value)."
+            return "Unknown value in 'include_window_details': \(value)."
         }
     }
 }

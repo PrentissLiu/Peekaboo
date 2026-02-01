@@ -6,6 +6,7 @@ import Tachikoma
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand {
     /// Validate configuration syntax.
     struct ValidateCommand: ConfigRuntimeCommand {

@@ -7,6 +7,8 @@ import AppKit
 import Foundation
 
 /// Analyzes pixel regions to find uniform (boring) areas for optimal label placement
+@MainActor
+@available(macOS 13.3, *)
 struct PixelAnalyzer {
     private let image: NSImage
     private let bitmapRep: NSBitmapImageRep?
@@ -164,6 +166,7 @@ struct PixelAnalyzer {
 }
 
 // Extension for checking if a region has high contrast (text, edges)
+@available(macOS 13.3, *)
 extension PixelAnalyzer {
     /// Quick check if region likely contains text or edges
     func hasHighContrast(in rect: NSRect) -> Bool {

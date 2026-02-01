@@ -133,6 +133,7 @@ private struct AnnotatedScreenshotRenderer {
 }
 
 /// MCP tool for capturing UI state and element detection
+@available(macOS 13.3, *)
 public struct SeeTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "SeeTool")
     private let context: MCPToolContext
@@ -412,24 +413,26 @@ public struct SeeTool: MCPTool {
             content.append(.image(data: imageData.base64EncodedString(), mimeType: "image/png", metadata: nil))
         }
 
-        let baseMeta = self.makeMetadata(snapshot: snapshot, elements: elements)
+        let baseMeta = await self.makeMetadata(snapshot: snapshot, elements: elements)
+        let appName = await snapshot.applicationName
+        let windowTitle = await snapshot.windowTitle
         var summary = ToolEventSummary(
-            targetApp: snapshot.applicationName,
-            windowTitle: snapshot.windowTitle,
+            targetApp: appName,
+            windowTitle: windowTitle,
             actionDescription: "See",
             notes: String(describing: target))
-        summary.captureApp = snapshot.applicationName
-        summary.captureWindow = snapshot.windowTitle
+        summary.captureApp = appName
+        summary.captureWindow = windowTitle
 
         let mergedMeta = ToolEventSummary.merge(summary: summary, into: baseMeta)
         return ToolResponse(content: content, meta: mergedMeta)
     }
 
-    private func makeMetadata(snapshot: UISnapshot, elements: [UIElement]) -> Value {
+    private func makeMetadata(snapshot: UISnapshot, elements: [UIElement]) async -> Value {
         .object([
             "snapshot_id": .string(snapshot.id),
             "element_count": .double(Double(elements.count)),
-            "actionable_count": .double(Double(elements.count(where: { $0.isActionable }))),
+            "actionable_count": .double(Double(elements.filter { $0.isActionable }.count)),
         ])
     }
 
@@ -567,7 +570,7 @@ private struct SeeSummaryBuilder {
     }
 
     private func roleHeader(role: String, elements: [UIElement]) -> String {
-        let actionableCount = elements.count(where: { $0.isActionable })
+        let actionableCount = elements.filter { $0.isActionable }.count
         return "\(role) (\(elements.count) found, \(actionableCount) actionable):"
     }
 
@@ -598,8 +601,8 @@ actor UISnapshot {
     private(set) var uiElements: [UIElement] = []
     private(set) var createdAt: Date
     private(set) var lastAccessedAt: Date
-    private(set) nonisolated(unsafe) var cachedApplicationName: String?
-    private(set) nonisolated(unsafe) var cachedWindowTitle: String?
+    private(set) var cachedApplicationName: String?
+    private(set) var cachedWindowTitle: String?
 
     init() {
         self.id = UUID().uuidString
@@ -624,11 +627,11 @@ actor UISnapshot {
         self.uiElements.first { $0.id == id }
     }
 
-    nonisolated var applicationName: String? {
+    var applicationName: String? {
         self.cachedApplicationName
     }
 
-    nonisolated var windowTitle: String? {
+    var windowTitle: String? {
         self.cachedWindowTitle
     }
 }

@@ -5,6 +5,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     func saveScreenshot(_ imageData: Data) throws -> String {
         let outputPath: String

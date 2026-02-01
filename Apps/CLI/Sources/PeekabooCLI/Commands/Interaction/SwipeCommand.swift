@@ -9,6 +9,7 @@ import PeekabooFoundation
 /// Performs swipe gestures using intelligent element finding and service-based architecture.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct SwipeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Option(help: "Source element ID")
     var from: String?
@@ -250,6 +251,7 @@ struct SwipeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConf
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct SwipeResult: Codable {
     let success: Bool
     let fromLocation: [String: Double]
@@ -264,8 +266,9 @@ struct SwipeResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension SwipeCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "swipe",
@@ -303,9 +306,11 @@ extension SwipeCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension SwipeCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension SwipeCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.from = values.singleOption("from")

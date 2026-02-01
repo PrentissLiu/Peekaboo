@@ -1,9 +1,11 @@
 import Foundation
 
+@available(macOS 13.3, *)
 enum MCPCommandError: Error {
     case invalidArguments
 }
 
+@available(macOS 13.3, *)
 enum MCPArgumentParsing {
     static func parseJSONObject(_ raw: String) throws -> [String: Any] {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)

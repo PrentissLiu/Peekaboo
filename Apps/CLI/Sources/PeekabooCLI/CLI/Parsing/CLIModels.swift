@@ -10,19 +10,22 @@ typealias SavedFile = PeekabooCore.SavedFile
 typealias ImageCaptureData = PeekabooCore.ImageCaptureData
 
 // Extend PeekabooCore types to conform to Commander argument parsing for CLI usage
-extension PeekabooCore.CaptureMode: @retroactive ExpressibleFromArgument {
+@available(macOS 13.3, *)
+extension PeekabooCore.CaptureMode: ExpressibleFromArgument {
     public init?(argument: String) {
         self.init(rawValue: argument.lowercased())
     }
 }
 
-extension PeekabooCore.ImageFormat: @retroactive ExpressibleFromArgument {
+@available(macOS 13.3, *)
+extension PeekabooCore.ImageFormat: ExpressibleFromArgument {
     public init?(argument: String) {
         self.init(rawValue: argument.lowercased())
     }
 }
 
-extension PeekabooCore.CaptureFocus: @retroactive ExpressibleFromArgument {
+@available(macOS 13.3, *)
+extension PeekabooCore.CaptureFocus: ExpressibleFromArgument {
     public init?(argument: String) {
         self.init(rawValue: argument.lowercased())
     }
@@ -55,6 +58,7 @@ typealias WindowDetailOption = PeekabooCore.WindowDetailOption
 /// Used internally for window operations, containing all available
 /// information about a window including its Core Graphics identifier and bounds.
 /// This is CLI-specific and not shared with PeekabooCore.
+@available(macOS 13.3, *)
 struct WindowData: Sendable {
     let windowId: UInt32
     let title: String

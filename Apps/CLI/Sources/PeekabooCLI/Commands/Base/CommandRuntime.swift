@@ -10,6 +10,7 @@ import PeekabooFoundation
 import PeekabooProtocols
 
 /// Shared options that control logging and output behavior.
+@available(macOS 13.3, *)
 struct CommandRuntimeOptions: Sendable {
     var verbose = false
     var jsonOutput = false
@@ -29,6 +30,7 @@ struct CommandRuntimeOptions: Sendable {
 }
 
 /// Runtime context passed to runtime-aware commands.
+@available(macOS 13.3, *)
 struct CommandRuntime {
     @TaskLocal
     private static var serviceOverride: PeekabooServices?
@@ -101,6 +103,7 @@ struct CommandRuntime {
     }
 }
 
+@available(macOS 13.3, *)
 extension CommandRuntime {
     @MainActor
     static func makeDefault(options: CommandRuntimeOptions) -> CommandRuntime {
@@ -195,10 +198,12 @@ extension CommandRuntime {
 
 /// Commands that need access to verbose/json flags even before a runtime is injected
 /// (e.g., during unit tests) can conform to this protocol and store the parsed options.
+@available(macOS 13.3, *)
 protocol RuntimeOptionsConfigurable {
     var runtimeOptions: CommandRuntimeOptions { get set }
 }
 
+@available(macOS 13.3, *)
 extension RuntimeOptionsConfigurable {
     mutating func setRuntimeOptions(_ options: CommandRuntimeOptions) {
         self.runtimeOptions = options
@@ -206,6 +211,7 @@ extension RuntimeOptionsConfigurable {
 }
 
 @propertyWrapper
+@available(macOS 13.3, *)
 struct RuntimeStorage<Value> where Value: ExpressibleByNilLiteral {
     private var storage: Value
 
@@ -219,6 +225,7 @@ struct RuntimeStorage<Value> where Value: ExpressibleByNilLiteral {
     }
 }
 
+@available(macOS 13.3, *)
 extension RuntimeStorage: Codable where Value: ExpressibleByNilLiteral {
     init(from _: any Decoder) throws {
         self.storage = nil
@@ -227,18 +234,20 @@ extension RuntimeStorage: Codable where Value: ExpressibleByNilLiteral {
     func encode(to _: any Encoder) throws {}
 }
 
+@available(macOS 13.3, *)
 extension RuntimeStorage: Sendable where Value: Sendable {}
 
+@available(macOS 13.3, *)
 extension LogLevel {
     fileprivate var coreLogLevel: PeekabooProtocols.LogLevel {
         switch self {
-        case .trace: .trace
-        case .verbose: .debug
-        case .debug: .debug
-        case .info: .info
-        case .warning: .warning
-        case .error: .error
-        case .critical: .critical
+        case .trace: return .trace
+        case .verbose: return .debug
+        case .debug: return .debug
+        case .info: return .info
+        case .warning: return .warning
+        case .error: return .error
+        case .critical: return .critical
         }
     }
 }

@@ -6,6 +6,7 @@ import PeekabooFoundation
 
 /// Interact with system dialogs and alerts
 @MainActor
+@available(macOS 13.3, *)
 struct DialogCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "dialog",
@@ -635,10 +636,13 @@ struct DialogCommand: ParsableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.InputSubcommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension DialogCommand.InputSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.InputSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.text = try values.requireOption("text", as: String.self)
@@ -651,10 +655,13 @@ extension DialogCommand.InputSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.FileSubcommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension DialogCommand.FileSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.FileSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.path = values.singleOption("path")
@@ -667,10 +674,13 @@ extension DialogCommand.FileSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.DismissSubcommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension DialogCommand.DismissSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.DismissSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.force = values.flag("force")
@@ -680,10 +690,13 @@ extension DialogCommand.DismissSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.ListSubcommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension DialogCommand.ListSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.ListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         try values.fillInteractionTargetOptions(into: &self.target)
@@ -692,8 +705,9 @@ extension DialogCommand.ListSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.ClickSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "click",
@@ -703,9 +717,11 @@ extension DialogCommand.ClickSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DialogCommand.ClickSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DialogCommand.ClickSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.button = try values.requireOption("button", as: String.self)
@@ -716,6 +732,7 @@ extension DialogCommand.ClickSubcommand: CommanderBindableCommand {
 
 // MARK: - Error Handling
 
+@available(macOS 13.3, *)
 private func handleDialogServiceError(_ error: DialogError, jsonOutput: Bool, logger: Logger) {
     let errorCode: ErrorCode = {
         switch error {

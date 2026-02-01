@@ -7,10 +7,12 @@ private enum ConfigCommandTimeouts {
     static let network: Duration = .seconds(10)
 }
 
+@available(macOS 13.3, *)
 enum TimeoutError: Error {
     case timedOut
 }
 
+@available(macOS 13.3, *)
 @Sendable
 func withTimeout<T: Sendable>(
     _ duration: Duration,
@@ -32,6 +34,7 @@ func withTimeout<T: Sendable>(
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 extension ConfigCommand {
     /// Add a custom AI provider.
     struct AddProviderCommand: ConfigRuntimeCommand {
@@ -106,9 +109,9 @@ extension ConfigCommand {
             var errorDescription: String? {
                 switch self {
                 case let .invalidPair(pair):
-                    "Invalid header entry '\(pair)'. Use key:value pairs separated by commas."
+                    return "Invalid header entry '\(pair)'. Use key:value pairs separated by commas."
                 case let .emptyKey(pair):
-                    "Header key is empty in entry '\(pair)'."
+                    return "Header key is empty in entry '\(pair)'."
                 }
             }
         }

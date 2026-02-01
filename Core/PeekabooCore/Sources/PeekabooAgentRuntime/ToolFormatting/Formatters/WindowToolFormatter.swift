@@ -49,25 +49,25 @@ public class WindowToolFormatter: BaseToolFormatter {
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .focusWindow:
-            self.formatFocusWindowResult(result)
+            return self.formatFocusWindowResult(result)
         case .resizeWindow:
-            self.formatResizeWindowResult(result)
+            return self.formatResizeWindowResult(result)
         case .listWindows:
-            self.formatListWindowsResult(result)
+            return self.formatListWindowsResult(result)
         case .minimizeWindow:
-            self.formatMinimizeWindowResult(result)
+            return self.formatMinimizeWindowResult(result)
         case .maximizeWindow:
-            self.formatMaximizeWindowResult(result)
+            return self.formatMaximizeWindowResult(result)
         case .listScreens:
-            self.formatListScreensResult(result)
+            return self.formatListScreensResult(result)
         case .listSpaces:
-            self.formatListSpacesResult(result)
+            return self.formatListSpacesResult(result)
         case .switchSpace:
-            self.formatSwitchSpaceResult(result)
+            return self.formatSwitchSpaceResult(result)
         case .moveWindowToSpace:
-            self.formatMoveWindowToSpaceResult(result)
+            return self.formatMoveWindowToSpaceResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 
@@ -281,7 +281,7 @@ extension WindowToolFormatter {
             }
 
             // External screens
-            let externalCount = screens.count(where: { ($0["isBuiltin"] as? Bool) != true })
+            let externalCount = screens.filter { ($0["isBuiltin"] as? Bool) != true }.count
             if externalCount > 0 {
                 parts.append("• \(externalCount) external")
             }
@@ -333,9 +333,9 @@ extension WindowToolFormatter {
         for windows: [[String: Any]],
         into parts: inout [String])
     {
-        let minimized = windows.count(where: { ($0["isMinimized"] as? Bool) == true })
-        let hidden = windows.count(where: { ($0["isHidden"] as? Bool) == true })
-        let fullscreen = windows.count(where: { ($0["isFullscreen"] as? Bool) == true })
+        let minimized = windows.filter { ($0["isMinimized"] as? Bool) == true }.count
+        let hidden = windows.filter { ($0["isHidden"] as? Bool) == true }.count
+        let fullscreen = windows.filter { ($0["isFullscreen"] as? Bool) == true }.count
 
         var states: [String] = []
         if minimized > 0 { states.append("\(minimized) minimized") }
@@ -419,8 +419,8 @@ extension WindowToolFormatter {
             }
 
             // Space types
-            let fullscreenSpaces = spaces.count(where: { ($0["isFullscreen"] as? Bool) == true })
-            let visibleSpaces = spaces.count(where: { ($0["isVisible"] as? Bool) == true })
+            let fullscreenSpaces = spaces.filter { ($0["isFullscreen"] as? Bool) == true }.count
+            let visibleSpaces = spaces.filter { ($0["isVisible"] as? Bool) == true }.count
 
             var details: [String] = []
             if fullscreenSpaces > 0 {

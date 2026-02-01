@@ -144,15 +144,15 @@ public enum ToolCategory: String, CaseIterable, Sendable {
 
     public var icon: String {
         switch self {
-        case .vision: "[see]️"
-        case .automation, .ui: "👻"
-        case .window: "[win]"
-        case .app, .application: "[apps]"
-        case .menu, .dialog: "[menu]"
-        case .dock: "🚢"
-        case .system: "⚙️"
-        case .element, .query: "🔍"
-        case .completion: "\(AgentDisplayTokens.Status.success)"
+        case .vision: return "[see]️"
+        case .automation, .ui: return "👻"
+        case .window: return "[win]"
+        case .app, .application: return "[apps]"
+        case .menu, .dialog: return "[menu]"
+        case .dock: return "🚢"
+        case .system: return "⚙️"
+        case .element, .query: return "🔍"
+        case .completion: return "\(AgentDisplayTokens.Status.success)"
         }
     }
 }

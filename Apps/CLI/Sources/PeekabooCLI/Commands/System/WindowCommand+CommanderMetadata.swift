@@ -1,28 +1,34 @@
 import Commander
 
+@MainActor
+@available(macOS 13.3, *)
 private enum WindowCommandSignatures {
     static let windowOptions = WindowIdentificationOptions.commanderSignature()
     static let focusOptions = FocusCommandOptions.commanderSignature()
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.CloseSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(optionGroups: [WindowCommandSignatures.windowOptions])
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MinimizeSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(optionGroups: [WindowCommandSignatures.windowOptions])
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MaximizeSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(optionGroups: [WindowCommandSignatures.windowOptions])
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MoveSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -35,6 +41,7 @@ extension WindowCommand.MoveSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.ResizeSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -47,6 +54,7 @@ extension WindowCommand.ResizeSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.SetBoundsSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -61,6 +69,7 @@ extension WindowCommand.SetBoundsSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.FocusSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -76,6 +85,7 @@ extension WindowCommand.FocusSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.WindowListSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

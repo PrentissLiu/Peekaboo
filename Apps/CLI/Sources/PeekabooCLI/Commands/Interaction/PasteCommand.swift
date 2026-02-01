@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 /// Sets clipboard content, pastes (Cmd+V), then restores the prior clipboard.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct PasteCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Text to paste")
     var text: String?
@@ -167,6 +168,7 @@ struct PasteCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConf
     }
 }
 
+@available(macOS 13.3, *)
 struct PasteResult: Codable {
     let success: Bool
     let pastedUti: String
@@ -179,8 +181,9 @@ struct PasteResult: Codable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension PasteCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "paste",
@@ -204,4 +207,5 @@ extension PasteCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension PasteCommand: AsyncRuntimeCommand {}

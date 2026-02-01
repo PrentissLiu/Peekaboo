@@ -7,6 +7,7 @@ import Commander
 import Logging
 import PeekabooCore
 
+@available(macOS 13.3, *)
 extension MCPCommand {
     /// Start MCP server
     @MainActor
@@ -64,9 +65,12 @@ extension MCPCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MCPCommand.Serve: ParsableCommand {}
+@available(macOS 13.3, *)
 extension MCPCommand.Serve: AsyncRuntimeCommand {}
 
+@available(macOS 13.3, *)
 extension MCPCommand.Serve: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         if let transportOption = values.singleOption("transport") {

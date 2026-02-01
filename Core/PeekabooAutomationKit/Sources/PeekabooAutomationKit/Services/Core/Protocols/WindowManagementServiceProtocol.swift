@@ -130,17 +130,17 @@ public enum WindowTarget: Sendable, CustomStringConvertible, Codable {
     public var description: String {
         switch self {
         case let .application(app):
-            "application(\(app))"
+            return "application(\(app))"
         case let .title(title):
-            "title(\(title))"
+            return "title(\(title))"
         case let .index(app, index):
-            "index(app: \(app), index: \(index))"
+            return "index(app: \(app), index: \(index))"
         case let .applicationAndTitle(app, title):
-            "applicationAndTitle(app: \(app), title: \(title))"
+            return "applicationAndTitle(app: \(app), title: \(title))"
         case .frontmost:
-            "frontmost"
+            return "frontmost"
         case let .windowId(id):
-            "windowId(\(id))"
+            return "windowId(\(id))"
         }
     }
 }

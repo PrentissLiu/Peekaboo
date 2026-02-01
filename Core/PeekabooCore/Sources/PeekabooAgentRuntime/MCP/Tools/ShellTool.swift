@@ -9,6 +9,7 @@ import os.log
 import TachikomaMCP
 
 /// MCP tool for executing shell commands
+@available(macOS 13.3, *)
 public struct ShellTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "ShellTool")
 

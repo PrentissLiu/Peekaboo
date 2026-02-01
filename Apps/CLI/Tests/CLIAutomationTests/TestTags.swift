@@ -50,19 +50,19 @@ enum CLITestEnvironment {
     }
 
     @preconcurrency
-    private nonisolated(unsafe) static var runAutomationTests: Bool {
+    private static var runAutomationTests: Bool {
         flag("RUN_AUTOMATION_TESTS")
     }
 
-    @preconcurrency nonisolated(unsafe) static var runAutomationRead: Bool {
+    @preconcurrency static var runAutomationRead: Bool {
         runAutomationTests || flag("RUN_AUTOMATION_READ") || flag("RUN_LOCAL_TESTS")
     }
 
-    @preconcurrency nonisolated(unsafe) static var runAutomationActions: Bool {
+    @preconcurrency static var runAutomationActions: Bool {
         runAutomationTests || flag("RUN_AUTOMATION_ACTIONS") || flag("RUN_LOCAL_TESTS")
     }
 
-    @preconcurrency nonisolated(unsafe) static var runAutomationScenarios: Bool {
+    @preconcurrency static var runAutomationScenarios: Bool {
         runAutomationRead || runAutomationActions
     }
 }

@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension MoveCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

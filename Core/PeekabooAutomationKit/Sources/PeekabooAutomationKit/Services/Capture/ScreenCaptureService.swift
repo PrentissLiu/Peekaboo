@@ -114,19 +114,19 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             metricsObserver: (any ScreenCaptureMetricsObserving)? = nil) -> Dependencies
         {
             let resolver = applicationResolver ?? PeekabooApplicationResolver(applicationService: ApplicationService())
-            let captureObserver: (@Sendable (String, ScreenCaptureAPI, TimeInterval, Bool, (any Error)?) -> Void)? =
-                if let metricsObserver {
-                    { operation, api, duration, success, error in
-                        metricsObserver.record(
-                            operation: operation,
-                            api: api,
-                            duration: duration,
-                            success: success,
-                            error: error)
-                    }
-                } else {
-                    nil
+            let captureObserver: (@Sendable (String, ScreenCaptureAPI, TimeInterval, Bool, (any Error)?) -> Void)?
+            if let metricsObserver {
+                captureObserver = { operation, api, duration, success, error in
+                    metricsObserver.record(
+                        operation: operation,
+                        api: api,
+                        duration: duration,
+                        success: success,
+                        error: error)
                 }
+            } else {
+                captureObserver = nil
+            }
             let frameSourceFactory: @MainActor @Sendable (CategoryLogger) -> any CaptureFrameSource = { logger in
                 ScreenCaptureKitFrameSource(logger: logger)
             }
@@ -168,19 +168,19 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
 
         var metricName: String {
             switch self {
-            case .screen: "captureScreen"
-            case .window: "captureWindow"
-            case .frontmost: "captureFrontmost"
-            case .area: "captureArea"
+            case .screen: return "captureScreen"
+            case .window: return "captureWindow"
+            case .frontmost: return "captureFrontmost"
+            case .area: return "captureArea"
             }
         }
 
         var logLabel: String {
             switch self {
-            case .screen: "screen capture"
-            case .window: "window capture"
-            case .frontmost: "frontmost window capture"
-            case .area: "area capture"
+            case .screen: return "screen capture"
+            case .window: return "window capture"
+            case .frontmost: return "frontmost window capture"
+            case .area: return "area capture"
             }
         }
     }
@@ -291,13 +291,13 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             { api in
                 switch api {
                 case .modern:
-                    try await self.modernOperator.captureScreen(
+                    return try await self.modernOperator.captureScreen(
                         displayIndex: displayIndex,
                         correlationId: correlationId,
                         visualizerMode: visualizerMode,
                         scale: scale)
                 case .legacy:
-                    try await self.legacyOperator.captureScreen(
+                    return try await self.legacyOperator.captureScreen(
                         displayIndex: displayIndex,
                         correlationId: correlationId,
                         visualizerMode: visualizerMode,
@@ -505,12 +505,12 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             { api in
                 switch api {
                 case .modern:
-                    try await self.modernOperator.captureArea(
+                    return try await self.modernOperator.captureArea(
                         rect,
                         correlationId: correlationId,
                         scale: scale)
                 case .legacy:
-                    try await self.captureAreaLegacy(
+                    return try await self.captureAreaLegacy(
                         rect,
                         correlationId: correlationId,
                         scale: scale)
@@ -535,14 +535,8 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
         config.height = Int(display.height)
         // Explicitly set the source rect to capture the full display
         config.sourceRect = CGRect(x: 0, y: 0, width: CGFloat(display.width), height: CGFloat(display.height))
-        config.captureResolution = .best
         config.showsCursor = false
-
-        return try await withTimeout(seconds: 3.0) {
-            try await SCScreenshotManager.captureImage(
-                contentFilter: filter,
-                configuration: config)
-        }
+        return try await self.captureWithStream(filter: filter, configuration: config)
     }
 
     private func createScreenshot(of window: SCWindow) async throws -> CGImage {
@@ -550,17 +544,11 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
         let config = SCStreamConfiguration()
         config.width = Int(window.frame.width)
         config.height = Int(window.frame.height)
-        config.captureResolution = .best
         config.showsCursor = false
 
         // Configure for best quality
         config.showsCursor = false
-
-        return try await withTimeout(seconds: 3.0) {
-            try await SCScreenshotManager.captureImage(
-                contentFilter: filter,
-                configuration: config)
-        }
+        return try await self.captureWithStream(filter: filter, configuration: config)
     }
 
     private func captureWithStream(
@@ -648,14 +636,8 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             displayFrame: display.frame)
         config.width = Int(rect.width * outputScale)
         config.height = Int(rect.height * outputScale)
-        config.captureResolution = .best
         config.showsCursor = false
-
-        let image = try await withTimeout(seconds: 3.0) {
-            try await SCScreenshotManager.captureImage(
-                contentFilter: filter,
-                configuration: config)
-        }
+        let image = try await self.captureWithStream(filter: filter, configuration: config)
 
         let imageData = try image.pngData()
         let metadata = CaptureMetadata(
@@ -1109,14 +1091,8 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                 displayFrame: display.frame)
             config.width = width
             config.height = height
-            config.captureResolution = .best
             config.showsCursor = false
-
-            return try await withTimeout(seconds: 3.0) {
-                try await SCScreenshotManager.captureImage(
-                    contentFilter: filter,
-                    configuration: config)
-            }
+            return try await self.captureWithStream(filter: filter, configuration: config)
         }
 
         private func captureWithStream(
@@ -1264,7 +1240,7 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                         correlationId: correlationId)
                 } catch {
                     self.logger.warning(
-                        "CGWindowList capture failed, falling back to SCScreenshotManager",
+                        "CGWindowList capture failed, falling back to ScreenCaptureKit stream",
                         metadata: ["error": String(describing: error)],
                         correlationId: correlationId)
                     image = try await self.captureWindowWithScreenshotManager(
@@ -1382,7 +1358,7 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
                     image = try self.captureWindowWithCGWindowList(windowID: windowID)
                 } catch {
                     self.logger.warning(
-                        "CGWindowList capture failed, falling back to SCScreenshotManager",
+                        "CGWindowList capture failed, falling back to ScreenCaptureKit stream",
                         metadata: ["error": String(describing: error)],
                         correlationId: correlationId)
                     image = try await self.captureWindowWithScreenshotManager(
@@ -1535,15 +1511,15 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
 
             let filter = SCContentFilter(display: display, excludingWindows: [])
             self.logger.debug(
-                "Capturing display via SCScreenshotManager",
+                "Capturing display via ScreenCaptureKit stream",
                 metadata: [
                     "displayIndex": displayIndex,
                     "displayID": display.displayID,
                 ],
                 correlationId: correlationId)
 
-            return try await SCScreenshotManager.captureImage(
-                contentFilter: filter,
+            return try await self.captureWithStream(
+                filter: filter,
                 configuration: self.makeScreenshotConfiguration())
         }
 
@@ -1586,12 +1562,12 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
 
             let filter = SCContentFilter(desktopIndependentWindow: scWindow)
             self.logger.debug(
-                "Capturing window via SCScreenshotManager",
+                "Capturing window via ScreenCaptureKit stream",
                 metadata: ["windowID": windowID],
                 correlationId: correlationId)
 
-            return try await SCScreenshotManager.captureImage(
-                contentFilter: filter,
+            return try await self.captureWithStream(
+                filter: filter,
                 configuration: self.makeScreenshotConfiguration())
         }
 
@@ -1617,8 +1593,6 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             }
             return image
 
-            throw OperationError.captureFailed(
-                reason: "CGWindowListCreateImage is deprecated; use ScreenCaptureKit instead")
         }
 
         private nonisolated static func windowIndexError(requestedIndex: Int, totalWindows: Int) -> String {
@@ -1716,8 +1690,8 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
 
         private func outputScale(for preference: CaptureScalePreference, fallback: CGFloat) -> CGFloat {
             switch preference {
-            case .native: fallback
-            case .logical1x: 1.0
+            case .native: return fallback
+            case .logical1x: return 1.0
             }
         }
 
@@ -1736,10 +1710,37 @@ public final class ScreenCaptureService: ScreenCaptureServiceProtocol {
             return CGDirectDisplayID(number.uint32Value)
         }
 
+        private func captureWithStream(
+            filter: SCContentFilter,
+            configuration: SCStreamConfiguration) async throws -> CGImage
+        {
+            let output = CaptureOutput()
+            let stream = SCStream(filter: filter, configuration: configuration, delegate: output)
+            try stream.addStreamOutput(output, type: .screen, sampleHandlerQueue: nil)
+            do {
+                try await withTimeout(seconds: 3.0) {
+                    try await stream.startCapture()
+                }
+            } catch {
+                try? await stream.stopCapture()
+                throw OperationError.captureFailed(reason: error.localizedDescription)
+            }
+
+            let image: CGImage
+            do {
+                image = try await output.waitForImage()
+            } catch {
+                try? await stream.stopCapture()
+                throw error
+            }
+
+            try await stream.stopCapture()
+            return image
+        }
+
         private func makeScreenshotConfiguration() -> SCStreamConfiguration {
             let configuration = SCStreamConfiguration()
             configuration.backgroundColor = .clear
-            configuration.shouldBeOpaque = true
             configuration.showsCursor = false
             configuration.capturesAudio = false
             return configuration

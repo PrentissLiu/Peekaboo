@@ -11,6 +11,7 @@ protocol SpaceCommandSpaceService: Sendable {
     func switchToSpace(_ spaceID: CGSSpaceID) async throws
 }
 
+@available(macOS 13.3, *)
 enum SpaceCommandEnvironment {
     @TaskLocal
     private static var override: (any SpaceCommandSpaceService)?
@@ -91,6 +92,7 @@ enum SpaceCommandEnvironment {
 
 /// Manage macOS Spaces (virtual desktops)
 @MainActor
+@available(macOS 13.3, *)
 struct SpaceCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "space",
@@ -138,6 +140,7 @@ struct SpaceCommand: ParsableCommand {
 
 @MainActor
 
+@available(macOS 13.3, *)
 struct ListSubcommand: ErrorHandlingCommand, OutputFormattable {
     @Flag(name: .long, help: "Include detailed window information")
     var detailed = false
@@ -232,6 +235,7 @@ struct ListSubcommand: ErrorHandlingCommand, OutputFormattable {
 
 @MainActor
 
+@available(macOS 13.3, *)
 struct SwitchSubcommand: ErrorHandlingCommand, OutputFormattable {
     @Option(name: .long, help: "Space number to switch to (1-based)")
     var to: Int
@@ -292,6 +296,7 @@ struct SwitchSubcommand: ErrorHandlingCommand, OutputFormattable {
 
 @MainActor
 
+@available(macOS 13.3, *)
 struct MoveWindowSubcommand: ApplicationResolvable, ErrorHandlingCommand, OutputFormattable {
     @Option(name: .long, help: "Target application name, bundle ID, or 'PID:12345'")
     var app: String?
@@ -430,8 +435,9 @@ struct MoveWindowSubcommand: ApplicationResolvable, ErrorHandlingCommand, Output
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "list",
@@ -441,8 +447,10 @@ extension ListSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListSubcommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension ListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.detailed = values.flag("detailed")
@@ -450,8 +458,9 @@ extension ListSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension SwitchSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "switch",
@@ -461,8 +470,10 @@ extension SwitchSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension SwitchSubcommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension SwitchSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.to = try values.requireOption("to", as: Int.self)
@@ -470,8 +481,9 @@ extension SwitchSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension MoveWindowSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "move-window",
@@ -481,8 +493,10 @@ extension MoveWindowSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension MoveWindowSubcommand: AsyncRuntimeCommand {}
 @MainActor
+@available(macOS 13.3, *)
 extension MoveWindowSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")
@@ -497,10 +511,12 @@ extension MoveWindowSubcommand: CommanderBindableCommand {
 
 // MARK: - Response Types
 
+@available(macOS 13.3, *)
 struct SpaceListData: Codable {
     let spaces: [SpaceData]
 }
 
+@available(macOS 13.3, *)
 struct SpaceData: Codable {
     let id: UInt64
     let type: String
@@ -508,6 +524,7 @@ struct SpaceData: Codable {
     let display_id: CGDirectDisplayID?
 }
 
+@available(macOS 13.3, *)
 struct SpaceActionResult: Codable {
     let action: String
     let success: Bool
@@ -515,6 +532,7 @@ struct SpaceActionResult: Codable {
     let space_number: Int
 }
 
+@available(macOS 13.3, *)
 struct WindowSpaceActionResult: Codable {
     let action: String
     let success: Bool

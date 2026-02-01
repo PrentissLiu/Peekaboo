@@ -5,6 +5,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for pressing keyboard shortcuts and key combinations
+@available(macOS 13.3, *)
 public struct HotkeyTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "HotkeyTool")
     private let context: MCPToolContext

@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension DragCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

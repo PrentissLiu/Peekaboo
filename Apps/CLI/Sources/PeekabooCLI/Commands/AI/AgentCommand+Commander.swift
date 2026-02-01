@@ -1,6 +1,7 @@
 import Commander
 
 @MainActor
+@available(macOS 13.3, *)
 extension AgentCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.task = try values.decodeOptionalPositional(0, label: "task")

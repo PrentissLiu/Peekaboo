@@ -7,6 +7,7 @@ protocol CaptureEngineConfigurable: AnyObject {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 enum CommanderRuntimeExecutor {
     static func resolveAndRun(arguments: [String]) async throws {
         let resolved = try CommanderRuntimeRouter.resolve(argv: arguments)

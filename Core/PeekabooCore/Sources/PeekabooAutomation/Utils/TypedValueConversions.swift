@@ -169,21 +169,21 @@ extension TypedValue {
     public func matches(_ type: (some Any).Type) -> Bool {
         switch self {
         case .bool where type == Bool.self:
-            true
+            return true
         case .int where type == Int.self:
-            true
+            return true
         case .double where type == Double.self || type == Float.self:
-            true
+            return true
         case .string where type == String.self:
-            true
+            return true
         case .array where type == [TypedValue].self || type == [Any].self:
-            true
+            return true
         case .object where type == [String: TypedValue].self || type == [String: Any].self:
-            true
+            return true
         case .null where type == NSNull.self || type == Void.self:
-            true
+            return true
         default:
-            false
+            return false
         }
     }
 
@@ -191,19 +191,19 @@ extension TypedValue {
     public func cast<T>(to type: T.Type) -> T? {
         switch self {
         case let .bool(v) where type == Bool.self:
-            v as? T
+            return v as? T
         case let .int(v) where type == Int.self:
-            v as? T
+            return v as? T
         case let .double(v) where type == Double.self:
-            v as? T
+            return v as? T
         case let .string(v) where type == String.self:
-            v as? T
+            return v as? T
         case let .array(v) where type == [TypedValue].self:
-            v as? T
+            return v as? T
         case let .object(v) where type == [String: TypedValue].self:
-            v as? T
+            return v as? T
         default:
-            nil
+            return nil
         }
     }
 }

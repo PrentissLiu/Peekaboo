@@ -25,6 +25,7 @@ private final class SpaceServiceBox: @unchecked Sendable {
 }
 
 /// MCP tool for managing macOS Spaces (virtual desktops)
+@available(macOS 13.3, *)
 public struct SpaceTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "SpaceTool")
     private let spaceServiceOverride: SpaceServiceBox?
@@ -266,11 +267,11 @@ public struct SpaceTool: MCPTool {
     {
         switch action {
         case let .list(detailed):
-            try await self.handleList(service: service, detailed: detailed, startTime: startTime)
+            return try await self.handleList(service: service, detailed: detailed, startTime: startTime)
         case let .switchSpace(spaceNumber):
-            try await self.handleSwitch(service: service, spaceNumber: spaceNumber, startTime: startTime)
+            return try await self.handleSwitch(service: service, spaceNumber: spaceNumber, startTime: startTime)
         case let .moveWindow(request):
-            try await self.handleMoveWindow(service: service, request: request, startTime: startTime)
+            return try await self.handleMoveWindow(service: service, request: request, startTime: startTime)
         }
     }
 
@@ -353,11 +354,11 @@ private enum SpaceAction {
     var description: String {
         switch self {
         case .list:
-            "list"
+            return "list"
         case .switchSpace:
-            "switch"
+            return "switch"
         case .moveWindow:
-            "move-window"
+            return "move-window"
         }
     }
 }
@@ -377,6 +378,7 @@ private struct SpaceActionValidationError: Error {
     init(_ message: String) { self.message = message }
 }
 
+@available(macOS 13.3, *)
 extension SpaceTool {
     @MainActor
     private func moveWindowToCurrentSpace(

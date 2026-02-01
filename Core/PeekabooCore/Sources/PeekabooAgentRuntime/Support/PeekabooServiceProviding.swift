@@ -3,6 +3,7 @@ import PeekabooAutomation
 
 /// Aggregated service provider protocol exposed to higher-level modules.
 @MainActor
+@available(macOS 13.3, *)
 public protocol PeekabooServiceProviding: AnyObject, Sendable {
     var logging: any LoggingServiceProtocol { get }
     var screenCapture: any ScreenCaptureServiceProtocol { get }
@@ -26,6 +27,7 @@ public protocol PeekabooServiceProviding: AnyObject, Sendable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension PeekabooServiceProviding {
     /// Install this service container as the default provider for MCP tool contexts and registry helpers.
     public func installAgentRuntimeDefaults() {

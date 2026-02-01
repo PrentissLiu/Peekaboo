@@ -13,6 +13,7 @@ protocol ErrorHandlingCommand {
     var jsonOutput: Bool { get }
 }
 
+@available(macOS 13.3, *)
 extension ErrorHandlingCommand {
     /// Handle errors with appropriate output format
     func handleError(_ error: any Error, customCode: ErrorCode? = nil) {
@@ -52,23 +53,23 @@ extension ErrorHandlingCommand {
         switch error {
         // FocusError mappings
         case let focusError as FocusError:
-            self.mapFocusErrorToCode(focusError)
+            return self.mapFocusErrorToCode(focusError)
 
         // PeekabooError mappings
         case let peekabooError as PeekabooError:
-            self.mapPeekabooErrorToCode(peekabooError)
+            return self.mapPeekabooErrorToCode(peekabooError)
 
         // CaptureError mappings
         case let captureError as CaptureError:
-            self.mapCaptureErrorToCode(captureError)
+            return self.mapCaptureErrorToCode(captureError)
 
         // Commander ValidationError
         case is Commander.ValidationError:
-            .VALIDATION_ERROR
+            return .VALIDATION_ERROR
 
         // Default
         default:
-            .INTERNAL_SWIFT_ERROR
+            return .INTERNAL_SWIFT_ERROR
         }
     }
 
@@ -97,135 +98,136 @@ extension ErrorHandlingCommand {
     private func lookupErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .appNotFound:
-            .APP_NOT_FOUND
+            return .APP_NOT_FOUND
         case .ambiguousAppIdentifier:
-            .AMBIGUOUS_APP_IDENTIFIER
+            return .AMBIGUOUS_APP_IDENTIFIER
         case .windowNotFound:
-            .WINDOW_NOT_FOUND
+            return .WINDOW_NOT_FOUND
         case .elementNotFound:
-            .ELEMENT_NOT_FOUND
+            return .ELEMENT_NOT_FOUND
         case .sessionNotFound:
-            .SESSION_NOT_FOUND
+            return .SESSION_NOT_FOUND
         case .snapshotNotFound:
-            .SNAPSHOT_NOT_FOUND
+            return .SNAPSHOT_NOT_FOUND
         case .menuNotFound:
-            .MENU_BAR_NOT_FOUND
+            return .MENU_BAR_NOT_FOUND
         case .menuItemNotFound:
-            .MENU_ITEM_NOT_FOUND
+            return .MENU_ITEM_NOT_FOUND
         default:
-            nil
+            return nil
         }
     }
 
     private func permissionErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .permissionDeniedScreenRecording:
-            .PERMISSION_ERROR_SCREEN_RECORDING
+            return .PERMISSION_ERROR_SCREEN_RECORDING
         case .permissionDeniedAccessibility:
-            .PERMISSION_ERROR_ACCESSIBILITY
+            return .PERMISSION_ERROR_ACCESSIBILITY
         default:
-            nil
+            return nil
         }
     }
 
     private func timeoutErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .captureTimeout, .timeout:
-            .TIMEOUT
+            return .TIMEOUT
         default:
-            nil
+            return nil
         }
     }
 
     private func automationErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .captureFailed, .clickFailed, .typeFailed:
-            .CAPTURE_FAILED
+            return .CAPTURE_FAILED
         case .serviceUnavailable, .networkError, .apiError, .commandFailed, .encodingError:
-            .UNKNOWN_ERROR
+            return .UNKNOWN_ERROR
         default:
-            nil
+            return nil
         }
     }
 
     private func inputErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .invalidCoordinates:
-            .INVALID_COORDINATES
+            return .INVALID_COORDINATES
         case .fileIOError:
-            .FILE_IO_ERROR
+            return .FILE_IO_ERROR
         case .invalidInput:
-            .INVALID_INPUT
+            return .INVALID_INPUT
         default:
-            nil
+            return nil
         }
     }
 
     private func credentialErrorCode(for error: PeekabooError) -> ErrorCode? {
         switch error {
         case .noAIProviderAvailable, .authenticationFailed:
-            .MISSING_API_KEY
+            return .MISSING_API_KEY
         case .aiProviderError:
-            .AGENT_ERROR
+            return .AGENT_ERROR
         default:
-            nil
+            return nil
         }
     }
 
     private func mapCaptureErrorToCode(_ error: CaptureError) -> ErrorCode {
         switch error {
         case .screenRecordingPermissionDenied, .permissionDeniedScreenRecording:
-            .PERMISSION_ERROR_SCREEN_RECORDING
+            return .PERMISSION_ERROR_SCREEN_RECORDING
         case .accessibilityPermissionDenied:
-            .PERMISSION_ERROR_ACCESSIBILITY
+            return .PERMISSION_ERROR_ACCESSIBILITY
         case .appleScriptPermissionDenied:
-            .PERMISSION_ERROR_APPLESCRIPT
+            return .PERMISSION_ERROR_APPLESCRIPT
         case .noDisplaysAvailable, .noDisplaysFound:
-            .CAPTURE_FAILED
+            return .CAPTURE_FAILED
         case .invalidDisplayID, .invalidDisplayIndex:
-            .INVALID_ARGUMENT
+            return .INVALID_ARGUMENT
         case .captureCreationFailed, .windowCaptureFailed, .captureFailed, .captureFailure:
-            .CAPTURE_FAILED
+            return .CAPTURE_FAILED
         case .windowNotFound, .noWindowsFound:
-            .WINDOW_NOT_FOUND
+            return .WINDOW_NOT_FOUND
         case .windowTitleNotFound:
-            .WINDOW_NOT_FOUND
+            return .WINDOW_NOT_FOUND
         case .fileWriteError, .fileIOError:
-            .FILE_IO_ERROR
+            return .FILE_IO_ERROR
         case .appNotFound:
-            .APP_NOT_FOUND
+            return .APP_NOT_FOUND
         case .invalidWindowIndexOld, .invalidWindowIndex:
-            .INVALID_ARGUMENT
+            return .INVALID_ARGUMENT
         case .invalidArgument:
-            .INVALID_ARGUMENT
+            return .INVALID_ARGUMENT
         case .unknownError:
-            .UNKNOWN_ERROR
+            return .UNKNOWN_ERROR
         case .noFrontmostApplication:
-            .WINDOW_NOT_FOUND
+            return .WINDOW_NOT_FOUND
         case .invalidCaptureArea:
-            .INVALID_ARGUMENT
+            return .INVALID_ARGUMENT
         case .ambiguousAppIdentifier:
-            .AMBIGUOUS_APP_IDENTIFIER
+            return .AMBIGUOUS_APP_IDENTIFIER
         case .imageConversionFailed:
-            .CAPTURE_FAILED
+            return .CAPTURE_FAILED
         case .detectionTimedOut:
-            .TIMEOUT
+            return .TIMEOUT
         }
     }
 
     private func mapFocusErrorToCode(_ error: FocusError) -> ErrorCode {
-        errorCode(for: error)
+        return errorCode(for: error)
     }
 }
 
+@available(macOS 13.3, *)
 func errorCode(for focusError: FocusError) -> ErrorCode {
     switch focusError {
     case .applicationNotRunning:
-        .APP_NOT_FOUND
+        return .APP_NOT_FOUND
     case .focusVerificationTimeout, .timeoutWaitingForCondition:
-        .TIMEOUT
+        return .TIMEOUT
     default:
-        .WINDOW_NOT_FOUND
+        return .WINDOW_NOT_FOUND
     }
 }
 
@@ -238,6 +240,7 @@ protocol OutputFormattable {
     var outputLogger: Logger { get }
 }
 
+@available(macOS 13.3, *)
 extension OutputFormattable {
     /// Output data in appropriate format
     func output(_ data: some Codable, humanReadable: () -> Void) {
@@ -266,6 +269,7 @@ extension OutputFormattable {
 
 /// Check and require screen recording permission
 @MainActor
+@available(macOS 13.3, *)
 func requireScreenRecordingPermission(services: any PeekabooServiceProviding) async throws {
     // Check and require screen recording permission
     let hasPermission = await Task { @MainActor in
@@ -279,6 +283,7 @@ func requireScreenRecordingPermission(services: any PeekabooServiceProviding) as
 
 /// Check and require accessibility permission
 @MainActor
+@available(macOS 13.3, *)
 func requireAccessibilityPermission(services: any PeekabooServiceProviding) throws {
     if !services.permissions.checkAccessibilityPermission() {
         throw CaptureError.accessibilityPermissionDenied
@@ -287,6 +292,7 @@ func requireAccessibilityPermission(services: any PeekabooServiceProviding) thro
 
 // MARK: - Service Bridges
 
+@available(macOS 13.3, *)
 enum AutomationServiceBridge {
     static func waitForElement(
         automation: any UIAutomationServiceProtocol,
@@ -411,12 +417,14 @@ enum AutomationServiceBridge {
     }
 }
 
+@available(macOS 13.3, *)
 struct TypeActionsRequest: Sendable {
     let actions: [TypeAction]
     let cadence: TypingCadence
     let snapshotId: String?
 }
 
+@available(macOS 13.3, *)
 struct DragRequest: Sendable {
     let from: CGPoint
     let to: CGPoint
@@ -426,11 +434,13 @@ struct DragRequest: Sendable {
     let profile: MouseMovementProfile
 }
 
+@available(macOS 13.3, *)
 enum CursorMovementProfileSelection: String {
     case linear
     case human
 }
 
+@available(macOS 13.3, *)
 struct CursorMovementParameters {
     let profile: MouseMovementProfile
     let duration: Int
@@ -439,6 +449,7 @@ struct CursorMovementParameters {
     let profileName: String
 }
 
+@available(macOS 13.3, *)
 enum CursorMovementResolver {
     // swiftlint:disable:next function_parameter_count
     static func resolve(
@@ -487,6 +498,7 @@ enum CursorMovementResolver {
     }
 }
 
+@available(macOS 13.3, *)
 enum WindowServiceBridge {
     static func closeWindow(windows: any WindowManagementServiceProtocol, target: WindowTarget) async throws {
         try await Task { @MainActor in
@@ -558,6 +570,7 @@ enum WindowServiceBridge {
     }
 }
 
+@available(macOS 13.3, *)
 enum MenuServiceBridge {
     static func listMenus(menu: any MenuServiceProtocol, appIdentifier: String) async throws -> MenuStructure {
         try await Task { @MainActor in
@@ -631,6 +644,7 @@ enum MenuServiceBridge {
     }
 }
 
+@available(macOS 13.3, *)
 enum DockServiceBridge {
     static func launchFromDock(dock: any DockServiceProtocol, appName: String) async throws {
         try await Task { @MainActor in
@@ -701,6 +715,7 @@ func withTimeout<T: Sendable>(
 
 // MARK: - Window Target Extensions
 
+@available(macOS 13.3, *)
 extension WindowIdentificationOptions {
     /// Create a window target from options
     func createTarget() -> WindowTarget {
@@ -725,13 +740,13 @@ extension WindowIdentificationOptions {
     func selectWindow(from windows: [ServiceWindowInfo]) -> ServiceWindowInfo? {
         // Select a window from a list based on options
         if let windowId {
-            windows.first(where: { $0.windowID == windowId })
+            return windows.first(where: { $0.windowID == windowId })
         } else if let title = windowTitle {
-            windows.first { $0.title.localizedCaseInsensitiveContains(title) }
+            return windows.first { $0.title.localizedCaseInsensitiveContains(title) }
         } else if let index = windowIndex, index < windows.count {
-            windows[index]
+            return windows[index]
         } else {
-            windows.first(where: { window in
+            return windows.first(where: { window in
                 window.bounds.width >= 50 &&
                     window.bounds.height >= 50 &&
                     window.windowLevel == 0
@@ -799,6 +814,7 @@ extension WindowIdentificationOptions {
 /// Marker protocol for commands that need to resolve applications using injected services.
 protocol ApplicationResolver {}
 
+@available(macOS 13.3, *)
 extension ApplicationResolver {
     func resolveApplication(
         _ identifier: String,
@@ -822,6 +838,7 @@ extension ApplicationResolver {
 
 // MARK: - Capture Error Extensions
 
+@available(macOS 13.3, *)
 extension Error {
     /// Convert any error to a CaptureError if possible
     var asCaptureError: CaptureError {

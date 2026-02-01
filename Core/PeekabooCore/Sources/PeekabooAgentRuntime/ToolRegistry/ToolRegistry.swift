@@ -160,12 +160,12 @@ public enum ToolRegistry {
     public static func allTools(using services: (any PeekabooServiceProviding)? = nil) -> [PeekabooToolDefinition] {
         // Tools have been refactored into PeekabooAgentService+Tools.swift
         // We now create PeekabooToolDefinitions from the agent service
-        let resolvedServices = services ?? MainActor.assumeIsolated {
+        let resolvedServices = services ?? {
             guard let factory = self.defaultServicesFactory else {
                 fatalError("ToolRegistry default services factory not configured.")
             }
             return factory()
-        }
+        }()
 
         guard let agentService = try? PeekabooAgentService(services: resolvedServices) else {
             return []

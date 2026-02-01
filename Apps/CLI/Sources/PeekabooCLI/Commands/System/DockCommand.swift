@@ -7,8 +7,9 @@ import PeekabooFoundation
 
 /// Interact with the macOS Dock
 @MainActor
+@available(macOS 13.3, *)
 struct DockCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "dock",
@@ -42,6 +43,7 @@ struct DockCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand {
     // MARK: - Launch from Dock
 
@@ -353,17 +355,20 @@ extension DockCommand {
 // MARK: - Subcommand Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.LaunchSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "launch", abstract: "Launch an application from the Dock")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand.LaunchSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.LaunchSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.decodePositional(0, label: "app")
@@ -372,8 +377,9 @@ extension DockCommand.LaunchSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.RightClickSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "right-click",
@@ -383,9 +389,11 @@ extension DockCommand.RightClickSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand.RightClickSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.RightClickSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = try values.requireOption("app", as: String.self)
@@ -394,17 +402,20 @@ extension DockCommand.RightClickSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.HideSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "hide", abstract: "Hide the Dock")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand.HideSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.HideSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values
@@ -412,17 +423,20 @@ extension DockCommand.HideSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.ShowSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "show", abstract: "Show the Dock")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand.ShowSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.ShowSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values
@@ -430,17 +444,20 @@ extension DockCommand.ShowSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.ListSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "list", abstract: "List all Dock items")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension DockCommand.ListSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DockCommand.ListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.includeAll = values.flag("includeAll")
@@ -449,6 +466,7 @@ extension DockCommand.ListSubcommand: CommanderBindableCommand {
 
 // MARK: - Error Handling
 
+@available(macOS 13.3, *)
 private func handleDockServiceError(_ error: DockError, jsonOutput: Bool, logger: Logger) {
     let errorCode: ErrorCode = {
         switch error {

@@ -3,6 +3,7 @@ import PeekabooBridge
 import PeekabooCore
 
 /// Shared permission checking and formatting utilities
+@available(macOS 13.3, *)
 enum PermissionHelpers {
     struct PermissionInfo: Codable {
         let name: String
@@ -79,17 +80,16 @@ enum PermissionHelpers {
             ? await self.remotePermissionsStatus(socketPath: socketPath)
             : nil
 
-        let status: PermissionsStatus = {
-            if let remoteStatus {
-                return remoteStatus
-            } else {
-                return await Task { @MainActor in
-                    let screenRecording = await services.screenCapture.hasScreenRecordingPermission()
-                    let accessibility = await services.automation.hasAccessibilityPermission()
-                    return PermissionsStatus(screenRecording: screenRecording, accessibility: accessibility)
-                }.value
-            }
-        }()
+        let status: PermissionsStatus
+        if let remoteStatus {
+            status = remoteStatus
+        } else {
+            status = await Task { @MainActor in
+                let screenRecording = await services.screenCapture.hasScreenRecordingPermission()
+                let accessibility = await services.automation.hasAccessibilityPermission()
+                return PermissionsStatus(screenRecording: screenRecording, accessibility: accessibility)
+            }.value
+        }
 
         let permissionList = [
             PermissionInfo(

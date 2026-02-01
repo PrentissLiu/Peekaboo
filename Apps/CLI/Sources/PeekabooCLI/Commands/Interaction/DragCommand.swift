@@ -9,6 +9,7 @@ import PeekabooFoundation
 /// Perform drag and drop operations using intelligent element finding
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct DragCommand: ErrorHandlingCommand, OutputFormattable {
     @OptionGroup var target: InteractionTargetOptions
 
@@ -333,8 +334,9 @@ private struct DragResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension DragCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "drag",
@@ -356,9 +358,11 @@ extension DragCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DragCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension DragCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.target = try values.makeInteractionTargetOptions()
@@ -380,4 +384,5 @@ extension DragCommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension DragCommand: ApplicationResolver {}

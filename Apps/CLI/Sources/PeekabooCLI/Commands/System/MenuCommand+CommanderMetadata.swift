@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension MenuCommand.ClickSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -23,6 +24,7 @@ extension MenuCommand.ClickSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ClickExtraSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -42,6 +44,7 @@ extension MenuCommand.ClickExtraSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ListSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -60,6 +63,7 @@ extension MenuCommand.ListSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension MenuCommand.ListAllSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(

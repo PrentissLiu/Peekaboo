@@ -11,14 +11,18 @@ public enum TransportType: CustomStringConvertible {
 
     public nonisolated var description: String {
         switch self {
-        case .stdio: "stdio"
-        case .http: "http"
-        case .sse: "sse"
+        case .stdio:
+            return "stdio"
+        case .http:
+            return "http"
+        case .sse:
+            return "sse"
         }
     }
 }
 
 /// Peekaboo MCP Server implementation
+@available(macOS 13.3, *)
 public actor PeekabooMCPServer {
     private let server: Server
     private let toolRegistry: MCPToolRegistry
@@ -30,7 +34,7 @@ public actor PeekabooMCPServer {
     public init() async throws {
         self.logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "server")
         self.toolRegistry = await MCPToolRegistry()
-        self.toolContext = await MainActor.run { MCPToolContext.makeDefault() }
+        self.toolContext = MCPToolContext.makeDefault()
 
         // Initialize the official MCP Server
         self.server = Server(
@@ -211,13 +215,13 @@ public enum MCPError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case let .notImplemented(feature):
-            "\(feature) is not yet implemented"
+            return "\(feature) is not yet implemented"
         case let .toolNotFound(tool):
-            "Tool '\(tool)' not found"
+            return "Tool '\(tool)' not found"
         case let .invalidArguments(details):
-            "Invalid arguments: \(details)"
+            return "Invalid arguments: \(details)"
         case let .executionFailed(message):
-            "Execution failed: \(message)"
+            return "Execution failed: \(message)"
         }
     }
 }

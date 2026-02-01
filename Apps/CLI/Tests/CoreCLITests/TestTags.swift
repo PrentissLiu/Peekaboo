@@ -47,7 +47,7 @@ enum CLITestEnvironment {
         ProcessInfo.processInfo.environment[key]?.lowercased() == "true"
     }
 
-    @preconcurrency nonisolated(unsafe) static var runAutomationScenarios: Bool {
+    @preconcurrency static var runAutomationScenarios: Bool {
         flag("RUN_AUTOMATION_TESTS") || flag("RUN_LOCAL_TESTS")
     }
 }

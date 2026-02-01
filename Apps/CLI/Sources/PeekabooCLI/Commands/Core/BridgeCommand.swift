@@ -6,6 +6,7 @@ import PeekabooFoundation
 import Security
 
 /// Diagnose Peekaboo Bridge host connectivity and resolution.
+@available(macOS 13.3, *)
 struct BridgeCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "bridge",
@@ -35,10 +36,11 @@ struct BridgeCommand: ParsableCommand {
     )
 }
 
+@available(macOS 13.3, *)
 extension BridgeCommand {
     @MainActor
     struct StatusSubcommand: OutputFormattable, RuntimeOptionsConfigurable {
-        nonisolated(unsafe) static var commandDescription: CommandDescription {
+        static var commandDescription: CommandDescription {
             MainActorCommandDescription.describe {
                 CommandDescription(
                     commandName: "status",
@@ -121,9 +123,11 @@ extension BridgeCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension BridgeCommand.StatusSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension BridgeCommand.StatusSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_: CommanderBindableValues) throws {
         // No command-specific flags; runtime flags are bound via RuntimeOptionsConfigurable.
@@ -132,6 +136,7 @@ extension BridgeCommand.StatusSubcommand: CommanderBindableCommand {
 
 // MARK: - Diagnostics model
 
+@available(macOS 13.3, *)
 private struct BridgeDiagnostics: Sendable {
     private let logger: Logger
 
@@ -245,6 +250,7 @@ private struct BridgeDiagnostics: Sendable {
     }
 }
 
+@available(macOS 13.3, *)
 private struct BridgeStatusReport: Codable, Sendable {
     let remoteSkipped: Bool
     let remoteSkipReason: String?
@@ -253,6 +259,7 @@ private struct BridgeStatusReport: Codable, Sendable {
     let client: BridgeClientReport
 }
 
+@available(macOS 13.3, *)
 private struct BridgeClientReport: Codable, Sendable {
     let bundleIdentifier: String?
     let teamIdentifier: String?
@@ -273,6 +280,7 @@ private struct BridgeClientReport: Codable, Sendable {
     }
 }
 
+@available(macOS 13.3, *)
 private struct BridgeCandidateReport: Codable, Sendable {
     let socketPath: String
     let result: BridgeCandidateResult
@@ -306,12 +314,14 @@ private struct BridgeCandidateReport: Codable, Sendable {
     }
 }
 
+@available(macOS 13.3, *)
 private enum BridgeCandidateResult: Codable, Sendable {
     case skipped
     case success(BridgeHandshakeReport)
     case failure(BridgeCandidateErrorReport)
 }
 
+@available(macOS 13.3, *)
 private struct BridgeHandshakeReport: Codable, Sendable {
     let negotiatedVersion: PeekabooBridgeProtocolVersion
     let hostKind: PeekabooBridgeHostKind
@@ -382,6 +392,7 @@ private struct BridgeCandidateErrorReport: Codable, Sendable {
     }
 }
 
+@available(macOS 13.3, *)
 private struct BridgeSelectionReport: Codable, Sendable {
     enum Source: String, Codable, Sendable {
         case remote

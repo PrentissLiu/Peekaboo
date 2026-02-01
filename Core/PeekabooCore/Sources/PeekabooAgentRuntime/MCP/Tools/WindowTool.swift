@@ -6,6 +6,7 @@ import PeekabooFoundation
 import TachikomaMCP
 
 /// MCP tool for manipulating application windows
+@available(macOS 13.3, *)
 public struct WindowTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "WindowTool")
     private let context: MCPToolContext
@@ -516,7 +517,7 @@ private enum WindowActionError: Error {
     var message: String {
         switch self {
         case let .missingParameters(details):
-            details
+            return details
         }
     }
 }

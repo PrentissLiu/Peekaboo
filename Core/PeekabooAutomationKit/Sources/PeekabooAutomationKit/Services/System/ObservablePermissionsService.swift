@@ -2,6 +2,7 @@ import Combine
 import Foundation
 import os.log
 
+@available(macOS 13.3, *)
 @MainActor
 public protocol ObservablePermissionsServiceProtocol {
     var screenRecordingStatus: ObservablePermissionsService.PermissionState { get }
@@ -56,9 +57,12 @@ public final class ObservablePermissionsService: ObservablePermissionsServicePro
 
         public var displayName: String {
             switch self {
-            case .notDetermined: "Not Determined"
-            case .denied: "Denied"
-            case .authorized: "Authorized"
+            case .notDetermined:
+                return "Not Determined"
+            case .denied:
+                return "Denied"
+            case .authorized:
+                return "Authorized"
             }
         }
     }
@@ -66,10 +70,14 @@ public final class ObservablePermissionsService: ObservablePermissionsServicePro
     // MARK: - Initialization
 
     @MainActor
-    public init(core: PermissionsService = PermissionsService()) {
+    public init(core: PermissionsService) {
         self.core = core
         self.status = core.checkAllPermissions()
         self.updatePermissionStates()
+    }
+
+    public convenience init() {
+        self.init(core: PermissionsService())
     }
 
     // MARK: - Public Methods
@@ -156,6 +164,7 @@ public final class ObservablePermissionsService: ObservablePermissionsServicePro
 
 // MARK: - Convenience Extensions
 
+@available(macOS 13.3, *)
 extension ObservablePermissionsService {
     /// Permission display information
     public struct PermissionInfo {
@@ -172,31 +181,31 @@ extension ObservablePermissionsService {
 
             public var displayName: String {
                 switch self {
-                case .screenRecording: "Screen Recording"
-                case .accessibility: "Accessibility"
-                case .appleScript: "AppleScript"
+                case .screenRecording: return "Screen Recording"
+                case .accessibility: return "Accessibility"
+                case .appleScript: return "AppleScript"
                 }
             }
 
             public var explanation: String {
                 switch self {
                 case .screenRecording:
-                    "Required to capture screenshots and analyze screen content"
+                    return "Required to capture screenshots and analyze screen content"
                 case .accessibility:
-                    "Required to interact with UI elements and send input events"
+                    return "Required to interact with UI elements and send input events"
                 case .appleScript:
-                    "Required to control applications and automate system tasks"
+                    return "Required to control applications and automate system tasks"
                 }
             }
 
             public var settingsURLString: String {
                 switch self {
                 case .screenRecording:
-                    "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
+                    return "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
                 case .accessibility:
-                    "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+                    return "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
                 case .appleScript:
-                    "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"
+                    return "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"
                 }
             }
         }

@@ -11,6 +11,7 @@ protocol ApplicationResolvable {
     var pid: Int32? { get }
 }
 
+@available(macOS 13.3, *)
 extension ApplicationResolvable {
     /// Resolves the application identifier from app and/or pid parameters
     /// Supports lenient handling for redundant but non-conflicting parameters
@@ -68,6 +69,7 @@ protocol ApplicationResolvablePositional: ApplicationResolvable {
     var pid: Int32? { get }
 }
 
+@available(macOS 13.3, *)
 extension ApplicationResolvablePositional {
     var app: String? { self.positionalAppIdentifier }
 }

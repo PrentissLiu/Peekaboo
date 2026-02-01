@@ -69,15 +69,15 @@ public class SystemToolFormatter: BaseToolFormatter {
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .shell:
-            self.formatShellResult(result)
+            return self.formatShellResult(result)
         case .wait:
-            self.formatWaitResult(result)
+            return self.formatWaitResult(result)
         case .copyToClipboard:
-            self.formatCopyResult(result)
+            return self.formatCopyResult(result)
         case .pasteFromClipboard:
-            self.formatPasteResult(result)
+            return self.formatPasteResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 

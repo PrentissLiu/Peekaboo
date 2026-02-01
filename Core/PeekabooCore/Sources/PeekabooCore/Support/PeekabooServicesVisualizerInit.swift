@@ -6,6 +6,7 @@
 import Foundation
 import PeekabooVisualizer
 
+@available(macOS 13.3, *)
 extension PeekabooServices {
     /// Prepares the visualizer event bridge when running from the CLI.
     /// Call this early during startup so the shared storage exists before commands emit events.

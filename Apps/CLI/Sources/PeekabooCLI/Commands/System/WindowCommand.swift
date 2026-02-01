@@ -9,6 +9,7 @@ import PeekabooFoundation
 
 /// Manipulate application windows with various actions
 @MainActor
+@available(macOS 13.3, *)
 struct WindowCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "window",
@@ -75,6 +76,7 @@ struct WindowCommand: ParsableCommand {
 // MARK: - Common Options
 
 @MainActor
+@available(macOS 13.3, *)
 struct WindowIdentificationOptions: CommanderParsable, ApplicationResolvable {
     @Option(name: .long, help: "Target application name, bundle ID, or 'PID:12345'")
     var app: String?
@@ -148,6 +150,7 @@ struct WindowIdentificationOptions: CommanderParsable, ApplicationResolvable {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowIdentificationOptions {
     @MainActor
     fileprivate func resolveApplicationInfo(
@@ -160,6 +163,7 @@ extension WindowIdentificationOptions {
 
 // MARK: - Helper Functions
 
+@available(macOS 13.3, *)
 private func createWindowActionResult(
     action: String,
     success: Bool,
@@ -187,6 +191,7 @@ private func createWindowActionResult(
     )
 }
 
+@available(macOS 13.3, *)
 private func logWindowAction(
     action: String,
     appName: String?,
@@ -209,6 +214,7 @@ private func logWindowAction(
 
 // MARK: - Subcommands
 
+@available(macOS 13.3, *)
 extension WindowCommand {
     @MainActor
     struct CloseSubcommand: ErrorHandlingCommand, OutputFormattable {
@@ -918,10 +924,10 @@ extension WindowCommand {
                         // Sort spaces by ID (nil first for windows not on any space)
                         let sortedSpaces = windowsBySpace.keys.sorted { a, b in
                             switch (a, b) {
-                            case (nil, nil): false
-                            case (nil, _): true
-                            case (_, nil): false
-                            case let (a?, b?): a < b
+                            case (nil, nil): return false
+                            case (nil, _): return true
+                            case (_, nil): return false
+                            case let (a?, b?): return a < b
                             }
                         }
 
@@ -968,6 +974,7 @@ extension WindowCommand {
 
 // MARK: - Response Types
 
+@available(macOS 13.3, *)
 struct WindowActionResult: Codable {
     let action: String
     let success: Bool
@@ -981,85 +988,100 @@ struct WindowActionResult: Codable {
 // MARK: - Subcommand Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MoveSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "move", abstract: "Move a window to a new position")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MoveSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.ResizeSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "resize", abstract: "Resize a window")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.ResizeSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.SetBoundsSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "set-bounds", abstract: "Set window position and size in one operation")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.SetBoundsSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.WindowListSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "list", abstract: "List windows for an application")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.WindowListSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.CloseSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "close", abstract: "Close a window")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.CloseSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MinimizeSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "minimize", abstract: "Minimize a window to the Dock")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MinimizeSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MaximizeSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(commandName: "maximize", abstract: "Maximize a window (full screen)")
         }
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.MaximizeSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.FocusSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "focus",
@@ -1083,11 +1105,13 @@ extension WindowCommand.FocusSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension WindowCommand.FocusSubcommand: AsyncRuntimeCommand {}
 
 // MARK: - Commander Binding
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.CloseSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1095,6 +1119,7 @@ extension WindowCommand.CloseSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MinimizeSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1102,6 +1127,7 @@ extension WindowCommand.MinimizeSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MaximizeSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1109,6 +1135,7 @@ extension WindowCommand.MaximizeSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.FocusSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1118,6 +1145,7 @@ extension WindowCommand.FocusSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.MoveSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1127,6 +1155,7 @@ extension WindowCommand.MoveSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.ResizeSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1136,6 +1165,7 @@ extension WindowCommand.ResizeSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.SetBoundsSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.windowOptions = try values.makeWindowOptions()
@@ -1147,6 +1177,7 @@ extension WindowCommand.SetBoundsSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension WindowCommand.WindowListSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")

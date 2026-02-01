@@ -5,6 +5,7 @@ import PeekabooFoundation
 /// Lightweight dependency container for MCP tools so they no longer reach for
 /// global singletons directly. Each tool can receive the subset of
 /// services it needs, which keeps tests deterministic and unlocks DI.
+@available(macOS 13.3, *)
 public struct MCPToolContext: @unchecked Sendable {
     public let automation: any UIAutomationServiceProtocol
     public let menu: any MenuServiceProtocol
@@ -21,7 +22,6 @@ public struct MCPToolContext: @unchecked Sendable {
 
     @TaskLocal
     private static var taskOverride: MCPToolContext?
-    @MainActor
     private static var defaultContextFactory: (() -> MCPToolContext)?
 
     /// Default context backed by the configured factory closure.
@@ -29,12 +29,10 @@ public struct MCPToolContext: @unchecked Sendable {
         if let override = self.taskOverride {
             return override
         }
-        return MainActor.assumeIsolated {
-            guard let factory = self.defaultContextFactory else {
-                fatalError("MCPToolContext default factory not configured. Call configureDefaultContext(_:).")
-            }
-            return factory()
+        guard let factory = self.defaultContextFactory else {
+            fatalError("MCPToolContext default factory not configured. Call configureDefaultContext(_:).")
         }
+        return factory()
     }
 
     /// Temporarily override the shared context for the lifetime of `operation`.
@@ -48,7 +46,6 @@ public struct MCPToolContext: @unchecked Sendable {
     }
 
     /// Produce a fresh context using the process-wide services locator.
-    @MainActor
     public static func makeDefault() -> MCPToolContext {
         guard let factory = self.defaultContextFactory else {
             fatalError("MCPToolContext default factory not configured. Call configureDefaultContext(_:).")
@@ -57,7 +54,6 @@ public struct MCPToolContext: @unchecked Sendable {
     }
 
     /// Configure the default context factory used by `shared`/`makeDefault`.
-    @MainActor
     public static func configureDefaultContext(using factory: @escaping () -> MCPToolContext) {
         self.defaultContextFactory = factory
     }

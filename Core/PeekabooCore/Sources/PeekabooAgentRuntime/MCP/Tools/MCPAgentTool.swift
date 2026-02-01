@@ -5,6 +5,7 @@ import Tachikoma
 import TachikomaMCP
 
 /// MCP tool for executing complex automation tasks using an AI agent
+@available(macOS 13.3, *)
 public struct MCPAgentTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "AgentTool")
     private let context: MCPToolContext

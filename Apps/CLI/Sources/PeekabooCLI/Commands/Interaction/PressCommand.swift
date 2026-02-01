@@ -6,6 +6,7 @@ import PeekabooFoundation
 /// Press individual keys or key sequences
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct PressCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Key(s) to press")
     var keys: [String]
@@ -150,6 +151,7 @@ struct PressCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConf
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct PressResult: Codable {
     let success: Bool
     let keys: [String]
@@ -161,8 +163,9 @@ struct PressResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension PressCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "press",
@@ -205,9 +208,11 @@ extension PressCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension PressCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension PressCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         guard !values.positional.isEmpty else {

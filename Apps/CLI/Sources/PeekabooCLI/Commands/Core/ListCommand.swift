@@ -4,10 +4,12 @@ import Commander
 import Foundation
 import PeekabooCore
 
+@available(macOS 13.3, *)
 private typealias ScreenOutput = UnifiedToolOutput<ScreenListData>
 
 /// List running applications, windows, or check system permissions.
 @MainActor
+@available(macOS 13.3, *)
 struct ListCommand: ParsableCommand {
     static let commandDescription = CommandDescription(
         commandName: "list",
@@ -55,6 +57,7 @@ struct ListCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand {
     // MARK: - Apps
 
@@ -501,6 +504,7 @@ extension ListCommand {
 
 // MARK: - Screen List Data Model
 
+@available(macOS 13.3, *)
 struct ScreenListData {
     let screens: [ScreenDetails]
     let primaryIndex: Int?
@@ -527,16 +531,21 @@ struct ScreenListData {
     }
 }
 
-nonisolated extension ScreenListData: Sendable, Codable {}
-nonisolated extension ScreenListData.ScreenDetails: Sendable, Codable {}
-nonisolated extension ScreenListData.Resolution: Sendable, Codable {}
-nonisolated extension ScreenListData.Position: Sendable, Codable {}
+@available(macOS 13.3, *)
+extension ScreenListData: Sendable, Codable {}
+@available(macOS 13.3, *)
+extension ScreenListData.ScreenDetails: Sendable, Codable {}
+@available(macOS 13.3, *)
+extension ScreenListData.Resolution: Sendable, Codable {}
+@available(macOS 13.3, *)
+extension ScreenListData.Position: Sendable, Codable {}
 
 // MARK: - Subcommand Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.AppsSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "apps",
@@ -551,9 +560,11 @@ extension ListCommand.AppsSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.AppsSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.AppsSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         // Apps subcommand has no parameters today; binding satisfied to keep parity.
@@ -562,8 +573,9 @@ extension ListCommand.AppsSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.WindowsSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "windows",
@@ -577,9 +589,11 @@ extension ListCommand.WindowsSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.WindowsSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.WindowsSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         guard let resolvedApp = values.singleOption("app") else {
@@ -592,8 +606,9 @@ extension ListCommand.WindowsSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.PermissionsSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "permissions",
@@ -603,11 +618,13 @@ extension ListCommand.PermissionsSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.PermissionsSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.MenuBarSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "menubar",
@@ -617,9 +634,11 @@ extension ListCommand.MenuBarSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.MenuBarSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.MenuBarSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values
@@ -627,8 +646,9 @@ extension ListCommand.MenuBarSubcommand: CommanderBindableCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.ScreensSubcommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "screens",
@@ -638,9 +658,11 @@ extension ListCommand.ScreensSubcommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.ScreensSubcommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ListCommand.ScreensSubcommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         _ = values

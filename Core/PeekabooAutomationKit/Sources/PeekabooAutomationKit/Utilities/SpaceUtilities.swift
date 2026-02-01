@@ -133,10 +133,6 @@ func CGSShowSpaces(_ cid: CGSConnectionID, _ spaces: CFArray)
 @_silgen_name("CGSHideSpaces")
 func CGSHideSpaces(_ cid: CGSConnectionID, _ spaces: CFArray)
 
-/// Main display identifier constant
-@_silgen_name("kCGSPackagesMainDisplayIdentifier")
-let kCGSPackagesMainDisplayIdentifier: CFString
-
 /// Given an array of window numbers and an array of space IDs, adds each window to each space
 @_silgen_name("CGSAddWindowsToSpaces")
 func CGSAddWindowsToSpaces(_ cid: CGSConnectionID, _ windows: CFArray, _ spaces: CFArray)
@@ -232,12 +228,16 @@ public final class SpaceManagementService {
         return _connection!
     }
 
-    public init(feedbackClient: any AutomationFeedbackClient = NoopAutomationFeedbackClient()) {
+    public init(feedbackClient: any AutomationFeedbackClient) {
         self.feedbackClient = feedbackClient
         // Defer connection initialization until first use
         Task { @MainActor in
             self.feedbackClient.connect()
         }
+    }
+
+    public convenience init() {
+        self.init(feedbackClient: NoopAutomationFeedbackClient())
     }
 
     // MARK: - Space Information
@@ -442,11 +442,23 @@ public final class SpaceManagementService {
         // Show space switch visualization
         _ = await self.feedbackClient.showSpaceSwitch(from: Int(currentSpace), to: Int(spaceID), direction: direction)
 
-        // Use kCGSPackagesMainDisplayIdentifier for the main display
-        CGSManagedDisplaySetCurrentSpace(connection, kCGSPackagesMainDisplayIdentifier, spaceID)
+        let displayIdentifier = self.mainDisplayIdentifier() ?? "com.apple.spaces.display.main" as CFString
+        CGSManagedDisplaySetCurrentSpace(connection, displayIdentifier, spaceID)
 
         // Give the system time to perform the switch
         try? await Task.sleep(nanoseconds: 300_000_000) // 0.3s
+    }
+
+    private func mainDisplayIdentifier() -> CFString? {
+        guard let managedSpacesRef = CGSCopyManagedDisplaySpaces(connection) as? [[String: Any]] else {
+            return nil
+        }
+        for displayDict in managedSpacesRef {
+            if let identifier = displayDict["Display Identifier"] as? String {
+                return identifier as CFString
+            }
+        }
+        return nil
     }
 
     /// Switch to the Space containing a specific window
@@ -593,11 +605,16 @@ extension SpaceManagementService {
 
     private func mapSpaceType(_ rawValue: Int) -> SpaceInfo.SpaceType {
         switch rawValue {
-        case kCGSSpaceUser: .user
-        case kCGSSpaceFullscreen: .fullscreen
-        case kCGSSpaceSystem: .system
-        case kCGSSpaceTiled: .tiled
-        default: .unknown
+        case kCGSSpaceUser:
+            return .user
+        case kCGSSpaceFullscreen:
+            return .fullscreen
+        case kCGSSpaceSystem:
+            return .system
+        case kCGSSpaceTiled:
+            return .tiled
+        default:
+            return .unknown
         }
     }
 }
@@ -622,13 +639,13 @@ public enum SpaceError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case let .spaceNotFound(spaceID):
-            "Space with ID \(spaceID) not found"
+            return "Space with ID \(spaceID) not found"
         case let .windowNotInAnySpace(windowID):
-            "Window with ID \(windowID) is not in any Space"
+            return "Window with ID \(windowID) is not in any Space"
         case .failedToGetCurrentSpace:
-            "Failed to get current Space information"
+            return "Failed to get current Space information"
         case .failedToSwitchSpace:
-            "Failed to switch to target Space"
+            return "Failed to switch to target Space"
         }
     }
 }

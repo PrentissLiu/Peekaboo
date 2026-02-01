@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension CommandSignature {
     /// Add Peekaboo's standard runtime flags and options (extends Commander defaults).
     func withPeekabooRuntimeFlags() -> CommandSignature {

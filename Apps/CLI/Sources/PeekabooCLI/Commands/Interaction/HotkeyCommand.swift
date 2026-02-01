@@ -6,6 +6,7 @@ import PeekabooFoundation
 /// Presses key combinations like Cmd+C, Ctrl+A, etc. using the UIAutomationService.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct HotkeyCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Keys to press (comma-separated or space-separated)")
     var keysArgument: String?
@@ -130,6 +131,7 @@ struct HotkeyCommand: ErrorHandlingCommand, OutputFormattable {
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct HotkeyResult: Codable {
     let success: Bool
     let keys: [String]
@@ -140,8 +142,9 @@ struct HotkeyResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension HotkeyCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "hotkey",
@@ -176,9 +179,11 @@ extension HotkeyCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension HotkeyCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension HotkeyCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.keysArgument = values.positional.first

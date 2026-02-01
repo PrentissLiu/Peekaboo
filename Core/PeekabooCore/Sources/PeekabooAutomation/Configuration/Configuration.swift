@@ -236,8 +236,8 @@ public struct Configuration: Codable {
 
             public var displayName: String {
                 switch self {
-                case .openai: "OpenAI Compatible"
-                case .anthropic: "Anthropic Compatible"
+                case .openai: return "OpenAI Compatible"
+                case .anthropic: return "Anthropic Compatible"
                 }
             }
         }

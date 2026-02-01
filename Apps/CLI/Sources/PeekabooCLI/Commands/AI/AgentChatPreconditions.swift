@@ -5,6 +5,7 @@
 
 import Foundation
 
+@available(macOS 13.3, *)
 enum AgentChatPreconditions {
     struct Flags {
         let jsonOutput: Bool

@@ -296,7 +296,7 @@ public struct DetectedElement: Sendable, Codable {
 // ElementType is now in PeekabooFoundation
 
 /// Window context information for element detection
-public nonisolated struct WindowContext: Sendable, Codable {
+public struct WindowContext: Sendable, Codable {
     /// Application name
     public let applicationName: String?
 

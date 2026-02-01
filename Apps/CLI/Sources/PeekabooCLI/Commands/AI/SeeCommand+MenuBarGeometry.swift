@@ -5,6 +5,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     func menuBarRect() throws -> CGRect {
         guard let mainScreen = NSScreen.main ?? NSScreen.screens.first else {

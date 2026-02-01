@@ -12,31 +12,31 @@ public class MenuSystemToolFormatter: BaseToolFormatter {
         switch toolType {
         // Menu tools
         case .menuClick:
-            self.formatMenuClickResult(result)
+            return self.formatMenuClickResult(result)
 
         case .listMenus:
-            self.formatListMenuItemsResult(result)
+            return self.formatListMenuItemsResult(result)
 
         // Dialog tools
         case .dialogInput:
-            self.formatDialogInputResult(result)
+            return self.formatDialogInputResult(result)
 
         case .dialogClick:
-            self.formatDialogClickResult(result)
+            return self.formatDialogClickResult(result)
 
         // System tools
         case .shell:
-            self.formatShellResult(result)
+            return self.formatShellResult(result)
 
         case .wait:
-            self.formatWaitResult(result)
+            return self.formatWaitResult(result)
 
         // Dock tools
         case .dockClick:
-            self.formatDockClickResult(result)
+            return self.formatDockClickResult(result)
 
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 

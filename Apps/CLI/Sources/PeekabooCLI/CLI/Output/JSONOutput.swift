@@ -21,6 +21,7 @@ public class JSONOutput {
 /// Standard JSON response format for Peekaboo API output.
 ///
 /// This is now deprecated - use CodableJSONResponse with specific types instead
+@available(macOS 13.3, *)
 struct JSONResponse: Codable {
     let success: Bool
     let data: Empty? // Added for test compatibility
@@ -47,6 +48,7 @@ struct JSONResponse: Codable {
 ///
 /// Contains error details including message, standardized error code,
 /// and optional additional context.
+@available(macOS 13.3, *)
 struct ErrorInfo: Codable {
     let message: String
     let code: String
@@ -63,6 +65,7 @@ struct ErrorInfo: Codable {
 ///
 /// Provides consistent error identification across the API for proper
 /// error handling by clients and automation tools.
+@available(macOS 13.3, *)
 enum ErrorCode: String, Codable {
     case PERMISSION_ERROR_SCREEN_RECORDING
     case PERMISSION_ERROR_ACCESSIBILITY
@@ -100,6 +103,7 @@ enum ErrorCode: String, Codable {
     case INVALID_INPUT
 }
 
+@available(macOS 13.3, *)
 func outputJSON(_ response: JSONResponse, logger: Logger) {
     do {
         let encoder = JSONEncoder()
@@ -124,6 +128,7 @@ func outputJSON(_ response: JSONResponse, logger: Logger) {
     }
 }
 
+@available(macOS 13.3, *)
 func outputSuccessCodable(data: some Codable, messages: [String]? = nil, logger: Logger) {
     let debugLogs = logger.getDebugLogs()
     let response = CodableJSONResponse(
@@ -132,6 +137,7 @@ func outputSuccessCodable(data: some Codable, messages: [String]? = nil, logger:
     outputJSONCodable(response, logger: logger)
 }
 
+@available(macOS 13.3, *)
 func outputJSONCodable(_ response: some Encodable, logger: Logger) {
     do {
         let encoder = JSONEncoder()
@@ -162,6 +168,7 @@ func outputJSONCodable(_ response: some Encodable, logger: Logger) {
 ///
 /// Provides type-safe JSON responses when the data payload type
 /// is known at compile time.
+@available(macOS 13.3, *)
 struct CodableJSONResponse<T: Codable>: Codable {
     let success: Bool
     let data: T
@@ -169,20 +176,24 @@ struct CodableJSONResponse<T: Codable>: Codable {
     let debug_logs: [String]
 }
 
+@available(macOS 13.3, *)
 func outputError(message: String, code: ErrorCode, details: String? = nil, logger: Logger) {
     let error = ErrorInfo(message: message, code: code, details: details)
     let debugLogs = logger.getDebugLogs()
     outputJSON(JSONResponse(success: false, messages: nil, debugLogs: debugLogs, error: error), logger: logger)
 }
 
+@available(macOS 13.3, *)
 func outputFailure(message: String, logger: Logger, error: (any Error)? = nil) {
     let details = error.map { "\($0)" }
     outputError(message: message, code: .UNKNOWN_ERROR, details: details, logger: logger)
 }
 
 /// Empty type for successful responses with no data
+@available(macOS 13.3, *)
 struct Empty: Codable {}
 
+@available(macOS 13.3, *)
 extension Empty: ExpressibleByNilLiteral {
     init(nilLiteral: ()) {
         self.init()

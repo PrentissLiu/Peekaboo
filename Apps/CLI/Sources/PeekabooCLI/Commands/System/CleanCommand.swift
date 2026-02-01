@@ -5,6 +5,7 @@ import PeekabooCore
 /// Clean up snapshot cache and temporary files
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct CleanCommand: OutputFormattable, RuntimeOptionsConfigurable {
     static let commandDescription = CommandDescription(
         commandName: "clean",
@@ -68,7 +69,7 @@ struct CleanCommand: OutputFormattable, RuntimeOptionsConfigurable {
 
         do {
             // Validate options
-            let optionCount = [allSnapshots, olderThan != nil, self.snapshot != nil].count { $0 }
+            let optionCount = [allSnapshots, olderThan != nil, self.snapshot != nil].filter { $0 }.count
             guard optionCount == 1 else {
                 throw ValidationError("Specify exactly one of: --all-snapshots, --older-than, or --snapshot")
             }
@@ -156,6 +157,7 @@ struct CleanCommand: OutputFormattable, RuntimeOptionsConfigurable {
 
 // MARK: - Error Handling
 
+@available(macOS 13.3, *)
 private func handleFileServiceError(_ error: FileServiceError, jsonOutput: Bool, logger: Logger) {
     let errorCode: ErrorCode = {
         switch error {
@@ -178,9 +180,11 @@ private func handleFileServiceError(_ error: FileServiceError, jsonOutput: Bool,
     }
 }
 
+@available(macOS 13.3, *)
 extension CleanCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension CleanCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.allSnapshots = values.flag("allSnapshots")

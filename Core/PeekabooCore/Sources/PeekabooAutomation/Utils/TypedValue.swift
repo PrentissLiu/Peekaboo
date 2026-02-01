@@ -33,13 +33,13 @@ public enum TypedValue: Codable, Sendable, Equatable, Hashable {
     /// Returns the type of this value
     public var valueType: ValueType {
         switch self {
-        case .null: .null
-        case .bool: .boolean
-        case .int: .integer
-        case .double: .number
-        case .string: .string
-        case .array: .array
-        case .object: .object
+        case .null: return .null
+        case .bool: return .boolean
+        case .int: return .integer
+        case .double: return .number
+        case .string: return .string
+        case .array: return .array
+        case .object: return .object
         }
     }
 
@@ -60,9 +60,9 @@ public enum TypedValue: Codable, Sendable, Equatable, Hashable {
     /// Returns the value as a Double, converting from Int if needed
     public var doubleValue: Double? {
         switch self {
-        case let .double(value): value
-        case let .int(value): Double(value)
-        default: nil
+        case let .double(value): return value
+        case let .int(value): return Double(value)
+        default: return nil
         }
     }
 
@@ -97,19 +97,19 @@ public enum TypedValue: Codable, Sendable, Equatable, Hashable {
         // Convert to a JSON-compatible Any type
         switch self {
         case .null:
-            NSNull()
+            return NSNull()
         case let .bool(value):
-            value
+            return value
         case let .int(value):
-            value
+            return value
         case let .double(value):
-            value
+            return value
         case let .string(value):
-            value
+            return value
         case let .array(values):
-            values.map { $0.toJSON() }
+            return values.map { $0.toJSON() }
         case let .object(dict):
-            dict.mapValues { $0.toJSON() }
+            return dict.mapValues { $0.toJSON() }
         }
     }
 
@@ -210,15 +210,16 @@ public enum TypedValueError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case let .unsupportedType(type):
-            "Unsupported type for TypedValue: \(type)"
+            return "Unsupported type for TypedValue: \(type)"
         case let .conversionFailed(from, to):
-            "Failed to convert from \(from) to \(to)"
+            return "Failed to convert from \(from) to \(to)"
         }
     }
 }
 
 // MARK: - Convenience Initializers
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue {
     /// Create from any Encodable value
     public init(from value: some Encodable) throws {
@@ -240,6 +241,7 @@ extension TypedValue {
 
 // MARK: - Collection Helpers
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue {
     /// Create from a dictionary with string keys
     public static func fromDictionary(_ dict: [String: Any]) throws -> TypedValue {
@@ -259,42 +261,49 @@ extension TypedValue {
 
 // MARK: - ExpressibleBy Conformances
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByNilLiteral {
     public init(nilLiteral: ()) {
         self = .null
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByBooleanLiteral {
     public init(booleanLiteral value: Bool) {
         self = .bool(value)
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) {
         self = .int(value)
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByFloatLiteral {
     public init(floatLiteral value: Double) {
         self = .double(value)
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self = .string(value)
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: TypedValue...) {
         self = .array(elements)
     }
 }
 
+@available(macOS 13.3, iOS 17.0, watchOS 10.0, tvOS 17.0, visionOS 1.0, *)
 extension TypedValue: ExpressibleByDictionaryLiteral {
     public init(dictionaryLiteral elements: (String, TypedValue)...) {
         self = .object(Dictionary(uniqueKeysWithValues: elements))

@@ -6,6 +6,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for controlling applications (launch/quit/focus/etc.)
+@available(macOS 13.3, *)
 public struct AppTool: MCPTool {
     private let logger = Logger(subsystem: "boo.peekaboo.mcp", category: "AppTool")
     private let context: MCPToolContext

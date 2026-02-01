@@ -154,7 +154,7 @@ public enum CLIFormatter {
         result += "\n\nUI Elements by Type:"
         for role in sortedRoles {
             let elements = elementsByRole[role] ?? []
-            let actionable = elements.count(where: { $0.isActionable })
+            let actionable = elements.filter { $0.isActionable }.count
             result += "\n• \(role): \(elements.count)"
             if actionable > 0 {
                 result += " (\(actionable) actionable)"

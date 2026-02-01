@@ -10,12 +10,14 @@ import PeekabooFoundation
 import Tachikoma
 
 @MainActor
+@available(macOS 13.3, *)
 protocol ConfigRuntimeCommand {
     var runtime: CommandRuntime? { get set }
 
     mutating func prepare(using runtime: CommandRuntime)
 }
 
+@available(macOS 13.3, *)
 extension ConfigRuntimeCommand {
     /// Lazily unwrap the command runtime or crash fast during development.
     var resolvedRuntime: CommandRuntime {
@@ -66,6 +68,7 @@ extension ConfigRuntimeCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 struct ConfigCommandOutput {
     let logger: Logger
     let jsonOutput: Bool
@@ -108,6 +111,7 @@ struct ConfigCommandOutput {
     }
 }
 
+@available(macOS 13.3, *)
 struct SuccessOutput: Encodable {
     let success: Bool
     let data: [String: Any]
@@ -123,6 +127,7 @@ struct SuccessOutput: Encodable {
     }
 }
 
+@available(macOS 13.3, *)
 struct ErrorOutput: Encodable {
     let error: Bool
     let code: String
@@ -130,6 +135,7 @@ struct ErrorOutput: Encodable {
     let details: String?
 }
 
+@available(macOS 13.3, *)
 struct JSONValue: Encodable {
     let value: Any
 

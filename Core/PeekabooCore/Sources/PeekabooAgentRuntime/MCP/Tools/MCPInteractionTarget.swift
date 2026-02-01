@@ -8,9 +8,9 @@ enum MCPInteractionTargetError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .windowIndexRequiresApp:
-            "window_index requires app (or pid) so the index can be resolved deterministically."
+            return "window_index requires app (or pid) so the index can be resolved deterministically."
         case .invalidWindowId:
-            "window_id must be a positive integer."
+            return "window_id must be a positive integer."
         }
     }
 }

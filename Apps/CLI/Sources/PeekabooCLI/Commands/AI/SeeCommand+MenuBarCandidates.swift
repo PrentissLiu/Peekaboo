@@ -4,6 +4,7 @@ import Foundation
 import PeekabooCore
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand {
     func menuBarWindowList() -> [[String: Any]]? {
         CGWindowListCopyWindowInfo(

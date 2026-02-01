@@ -5,6 +5,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for performing swipe/drag gestures
+@available(macOS 13.3, *)
 public struct SwipeTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "SwipeTool")
     private let context: MCPToolContext

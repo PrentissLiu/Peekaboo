@@ -6,6 +6,7 @@ import PeekabooFoundation
 /// Types text into focused elements or sends keyboard input using the UIAutomationService.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct TypeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Argument(help: "Text to type")
     var text: String?
@@ -81,9 +82,9 @@ struct TypeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfi
     private var typingCadence: TypingCadence {
         switch self.resolvedProfile {
         case .human:
-            .human(wordsPerMinute: self.resolvedWordsPerMinute)
+            return .human(wordsPerMinute: self.resolvedWordsPerMinute)
         case .linear:
-            .fixed(milliseconds: self.delay)
+            return .fixed(milliseconds: self.delay)
         }
     }
 
@@ -152,11 +153,11 @@ struct TypeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfi
 
     private func resolveSnapshotId() async -> String? {
         if let providedSnapshot = snapshot {
-            providedSnapshot
+            return providedSnapshot
         } else if self.target.hasAnyTarget {
-            nil
+            return nil
         } else {
-            await self.services.snapshots.getMostRecentSnapshot()
+            return await self.services.snapshots.getMostRecentSnapshot()
         }
     }
 
@@ -319,6 +320,7 @@ struct TypeCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfi
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension TypeCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.text = try values.decodeOptionalPositional(0, label: "text")
@@ -350,6 +352,7 @@ extension TypeCommand: CommanderBindableCommand {
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct TypeCommandResult: Codable {
     let success: Bool
     let typedText: String?
@@ -363,8 +366,9 @@ struct TypeCommandResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension TypeCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "type",
@@ -418,4 +422,5 @@ extension TypeCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension TypeCommand: AsyncRuntimeCommand {}

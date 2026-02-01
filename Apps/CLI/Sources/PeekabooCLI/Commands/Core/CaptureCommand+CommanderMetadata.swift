@@ -1,11 +1,13 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension CaptureCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(options: [], flags: [])
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureLiveCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -49,6 +51,7 @@ extension CaptureLiveCommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureVideoCommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -80,6 +83,7 @@ extension CaptureVideoCommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension CaptureWatchAlias: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CaptureLiveCommand.commanderSignature()

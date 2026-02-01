@@ -4,6 +4,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for checking macOS system permissions
+@available(macOS 13.3, *)
 public struct PermissionsTool: MCPTool {
     private let context: MCPToolContext
 

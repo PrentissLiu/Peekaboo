@@ -1,5 +1,6 @@
 import Commander
 
+@available(macOS 13.3, *)
 extension ListCommand.WindowsSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature(
@@ -24,24 +25,28 @@ extension ListCommand.WindowsSubcommand: CommanderSignatureProviding {
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.AppsSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature()
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.MenuBarSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature()
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.ScreensSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature()
     }
 }
 
+@available(macOS 13.3, *)
 extension ListCommand.PermissionsSubcommand: CommanderSignatureProviding {
     static func commanderSignature() -> CommandSignature {
         CommandSignature()

@@ -117,7 +117,7 @@ extension UnifiedToolOutput {
 // MARK: - Specific Tool Data Types
 
 /// Data structure for application list results
-public nonisolated struct ServiceApplicationListData: Codable, Sendable {
+public struct ServiceApplicationListData: Codable, Sendable {
     public let applications: [ServiceApplicationInfo]
 
     public init(applications: [ServiceApplicationInfo]) {
@@ -126,7 +126,7 @@ public nonisolated struct ServiceApplicationListData: Codable, Sendable {
 }
 
 /// Data structure for window list results
-public nonisolated struct ServiceWindowListData: Codable, Sendable {
+public struct ServiceWindowListData: Codable, Sendable {
     public let windows: [ServiceWindowInfo]
     public let targetApplication: ServiceApplicationInfo?
 
@@ -163,7 +163,7 @@ public struct UIAnalysisData: Codable, Sendable {
         self.snapshotId = detectionResult.snapshotId
         self.screenshot = ScreenshotInfo(
             path: detectionResult.screenshotPath,
-            size: CGSize(width: 0, height: 0), // Size not available from ElementDetectionResult
+            size: CGSize(width: 0, height: 0) // Size not available from ElementDetectionResult
         )
 
         // Convert all elements to DetectedUIElement
@@ -340,7 +340,7 @@ public struct UIAnalysisData: Codable, Sendable {
     }
 
     /// Window context information
-    public nonisolated struct WindowContext: Codable, Sendable {
+    public struct WindowContext: Codable, Sendable {
         public let applicationName: String?
         public let windowTitle: String?
         public let windowBounds: CGRect?

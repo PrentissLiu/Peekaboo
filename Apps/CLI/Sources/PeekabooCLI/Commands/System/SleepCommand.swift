@@ -3,8 +3,9 @@ import Foundation
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct SleepCommand: OutputFormattable, RuntimeOptionsConfigurable {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "sleep",
@@ -66,6 +67,7 @@ struct SleepCommand: OutputFormattable, RuntimeOptionsConfigurable {
     }
 }
 
+@available(macOS 13.3, *)
 struct SleepResult: Codable {
     let success: Bool
     let requested_duration: Int
@@ -73,10 +75,13 @@ struct SleepResult: Codable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension SleepCommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension SleepCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension SleepCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.duration = try values.decodePositional(0, label: "duration", as: Int.self)

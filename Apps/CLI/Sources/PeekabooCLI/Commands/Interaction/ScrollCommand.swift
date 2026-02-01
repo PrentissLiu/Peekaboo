@@ -8,6 +8,7 @@ import PeekabooFoundation
 /// Supports scrolling on specific elements or at the current mouse position.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsConfigurable {
     @Option(help: "Scroll direction: up, down, left, or right")
     var direction: String
@@ -173,6 +174,7 @@ struct ScrollCommand: ErrorHandlingCommand, OutputFormattable, RuntimeOptionsCon
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct ScrollResult: Codable {
     let success: Bool
     let direction: String
@@ -185,8 +187,9 @@ struct ScrollResult: Codable {
 // MARK: - Conformances
 
 @MainActor
+@available(macOS 13.3, *)
 extension ScrollCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "scroll",
@@ -217,9 +220,11 @@ extension ScrollCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ScrollCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension ScrollCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.direction = try values.requireOption("direction", as: String.self)

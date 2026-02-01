@@ -85,31 +85,31 @@ public final class ToolFormatterRegistry: @unchecked Sendable {
         // Create appropriate formatter based on tool category
         switch toolType.category {
         case .vision:
-            VisionToolFormatter(toolType: toolType)
+            return VisionToolFormatter(toolType: toolType)
         case .automation:
-            UIAutomationToolFormatter(toolType: toolType)
+            return UIAutomationToolFormatter(toolType: toolType)
         case .ui:
-            UIAutomationToolFormatter(toolType: toolType)
+            return UIAutomationToolFormatter(toolType: toolType)
         case .app:
-            ApplicationToolFormatter(toolType: toolType)
+            return ApplicationToolFormatter(toolType: toolType)
         case .application:
-            ApplicationToolFormatter(toolType: toolType)
+            return ApplicationToolFormatter(toolType: toolType)
         case .window:
-            WindowToolFormatter(toolType: toolType)
+            return WindowToolFormatter(toolType: toolType)
         case .menu:
-            MenuSystemToolFormatter(toolType: toolType)
+            return MenuSystemToolFormatter(toolType: toolType)
         case .dialog:
-            MenuSystemToolFormatter(toolType: toolType)
+            return MenuSystemToolFormatter(toolType: toolType)
         case .dock:
-            MenuSystemToolFormatter(toolType: toolType)
+            return MenuSystemToolFormatter(toolType: toolType)
         case .element:
-            ElementToolFormatter(toolType: toolType)
+            return ElementToolFormatter(toolType: toolType)
         case .query:
-            ElementToolFormatter(toolType: toolType)
+            return ElementToolFormatter(toolType: toolType)
         case .system:
-            MenuSystemToolFormatter(toolType: toolType)
+            return MenuSystemToolFormatter(toolType: toolType)
         case .completion:
-            CommunicationToolFormatter(toolType: toolType)
+            return CommunicationToolFormatter(toolType: toolType)
         }
     }
 
@@ -127,25 +127,25 @@ public final class ToolFormatterRegistry: @unchecked Sendable {
         // Note: These cases are no longer needed since we replaced the base classes
         // but keeping for backward compatibility if needed
         case is ApplicationToolFormatter:
-            ApplicationToolFormatter(toolType: toolType)
+            return ApplicationToolFormatter(toolType: toolType)
         case is VisionToolFormatter:
-            VisionToolFormatter(toolType: toolType)
+            return VisionToolFormatter(toolType: toolType)
         case is UIAutomationToolFormatter:
-            UIAutomationToolFormatter(toolType: toolType)
+            return UIAutomationToolFormatter(toolType: toolType)
         case is MenuSystemToolFormatter:
-            MenuSystemToolFormatter(toolType: toolType)
+            return MenuSystemToolFormatter(toolType: toolType)
         case is WindowToolFormatter:
-            WindowToolFormatter(toolType: toolType)
+            return WindowToolFormatter(toolType: toolType)
         case is DockToolFormatter:
-            DockToolFormatter(toolType: toolType)
+            return DockToolFormatter(toolType: toolType)
         case is ElementToolFormatter:
-            ElementToolFormatter(toolType: toolType)
+            return ElementToolFormatter(toolType: toolType)
         case is SystemToolFormatter:
-            SystemToolFormatter(toolType: toolType)
+            return SystemToolFormatter(toolType: toolType)
         case is CommunicationToolFormatter:
-            CommunicationToolFormatter(toolType: toolType)
+            return CommunicationToolFormatter(toolType: toolType)
         default:
-            BaseToolFormatter(toolType: toolType)
+            return BaseToolFormatter(toolType: toolType)
         }
     }
 

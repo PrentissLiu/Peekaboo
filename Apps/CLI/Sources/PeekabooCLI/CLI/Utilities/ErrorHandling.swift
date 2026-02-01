@@ -4,6 +4,7 @@ import PeekabooFoundation
 
 // MARK: - Common Error Handling
 
+@available(macOS 13.3, *)
 private func emitError(
     message: String,
     code: ErrorCode,
@@ -28,6 +29,7 @@ private func emitError(
 // ApplicationError has been replaced by PeekabooError
 // Callers should use handleGenericError instead
 
+@available(macOS 13.3, *)
 func handleGenericError(_ error: any Error, jsonOutput: Bool, logger: Logger) {
     emitError(
         message: error.localizedDescription,
@@ -37,6 +39,7 @@ func handleGenericError(_ error: any Error, jsonOutput: Bool, logger: Logger) {
     )
 }
 
+@available(macOS 13.3, *)
 func handleValidationError(_ error: any Error, jsonOutput: Bool, logger: Logger) {
     emitError(
         message: error.localizedDescription,

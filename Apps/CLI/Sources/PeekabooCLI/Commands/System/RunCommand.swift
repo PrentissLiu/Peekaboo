@@ -4,8 +4,9 @@ import PeekabooCore
 
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct RunCommand: OutputFormattable {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "run",
@@ -59,8 +60,8 @@ struct RunCommand: OutputFormattable {
                 scriptPath: self.scriptPath,
                 description: script.description,
                 totalSteps: script.steps.count,
-                completedSteps: results.count { $0.success },
-                failedSteps: results.count { !$0.success },
+                completedSteps: results.filter { $0.success }.count,
+                failedSteps: results.filter { !$0.success }.count,
                 executionTime: Date().timeIntervalSince(startTime),
                 steps: results
             )
@@ -128,6 +129,7 @@ struct RunCommand: OutputFormattable {
     }
 }
 
+@available(macOS 13.3, *)
 struct ScriptExecutionResult: Codable {
     let success: Bool
     let scriptPath: String
@@ -139,6 +141,7 @@ struct ScriptExecutionResult: Codable {
     let steps: [PeekabooCore.StepResult]
 }
 
+@available(macOS 13.3, *)
 private enum ProcessServiceBridge {
     static func loadScript(services: any PeekabooServiceProviding, path: String) async throws -> PeekabooScript {
         try await Task { @MainActor in
@@ -159,10 +162,13 @@ private enum ProcessServiceBridge {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension RunCommand: ParsableCommand {}
+@available(macOS 13.3, *)
 extension RunCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension RunCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.scriptPath = try values.decodePositional(0, label: "scriptPath")

@@ -313,11 +313,11 @@ public enum VerificationError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .imageConversionFailed:
-            "Failed to convert screenshot for verification"
+            return "Failed to convert screenshot for verification"
         case let .aiCallFailed(error):
-            "AI verification call failed: \(error.localizedDescription)"
+            return "AI verification call failed: \(error.localizedDescription)"
         case let .parseError(response):
-            "Could not parse verification response: \(response.prefix(100))"
+            return "Could not parse verification response: \(response.prefix(100))"
         }
     }
 }

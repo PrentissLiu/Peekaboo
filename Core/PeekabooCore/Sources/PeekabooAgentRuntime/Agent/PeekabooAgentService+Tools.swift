@@ -467,7 +467,8 @@ extension PeekabooAgentService {
     private func requiredFields(from schemaDict: [String: Value]) -> [String] {
         guard case let .array(requiredValues) = schemaDict["required"] else { return [] }
         return requiredValues.compactMap { value in
-            if case let .string(str) = value { str } else { nil }
+            guard case let .string(str) = value else { return nil }
+            return str
         }
     }
 
@@ -500,7 +501,8 @@ extension PeekabooAgentService {
     private func enumValues(from value: Value?) -> [String]? {
         guard case let .array(enumArray) = value else { return nil }
         let values = enumArray.compactMap { element -> String? in
-            if case let .string(str) = element { str } else { nil }
+            guard case let .string(str) = element else { return nil }
+            return str
         }
         return values.isEmpty ? nil : values
     }

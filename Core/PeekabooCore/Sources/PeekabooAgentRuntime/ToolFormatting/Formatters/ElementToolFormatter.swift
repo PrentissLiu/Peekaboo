@@ -10,26 +10,26 @@ public class ElementToolFormatter: BaseToolFormatter {
     override public func formatCompactSummary(arguments: [String: Any]) -> String {
         switch toolType {
         case .findElement:
-            self.compactSummaryForFind(arguments: arguments)
+            return self.compactSummaryForFind(arguments: arguments)
         case .listElements:
-            self.compactSummaryForList(arguments: arguments)
+            return self.compactSummaryForList(arguments: arguments)
         case .focused:
-            self.compactSummaryForFocused(arguments: arguments)
+            return self.compactSummaryForFocused(arguments: arguments)
         default:
-            super.formatCompactSummary(arguments: arguments)
+            return super.formatCompactSummary(arguments: arguments)
         }
     }
 
     override public func formatResultSummary(result: [String: Any]) -> String {
         switch toolType {
         case .findElement:
-            self.formatFindElementResult(result)
+            return self.formatFindElementResult(result)
         case .listElements:
-            self.formatListElementsResult(result)
+            return self.formatListElementsResult(result)
         case .focused:
-            self.formatFocusedElementResult(result)
+            return self.formatFocusedElementResult(result)
         default:
-            super.formatResultSummary(result: result)
+            return super.formatResultSummary(result: result)
         }
     }
 
@@ -311,10 +311,10 @@ public class ElementToolFormatter: BaseToolFormatter {
             return nil
         }
         let total = elements.count
-        let enabledCount = elements.count(where: { ($0["enabled"] as? Bool) == true })
-        let disabledCount = elements.count(where: { ($0["enabled"] as? Bool) == false })
-        let visibleCount = elements.count(where: { ($0["visible"] as? Bool) == true })
-        let focusedCount = elements.count(where: { ($0["focused"] as? Bool) == true })
+        let enabledCount = elements.filter { ($0["enabled"] as? Bool) == true }.count
+        let disabledCount = elements.filter { ($0["enabled"] as? Bool) == false }.count
+        let visibleCount = elements.filter { ($0["visible"] as? Bool) == true }.count
+        let focusedCount = elements.filter { ($0["focused"] as? Bool) == true }.count
         var states: [String] = []
         if enabledCount > 0 { states.append("\(enabledCount) enabled") }
         if disabledCount > 0 { states.append("\(disabledCount) disabled") }
@@ -328,14 +328,14 @@ public class ElementToolFormatter: BaseToolFormatter {
         guard let elements: [[String: Any]] = ToolResultExtractor.array("elements", from: result) else {
             return nil
         }
-        let clickableCount = elements.count(where: {
+        let clickableCount = elements.filter {
             ($0["clickable"] as? Bool) == true ||
                 ($0["type"] as? String)?.lowercased().contains("button") == true
-        })
-        let editableCount = elements.count(where: {
+        }.count
+        let editableCount = elements.filter {
             ($0["editable"] as? Bool) == true ||
                 ($0["type"] as? String)?.lowercased().contains("field") == true
-        })
+        }.count
         guard clickableCount > 0 || editableCount > 0 else { return nil }
         var interactive: [String] = []
         if clickableCount > 0 { interactive.append("\(clickableCount) clickable") }

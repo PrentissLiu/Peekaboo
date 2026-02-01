@@ -8,8 +8,12 @@ import PeekabooVisualizer
 public final class VisualizerAutomationFeedbackClient: AutomationFeedbackClient {
     private let client: VisualizationClient
 
-    public init(client: VisualizationClient = .shared) {
+    public init(client: VisualizationClient) {
         self.client = client
+    }
+
+    public convenience init() {
+        self.init(client: .shared)
     }
 
     public func connect() {

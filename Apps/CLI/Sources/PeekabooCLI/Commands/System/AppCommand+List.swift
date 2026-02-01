@@ -6,6 +6,7 @@ import PeekabooCore
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 extension AppCommand {
     // MARK: - List Applications
 

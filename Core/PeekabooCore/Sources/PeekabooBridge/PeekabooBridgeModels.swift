@@ -117,7 +117,7 @@ public enum PeekabooBridgeOperation: String, Codable, Sendable, CaseIterable, Ha
     public var requiredPermissions: Set<PeekabooBridgePermissionKind> {
         switch self {
         case .captureScreen, .captureWindow, .captureFrontmost, .captureArea, .detectElements:
-            [.screenRecording]
+            return Set([.screenRecording])
         case .click, .type, .typeActions, .scroll, .hotkey, .swipe, .drag, .moveMouse, .waitForElement,
              .listWindows, .focusWindow, .moveWindow, .resizeWindow, .setWindowBounds, .closeWindow,
              .minimizeWindow, .maximizeWindow, .getFocusedWindow, .listMenus, .listFrontmostMenus,
@@ -125,10 +125,10 @@ public enum PeekabooBridgeOperation: String, Codable, Sendable, CaseIterable, Ha
              .listMenuBarItems, .clickMenuBarItemNamed, .clickMenuBarItemIndex, .listDockItems, .launchDockItem,
              .rightClickDockItem, .hideDock, .showDock, .isDockHidden, .findDockItem, .dialogFindActive,
              .dialogClickButton, .dialogEnterText, .dialogHandleFile, .dialogDismiss, .dialogListElements:
-            [.accessibility]
+            return Set([.accessibility])
         case .launchApplication, .activateApplication, .quitApplication, .hideApplication, .unhideApplication,
              .hideOtherApplications, .showAllApplications:
-            [.appleScript]
+            return Set([.appleScript])
         case ._appleScriptProbe,
              .permissionsStatus,
              .daemonStatus,
@@ -147,7 +147,7 @@ public enum PeekabooBridgeOperation: String, Codable, Sendable, CaseIterable, Ha
              .findApplication,
              .getFrontmostApplication,
              .isApplicationRunning:
-            []
+            return Set<PeekabooBridgePermissionKind>()
         }
     }
 
@@ -677,78 +677,78 @@ public enum PeekabooBridgeRequest: Codable, Sendable {
 extension PeekabooBridgeRequest {
     public var operation: PeekabooBridgeOperation {
         switch self {
-        case .handshake: .permissionsStatus
-        case .permissionsStatus: .permissionsStatus
-        case .daemonStatus: .daemonStatus
-        case .daemonStop: .daemonStop
-        case .captureScreen: .captureScreen
-        case .captureWindow: .captureWindow
-        case .captureFrontmost: .captureFrontmost
-        case .captureArea: .captureArea
-        case .detectElements: .detectElements
-        case .click: .click
-        case .type: .type
-        case .typeActions: .typeActions
-        case .scroll: .scroll
-        case .hotkey: .hotkey
-        case .swipe: .swipe
-        case .drag: .drag
-        case .moveMouse: .moveMouse
-        case .waitForElement: .waitForElement
-        case .listWindows: .listWindows
-        case .focusWindow: .focusWindow
-        case .moveWindow: .moveWindow
-        case .resizeWindow: .resizeWindow
-        case .setWindowBounds: .setWindowBounds
-        case .closeWindow: .closeWindow
-        case .minimizeWindow: .minimizeWindow
-        case .maximizeWindow: .maximizeWindow
-        case .getFocusedWindow: .getFocusedWindow
-        case .listApplications: .listApplications
-        case .findApplication: .findApplication
-        case .getFrontmostApplication: .getFrontmostApplication
-        case .isApplicationRunning: .isApplicationRunning
-        case .launchApplication: .launchApplication
-        case .activateApplication: .activateApplication
-        case .quitApplication: .quitApplication
-        case .hideApplication: .hideApplication
-        case .unhideApplication: .unhideApplication
-        case .hideOtherApplications: .hideOtherApplications
-        case .showAllApplications: .showAllApplications
-        case .listMenus: .listMenus
-        case .listFrontmostMenus: .listFrontmostMenus
-        case .clickMenuItem: .clickMenuItem
-        case .clickMenuItemByName: .clickMenuItemByName
-        case .listMenuExtras: .listMenuExtras
-        case .clickMenuExtra: .clickMenuExtra
-        case .menuExtraOpenMenuFrame: .menuExtraOpenMenuFrame
-        case .listMenuBarItems: .listMenuBarItems
-        case .clickMenuBarItemNamed: .clickMenuBarItemNamed
-        case .clickMenuBarItemIndex: .clickMenuBarItemIndex
-        case .listDockItems: .listDockItems
-        case .launchDockItem: .launchDockItem
-        case .rightClickDockItem: .rightClickDockItem
-        case .hideDock: .hideDock
-        case .showDock: .showDock
-        case .isDockHidden: .isDockHidden
-        case .findDockItem: .findDockItem
-        case .dialogFindActive: .dialogFindActive
-        case .dialogClickButton: .dialogClickButton
-        case .dialogEnterText: .dialogEnterText
-        case .dialogHandleFile: .dialogHandleFile
-        case .dialogDismiss: .dialogDismiss
-        case .dialogListElements: .dialogListElements
-        case .createSnapshot: .createSnapshot
-        case .storeDetectionResult: .storeDetectionResult
-        case .getDetectionResult: .getDetectionResult
-        case .storeScreenshot: .storeScreenshot
-        case .storeAnnotatedScreenshot: .storeAnnotatedScreenshot
-        case .listSnapshots: .listSnapshots
-        case .getMostRecentSnapshot: .getMostRecentSnapshot
-        case .cleanSnapshot: .cleanSnapshot
-        case .cleanSnapshotsOlderThan: .cleanSnapshotsOlderThan
-        case .cleanAllSnapshots: .cleanAllSnapshots
-        case .appleScriptProbe: ._appleScriptProbe
+        case .handshake: return .permissionsStatus
+        case .permissionsStatus: return .permissionsStatus
+        case .daemonStatus: return .daemonStatus
+        case .daemonStop: return .daemonStop
+        case .captureScreen: return .captureScreen
+        case .captureWindow: return .captureWindow
+        case .captureFrontmost: return .captureFrontmost
+        case .captureArea: return .captureArea
+        case .detectElements: return .detectElements
+        case .click: return .click
+        case .type: return .type
+        case .typeActions: return .typeActions
+        case .scroll: return .scroll
+        case .hotkey: return .hotkey
+        case .swipe: return .swipe
+        case .drag: return .drag
+        case .moveMouse: return .moveMouse
+        case .waitForElement: return .waitForElement
+        case .listWindows: return .listWindows
+        case .focusWindow: return .focusWindow
+        case .moveWindow: return .moveWindow
+        case .resizeWindow: return .resizeWindow
+        case .setWindowBounds: return .setWindowBounds
+        case .closeWindow: return .closeWindow
+        case .minimizeWindow: return .minimizeWindow
+        case .maximizeWindow: return .maximizeWindow
+        case .getFocusedWindow: return .getFocusedWindow
+        case .listApplications: return .listApplications
+        case .findApplication: return .findApplication
+        case .getFrontmostApplication: return .getFrontmostApplication
+        case .isApplicationRunning: return .isApplicationRunning
+        case .launchApplication: return .launchApplication
+        case .activateApplication: return .activateApplication
+        case .quitApplication: return .quitApplication
+        case .hideApplication: return .hideApplication
+        case .unhideApplication: return .unhideApplication
+        case .hideOtherApplications: return .hideOtherApplications
+        case .showAllApplications: return .showAllApplications
+        case .listMenus: return .listMenus
+        case .listFrontmostMenus: return .listFrontmostMenus
+        case .clickMenuItem: return .clickMenuItem
+        case .clickMenuItemByName: return .clickMenuItemByName
+        case .listMenuExtras: return .listMenuExtras
+        case .clickMenuExtra: return .clickMenuExtra
+        case .menuExtraOpenMenuFrame: return .menuExtraOpenMenuFrame
+        case .listMenuBarItems: return .listMenuBarItems
+        case .clickMenuBarItemNamed: return .clickMenuBarItemNamed
+        case .clickMenuBarItemIndex: return .clickMenuBarItemIndex
+        case .listDockItems: return .listDockItems
+        case .launchDockItem: return .launchDockItem
+        case .rightClickDockItem: return .rightClickDockItem
+        case .hideDock: return .hideDock
+        case .showDock: return .showDock
+        case .isDockHidden: return .isDockHidden
+        case .findDockItem: return .findDockItem
+        case .dialogFindActive: return .dialogFindActive
+        case .dialogClickButton: return .dialogClickButton
+        case .dialogEnterText: return .dialogEnterText
+        case .dialogHandleFile: return .dialogHandleFile
+        case .dialogDismiss: return .dialogDismiss
+        case .dialogListElements: return .dialogListElements
+        case .createSnapshot: return .createSnapshot
+        case .storeDetectionResult: return .storeDetectionResult
+        case .getDetectionResult: return .getDetectionResult
+        case .storeScreenshot: return .storeScreenshot
+        case .storeAnnotatedScreenshot: return .storeAnnotatedScreenshot
+        case .listSnapshots: return .listSnapshots
+        case .getMostRecentSnapshot: return .getMostRecentSnapshot
+        case .cleanSnapshot: return .cleanSnapshot
+        case .cleanSnapshotsOlderThan: return .cleanSnapshotsOlderThan
+        case .cleanAllSnapshots: return .cleanAllSnapshots
+        case .appleScriptProbe: return ._appleScriptProbe
         }
     }
 }

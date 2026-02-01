@@ -8,6 +8,7 @@ import PeekabooCore
 import PeekabooFoundation
 import ScreenCaptureKit
 
+@available(macOS 13.3, *)
 enum ScreenCaptureBridge {
     static func captureFrontmost(services: any PeekabooServiceProviding) async throws -> CaptureResult {
         try await Task { @MainActor in
@@ -370,6 +371,7 @@ struct SeeCommand: ApplicationResolvable, ErrorHandlingCommand, RuntimeOptionsCo
 
 // MARK: - Supporting Types
 
+@available(macOS 13.3, *)
 struct CaptureContext {
     let captureResult: CaptureResult
     let captureBounds: CGRect?
@@ -378,12 +380,14 @@ struct CaptureContext {
     let windowIdOverride: Int?
 }
 
+@available(macOS 13.3, *)
 struct MenuBarPopoverCapture {
     let captureResult: CaptureResult
     let windowBounds: CGRect
     let windowId: Int?
 }
 
+@available(macOS 13.3, *)
 struct CaptureAndDetectionResult {
     let snapshotId: String
     let screenshotPath: String
@@ -391,12 +395,14 @@ struct CaptureAndDetectionResult {
     let metadata: DetectionMetadata
 }
 
+@available(macOS 13.3, *)
 struct SnapshotPaths {
     let raw: String
     let annotated: String
     let map: String
 }
 
+@available(macOS 13.3, *)
 struct SeeCommandRenderContext {
     let snapshotId: String
     let screenshotPath: String
@@ -409,6 +415,7 @@ struct SeeCommandRenderContext {
 
 // MARK: - JSON Output Structure (matching original)
 
+@available(macOS 13.3, *)
 struct UIElementSummary: Codable {
     let id: String
     let role: String
@@ -422,12 +429,14 @@ struct UIElementSummary: Codable {
     let keyboard_shortcut: String?
 }
 
+@available(macOS 13.3, *)
 struct SeeAnalysisData: Codable {
     let provider: String
     let model: String
     let text: String
 }
 
+@available(macOS 13.3, *)
 struct SeeResult: Codable {
     let snapshot_id: String
     let screenshot_raw: String
@@ -446,6 +455,7 @@ struct SeeResult: Codable {
     var success: Bool = true
 }
 
+@available(macOS 13.3, *)
 struct MenuBarSummary: Codable {
     let menus: [MenuSummary]
 
@@ -465,6 +475,7 @@ struct MenuBarSummary: Codable {
 
 // MARK: - Format Helpers Extension
 
+@available(macOS 13.3, *)
 extension SeeCommand {
     /// Fetches the menu bar summary only when verbose output is requested, with a short timeout.
     private func fetchMenuBarSummaryIfEnabled() async -> MenuBarSummary? {
@@ -522,13 +533,13 @@ extension SeeCommand {
 
     func determineMode() -> PeekabooCore.CaptureMode {
         if let mode = self.mode {
-            mode
+            return mode
         } else if self.app != nil || self.pid != nil || self.windowTitle != nil || self.windowId != nil {
             // If app or window title is specified, default to window mode
-            .window
+            return .window
         } else {
             // Otherwise default to frontmost
-            .frontmost
+            return .frontmost
         }
     }
 
@@ -565,7 +576,7 @@ extension SeeCommand {
             window_title: context.metadata.windowContext?.windowTitle,
             is_dialog: context.metadata.isDialog,
             element_count: context.metadata.elementCount,
-            interactable_count: context.elements.all.count { $0.isEnabled },
+            interactable_count: context.elements.all.filter { $0.isEnabled }.count,
             capture_mode: self.determineMode().rawValue,
             analysis: context.analysis,
             execution_time: context.executionTime,
@@ -623,7 +634,7 @@ extension SeeCommand {
         }
         print("🧊 Detection method: \(context.metadata.method)")
         print("📊 UI elements detected: \(context.metadata.elementCount)")
-        print("⚙️  Interactable elements: \(context.elements.all.count { $0.isEnabled })")
+        print("⚙️  Interactable elements: \(context.elements.all.filter { $0.isEnabled }.count)")
         let formattedDuration = String(format: "%.2f", context.executionTime)
         print("⏱️  Execution time: \(formattedDuration)s")
 
@@ -677,6 +688,7 @@ extension SeeCommand {
 
 // MARK: - Multi-Screen Support
 
+@available(macOS 13.3, *)
 extension SeeCommand {
     func performScreenCapture() async throws -> CaptureResult {
         // Log warning if annotation was requested for full screen captures
@@ -781,8 +793,9 @@ extension SeeCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             let definition = VisionToolDefinitions.see.commandConfiguration
             return CommandDescription(
@@ -809,9 +822,11 @@ extension SeeCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension SeeCommand: AsyncRuntimeCommand {}
 
 @MainActor
+@available(macOS 13.3, *)
 extension SeeCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.app = values.singleOption("app")
@@ -830,6 +845,7 @@ extension SeeCommand: CommanderBindableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension SeeCommand {
     private func screenDisplayBaseText(index: Int, displayInfo: DisplayInfo) -> String {
         let displayName = displayInfo.name ?? "Display \(index)"

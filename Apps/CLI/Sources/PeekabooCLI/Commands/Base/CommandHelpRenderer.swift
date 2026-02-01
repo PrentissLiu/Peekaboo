@@ -2,6 +2,7 @@ import Commander
 import Foundation
 
 @MainActor
+@available(macOS 13.3, *)
 struct CommandHelpRenderer {
     static func renderHelp(for type: (some ParsableCommand).Type, theme: HelpTheme? = nil) -> String {
         let description = type.commandDescription
@@ -140,21 +141,22 @@ struct CommandHelpRenderer {
     }
 }
 
+@available(macOS 13.3, *)
 extension ParsableCommand {
+    @MainActor
     static func helpMessage() -> String {
-        MainActor.assumeIsolated {
-            CommandHelpRenderer.renderHelp(for: Self.self)
-        }
+        CommandHelpRenderer.renderHelp(for: Self.self)
     }
 }
 
+@available(macOS 13.3, *)
 extension CommanderName {
     fileprivate var cliSpelling: String {
         switch self {
         case let .short(value), let .aliasShort(value):
-            "-\(value)"
+            return "-\(value)"
         case let .long(value), let .aliasLong(value):
-            "--\(value)"
+            return "--\(value)"
         }
     }
 }

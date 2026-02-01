@@ -6,6 +6,7 @@ import PeekabooFoundation
 import TachikomaMCP
 
 /// MCP tool for typing text
+@available(macOS 13.3, *)
 public struct TypeTool: MCPTool {
     private let logger = os.Logger(subsystem: "boo.peekaboo.mcp", category: "TypeTool")
     private let context: MCPToolContext
@@ -141,7 +142,7 @@ public struct TypeTool: MCPTool {
             "execution_time": .double(executionTime),
             "characters_typed": .double(Double(typeResult.totalCharacters)),
         ])
-        let summary = self.buildEventSummary(
+        let summary = await self.buildEventSummary(
             request: request,
             result: typeResult,
             targetContext: targetContext)
@@ -187,12 +188,18 @@ public struct TypeTool: MCPTool {
     private func buildEventSummary(
         request: TypeRequest,
         result: TypeResult,
-        targetContext: TargetElementContext?) -> ToolEventSummary
+        targetContext: TargetElementContext?) async -> ToolEventSummary
     {
         let truncatedInput = self.truncatedText(request.text)
+        var appName: String?
+        var windowTitle: String?
+        if let targetContext {
+            appName = await targetContext.snapshot.applicationName
+            windowTitle = await targetContext.snapshot.windowTitle
+        }
         return ToolEventSummary(
-            targetApp: targetContext?.snapshot.applicationName,
-            windowTitle: targetContext?.snapshot.windowTitle,
+            targetApp: appName,
+            windowTitle: windowTitle,
             elementRole: targetContext?.element.summaryRole,
             elementLabel: targetContext?.element.summaryLabel,
             elementValue: truncatedInput,

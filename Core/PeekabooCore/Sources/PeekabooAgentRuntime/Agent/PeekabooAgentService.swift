@@ -241,14 +241,20 @@ public final class PeekabooAgentService: AgentServiceProtocol {
             let unsafeDelegate = UnsafeTransfer<any AgentEventDelegate>(eventDelegate!)
 
             // Create event stream infrastructure
-            let (eventStream, eventContinuation) = AsyncStream<AgentEvent>.makeStream()
+            var eventContinuation: AsyncStream<AgentEvent>.Continuation!
+            let eventStream = AsyncStream<AgentEvent> { continuation in
+                eventContinuation = continuation
+            }
+            guard let continuation = eventContinuation else {
+                throw PeekabooError.operationError(message: "Failed to initialize event stream continuation.")
+            }
 
             // Start processing events on MainActor
             let eventTask = Task { @MainActor in
                 let delegate = unsafeDelegate.wrappedValue
 
                 // Send start event
-                delegate.agentDidEmitEvent(.started(task: task))
+                delegate.agentDidEmitEvent(AgentEvent.started(task: task))
 
                 for await event in eventStream {
                     delegate.agentDidEmitEvent(event)
@@ -257,7 +263,7 @@ public final class PeekabooAgentService: AgentServiceProtocol {
 
             // Create the event handler
             let eventHandler = EventHandler { event in
-                eventContinuation.yield(event)
+                continuation.yield(event)
             }
 
             defer {
@@ -267,7 +273,7 @@ public final class PeekabooAgentService: AgentServiceProtocol {
 
             // Create event delegate wrapper for streaming
             let streamingDelegate = StreamingEventDelegate { chunk in
-                await eventHandler.send(.assistantMessage(content: chunk))
+                await eventHandler.send(AgentEvent.assistantMessage(content: chunk))
             }
 
             let sessionContext = try await self.prepareSession(
@@ -286,7 +292,7 @@ public final class PeekabooAgentService: AgentServiceProtocol {
                 enhancementOptions: enhancementOptions)
 
             // Send completion event with usage information
-            await eventHandler.send(.completed(summary: result.content, usage: result.usage))
+            await eventHandler.send(AgentEvent.completed(summary: result.content, usage: result.usage))
 
             return result
         } else {
@@ -337,21 +343,22 @@ public final class PeekabooAgentService: AgentServiceProtocol {
 
 // MARK: - Convenience Methods
 
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     func generationSettings(for model: LanguageModel) -> GenerationSettings {
         switch model {
         case .openai(.gpt51), .openai(.gpt5):
-            GenerationSettings(
+            return GenerationSettings(
                 maxTokens: 4096,
                 providerOptions: .init(openai: .init(verbosity: .medium)))
         case .anthropic:
-            GenerationSettings(
+            return GenerationSettings(
                 maxTokens: 4096,
                 providerOptions: .init(anthropic: .init(thinking: .enabled(budgetTokens: 12000))))
         case .google:
-            GenerationSettings(maxTokens: 4096)
+            return GenerationSettings(maxTokens: 4096)
         default:
-            GenerationSettings(maxTokens: 4096)
+            return GenerationSettings(maxTokens: 4096)
         }
     }
 
@@ -377,7 +384,13 @@ extension PeekabooAgentService {
         eventDelegate: any AgentEventDelegate) async throws -> AgentExecutionResult
     {
         let unsafeDelegate = UnsafeTransfer<any AgentEventDelegate>(eventDelegate)
-        let (eventStream, eventContinuation) = AsyncStream<AgentEvent>.makeStream()
+        var eventContinuation: AsyncStream<AgentEvent>.Continuation!
+        let eventStream = AsyncStream<AgentEvent> { continuation in
+            eventContinuation = continuation
+        }
+        guard let continuation = eventContinuation else {
+            throw PeekabooError.operationError(message: "Failed to initialize event stream continuation.")
+        }
 
         let eventTask = Task { @MainActor in
             let delegate = unsafeDelegate.wrappedValue
@@ -387,7 +400,7 @@ extension PeekabooAgentService {
         }
 
         let eventHandler = EventHandler { event in
-            eventContinuation.yield(event)
+            continuation.yield(event)
         }
 
         defer {
@@ -397,7 +410,7 @@ extension PeekabooAgentService {
 
         let streamingDelegate = await MainActor.run {
             StreamingEventDelegate { chunk in
-                await eventHandler.send(.assistantMessage(content: chunk))
+                await eventHandler.send(AgentEvent.assistantMessage(content: chunk))
             }
         }
 
@@ -415,11 +428,12 @@ extension PeekabooAgentService {
             queueMode: queueMode,
             eventHandler: eventHandler)
 
-        await eventHandler.send(.completed(summary: result.content, usage: result.usage))
+        await eventHandler.send(AgentEvent.completed(summary: result.content, usage: result.usage))
         return result
     }
 }
 
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     public func continueSession(
         sessionId: String,
@@ -459,18 +473,24 @@ extension PeekabooAgentService {
 
         if let eventDelegate {
             let unsafeDelegate = UnsafeTransfer<any AgentEventDelegate>(eventDelegate)
-            let (eventStream, eventContinuation) = AsyncStream<AgentEvent>.makeStream()
+            var eventContinuation: AsyncStream<AgentEvent>.Continuation!
+            let eventStream = AsyncStream<AgentEvent> { continuation in
+                eventContinuation = continuation
+            }
+            guard let continuation = eventContinuation else {
+                throw PeekabooError.operationError(message: "Failed to initialize event stream continuation.")
+            }
 
             let eventTask = Task { @MainActor in
                 let delegate = unsafeDelegate.wrappedValue
-                delegate.agentDidEmitEvent(.started(task: userMessage))
+                delegate.agentDidEmitEvent(AgentEvent.started(task: userMessage))
                 for await event in eventStream {
                     delegate.agentDidEmitEvent(event)
                 }
             }
 
             let eventHandler = EventHandler { event in
-                eventContinuation.yield(event)
+                continuation.yield(event)
             }
 
             defer {
@@ -479,7 +499,7 @@ extension PeekabooAgentService {
             }
 
             let streamingDelegate = StreamingEventDelegate { chunk in
-                await eventHandler.send(.assistantMessage(content: chunk))
+                await eventHandler.send(AgentEvent.assistantMessage(content: chunk))
             }
 
             let result = try await self.executeWithStreaming(
@@ -491,7 +511,7 @@ extension PeekabooAgentService {
                 eventHandler: eventHandler,
                 enhancementOptions: enhancementOptions)
 
-            await eventHandler.send(.completed(summary: result.content, usage: result.usage))
+            await eventHandler.send(AgentEvent.completed(summary: result.content, usage: result.usage))
             return result
         } else {
             return try await self.executeWithoutStreaming(
@@ -582,6 +602,7 @@ extension AgentToolParameters {
     static let empty = AgentToolParameters(properties: [:], required: [])
 }
 
+@available(macOS 13.3, *)
 extension PeekabooAgentService {
     /// Convert MCP Value schema to AgentToolParameters
     private func convertMCPValueToAgentParameters(_ value: MCP.Value) -> AgentToolParameters {

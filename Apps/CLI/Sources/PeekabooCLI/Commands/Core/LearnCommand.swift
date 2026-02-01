@@ -8,6 +8,7 @@ import Swiftdansi
 typealias PeekabooToolParameter = ParameterDefinition
 
 @MainActor
+@available(macOS 13.3, *)
 struct LearnCommand {
     @RuntimeStorage private var runtime: CommandRuntime?
 
@@ -218,8 +219,9 @@ struct LearnCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension LearnCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         MainActorCommandDescription.describe {
             CommandDescription(
                 commandName: "learn",
@@ -234,4 +236,5 @@ extension LearnCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension LearnCommand: AsyncRuntimeCommand {}

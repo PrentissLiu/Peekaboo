@@ -62,6 +62,7 @@ import Tachikoma
  * - Since: PeekabooCore 1.0.0
  */
 @MainActor
+@available(macOS 13.3, *)
 public final class PeekabooServices {
     /// Internal logger for debugging service initialization and coordination
     private let logger = SystemLogger(subsystem: "boo.peekaboo.core", category: "Services")
@@ -447,7 +448,9 @@ public final class PeekabooServices {
     }
 }
 
+@available(macOS 13.3, *)
 extension PeekabooServices: PeekabooServiceProviding {}
+@available(macOS 13.3, *)
 extension PeekabooServices: PeekabooBridgeServiceProviding {}
 
 private enum EnvironmentVariables {
@@ -458,6 +461,7 @@ private enum EnvironmentVariables {
 }
 
 /// High-level convenience methods
+@available(macOS 13.3, *)
 extension PeekabooServices {
     // REMOVED: captureAndAnalyze method - AI analysis should be done through the agent service
 
@@ -476,7 +480,7 @@ extension PeekabooServices {
         let preparation = try await prepareAutomationSnapshot(appIdentifier: appIdentifier)
         let executedActions = try await executeAutomationActions(actions, snapshotId: preparation.snapshotId)
 
-        let successCount = executedActions.count(where: { $0.success })
+        let successCount = executedActions.filter { $0.success }.count
         let summary = "\(AgentDisplayTokens.Status.success) Automation complete: "
             + "\(successCount)/\(executedActions.count) actions succeeded"
         self.logger.info("\(summary)")

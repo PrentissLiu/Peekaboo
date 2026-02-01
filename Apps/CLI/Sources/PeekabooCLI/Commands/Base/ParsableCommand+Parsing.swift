@@ -1,5 +1,7 @@
 import Commander
 
+@MainActor
+@available(macOS 13.3, *)
 extension ParsableCommand {
     static func parse(_ arguments: [String]) throws -> Self {
         let instance = Self()

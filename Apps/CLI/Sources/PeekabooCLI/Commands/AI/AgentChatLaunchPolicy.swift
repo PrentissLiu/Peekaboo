@@ -5,12 +5,14 @@
 
 import Foundation
 
+@available(macOS 13.3, *)
 enum ChatLaunchStrategy: Equatable {
     case none
     case helpOnly
     case interactive(initialPrompt: String?)
 }
 
+@available(macOS 13.3, *)
 struct AgentChatLaunchContext {
     let chatFlag: Bool
     let hasTaskInput: Bool

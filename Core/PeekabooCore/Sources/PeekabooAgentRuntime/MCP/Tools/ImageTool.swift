@@ -8,6 +8,7 @@ import TachikomaMCP
 import UniformTypeIdentifiers
 
 /// MCP tool for capturing screenshots
+@available(macOS 13.3, *)
 public struct ImageTool: MCPTool {
     private let context: MCPToolContext
 
@@ -70,6 +71,7 @@ public struct ImageTool: MCPTool {
 
 // MARK: - Supporting Types
 
+@available(macOS 13.3, *)
 extension ImageTool {
     private func captureImages(for request: ImageRequest) async throws -> [CaptureResult] {
         switch request.target {
@@ -285,6 +287,7 @@ private func parseCaptureTarget(_ appTarget: String?) throws -> ImageCaptureTarg
     }
 }
 
+@available(macOS 13.3, *)
 extension ImageTool {
     private func captureMenuBar() async throws -> CaptureResult {
         guard let mainScreen = NSScreen.main else {
@@ -434,23 +437,29 @@ extension String {
 extension ImageFormatOption {
     var mimeType: String {
         switch self {
-        case .png, .data: "image/png"
-        case .jpg: "image/jpeg"
+        case .png, .data:
+            return "image/png"
+        case .jpg:
+            return "image/jpeg"
         }
     }
 
     var fileExtension: String {
         switch self {
-        case .png, .data: "png"
-        case .jpg: "jpg"
+        case .png, .data:
+            return "png"
+        case .jpg:
+            return "jpg"
         }
     }
 
     // Convert to ImageFormat for actual image saving
     var imageFormat: ImageFormat {
         switch self {
-        case .png, .data: .png
-        case .jpg: .jpg
+        case .png, .data:
+            return .png
+        case .jpg:
+            return .jpg
         }
     }
 }

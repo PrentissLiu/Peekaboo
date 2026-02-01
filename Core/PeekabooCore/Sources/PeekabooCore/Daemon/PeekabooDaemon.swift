@@ -5,6 +5,7 @@ import PeekabooBridge
 import PeekabooFoundation
 
 @MainActor
+@available(macOS 13.3, *)
 public final class PeekabooDaemon: PeekabooDaemonControlProviding {
     public struct Configuration: Sendable {
         public let mode: PeekabooDaemonMode

@@ -107,10 +107,8 @@ final class ScreenCaptureKitFrameSource: CaptureFrameSource {
             config.width = width
             config.height = height
             config.sourceRect = CGRect(origin: .zero, size: logicalSize)
-            config.captureResolution = .best
             config.showsCursor = false
             config.capturesAudio = false
-            config.shouldBeOpaque = true
             config.queueDepth = 1
 
             if let fps = ScreenCaptureKitFrameSource.defaultFPS {
@@ -156,10 +154,8 @@ final class ScreenCaptureKitFrameSource: CaptureFrameSource {
             config.sourceRect = sourceRect
             config.width = Int(size.width)
             config.height = Int(size.height)
-            config.captureResolution = .best
             config.showsCursor = false
             config.capturesAudio = false
-            config.shouldBeOpaque = true
             config.queueDepth = 1
             if let fps = ScreenCaptureKitFrameSource.defaultFPS {
                 config.minimumFrameInterval = CMTime(value: 1, timescale: fps)

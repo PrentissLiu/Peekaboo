@@ -325,11 +325,13 @@ extension AgentCommand {
         let startingSessionId = context.sessionId
         let queueMode = context.queueMode
         let requestedModel = context.requestedModel
-        var batchedInput = input
+        let batchedInput: String
         if queueMode == .all {
             let extras = context.queuedWhileRunning
             context.queuedWhileRunning.removeAll()
             batchedInput = ([input] + extras).joined(separator: "\n\n")
+        } else {
+            batchedInput = input
         }
 
         let runTask = Task { () throws -> AgentExecutionResult in
@@ -346,7 +348,7 @@ extension AgentCommand {
                     eventDelegate: streamingDelegate,
                     verbose: self.verbose
                 )
-                self.displayResult(result, delegate: outputDelegate)
+                await self.displayResult(result, delegate: outputDelegate)
                 return result
             } else {
                 return try await self.executeAgentTask(

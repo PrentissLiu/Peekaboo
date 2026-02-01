@@ -4,6 +4,7 @@ import PeekabooAutomation
 import TachikomaMCP
 
 /// MCP tool for interacting with application menu bars
+@available(macOS 13.3, *)
 public struct MenuTool: MCPTool {
     public let name = "menu"
     private let context: MCPToolContext

@@ -8,6 +8,7 @@ import PeekabooFoundation
 /// Click on UI elements identified in the current snapshot using intelligent element finding and smart waiting.
 @available(macOS 13.3, *)
 @MainActor
+@available(macOS 13.3, *)
 struct ClickCommand: ErrorHandlingCommand, OutputFormattable {
     @Argument(help: "Element text or query to click")
     var query: String?
@@ -297,6 +298,7 @@ struct ClickCommand: ErrorHandlingCommand, OutputFormattable {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ClickCommand: CommanderBindableCommand {
     mutating func applyCommanderValues(_ values: CommanderBindableValues) throws {
         self.query = try values.decodeOptionalPositional(0, label: "query")
@@ -316,6 +318,7 @@ extension ClickCommand: CommanderBindableCommand {
 
 // MARK: - JSON Output Structure
 
+@available(macOS 13.3, *)
 struct ClickResult: Codable {
     let success: Bool
     let clickedElement: String?
@@ -343,6 +346,7 @@ struct ClickResult: Codable {
 
 // MARK: - Static Helper Methods for Testing
 
+@available(macOS 13.3, *)
 extension ClickCommand {
     /// Parse coordinates string (e.g., "100,200") into CGPoint
     static func parseCoordinates(_ coords: String) -> CGPoint? {
@@ -360,20 +364,21 @@ extension ClickCommand {
     static func createLocatorFromQuery(_ query: String) -> (type: String, value: String) {
         // Simple heuristic for determining locator type
         if query.hasPrefix("#") {
-            ("id", String(query.dropFirst()))
+            return ("id", String(query.dropFirst()))
         } else if query.hasPrefix(".") {
-            ("class", String(query.dropFirst()))
+            return ("class", String(query.dropFirst()))
         } else if query.hasPrefix("//") || query.hasPrefix("/") {
-            ("xpath", query)
+            return ("xpath", query)
         } else {
-            ("text", query)
+            return ("text", query)
         }
     }
 }
 
 @MainActor
+@available(macOS 13.3, *)
 extension ClickCommand: ParsableCommand {
-    nonisolated(unsafe) static var commandDescription: CommandDescription {
+    static var commandDescription: CommandDescription {
         let definition = UIAutomationToolDefinitions.click.commandConfiguration
         return CommandDescription(
             commandName: definition.commandName,
@@ -384,4 +389,5 @@ extension ClickCommand: ParsableCommand {
     }
 }
 
+@available(macOS 13.3, *)
 extension ClickCommand: AsyncRuntimeCommand {}

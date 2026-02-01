@@ -1,6 +1,7 @@
 import Commander
 import Foundation
 
+@available(macOS 13.3, *)
 struct CommanderResolvedCommand {
     let metadata: CommandDescriptor
     let type: any ParsableCommand.Type
@@ -8,6 +9,7 @@ struct CommanderResolvedCommand {
 }
 
 @MainActor
+@available(macOS 13.3, *)
 enum CommanderRuntimeRouter {
     static func resolve(argv: [String]) throws -> CommanderResolvedCommand {
         let descriptors = CommanderRegistryBuilder.buildDescriptors()
@@ -191,6 +193,7 @@ enum CommanderRuntimeRouter {
 
 // MARK: - Usage Card + Theming
 
+@available(macOS 13.3, *)
 extension CommanderRuntimeRouter {
     private static let categoryLookup: [ObjectIdentifier: CommandRegistryEntry.Category] = {
         var lookup: [ObjectIdentifier: CommandRegistryEntry.Category] = [:]
@@ -333,6 +336,7 @@ extension CommanderRuntimeRouter {
     }
 }
 
+@available(macOS 13.3, *)
 struct HelpTheme {
     let useColors: Bool
 
@@ -363,21 +367,22 @@ struct HelpTheme {
     }
 }
 
+@available(macOS 13.3, *)
 extension CommandRegistryEntry.Category {
     fileprivate var displayName: String {
         switch self {
         case .core:
-            "Core Commands"
+            return "Core Commands"
         case .interaction:
-            "Interaction"
+            return "Interaction"
         case .system:
-            "System"
+            return "System"
         case .vision:
-            "Vision"
+            return "Vision"
         case .ai:
-            "AI"
+            return "AI"
         case .mcp:
-            "MCP"
+            return "MCP"
         }
     }
 }
